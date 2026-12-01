@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fragment, type ReactNode } from "react";
 
 import { ContactForm } from "@/components/contact/contact-form";
 import { GrinderGrid } from "@/components/grinders/grinder-card";
@@ -93,16 +94,23 @@ export function PageBuilder({
   sections,
   journey,
   context = {},
+  afterHero,
 }: {
   sections: Section[];
   journey?: string;
   context?: PageBuilderContext;
+  /** Drawn once, under the opening hero, so nothing sits above a full-bleed picture. */
+  afterHero?: ReactNode;
 }) {
   // A hairline closes each module. The last one has none, because the footer draws its own.
   const rule = (index: number) => (index === sections.length - 1 ? "" : "border-b border-silver");
+  const leadsWithHero = sections[0]?._type === "heroBanner";
   return (
     <div>
+      {leadsWithHero ? null : afterHero}
       {sections.map((section, sectionIndex) => {
+        const note = leadsWithHero && sectionIndex === 0 ? afterHero : null;
+        const rendered = (() => {
         if (section._type === "heroBanner") {
           const hrefs = section.links.map((link) => link.href);
           // Links to both audience pages make the front page's two-door hero. Old addresses still count.
@@ -451,6 +459,14 @@ export function PageBuilder({
               ) : null}
             </div>
           </section>
+        );
+        })();
+        if (!note) return rendered;
+        return (
+          <Fragment key={`${section._key}-opening`}>
+            {rendered}
+            {note}
+          </Fragment>
         );
       })}
     </div>
