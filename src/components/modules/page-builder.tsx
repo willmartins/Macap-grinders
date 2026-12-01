@@ -157,6 +157,8 @@ export function PageBuilder({
                 title={section.heading}
                 text={section.text}
                 focus={focusFor(section.imageUrl)}
+                /* Words over the photograph, full height, as a grinder page opens. */
+                product={section.layout === "full"}
               >
                 {section.links.length ? links : null}
               </BleedHero>

@@ -40,6 +40,21 @@ export const heroBanner = defineType({
     }),
     defineField({ name: "text", title: "Text", type: "text", rows: 3 }),
     defineField({
+      name: "layout",
+      title: "Layout",
+      type: "string",
+      initialValue: "stage",
+      description:
+        "Beside the photograph, or over it. Over the photograph gives the page a full-height opening.",
+      options: {
+        list: [
+          { title: "Words beside the photograph", value: "stage" },
+          { title: "Words over the photograph", value: "full" },
+        ],
+        layout: "radio",
+      },
+    }),
+    defineField({
       name: "image",
       title: "Image",
       type: "image",

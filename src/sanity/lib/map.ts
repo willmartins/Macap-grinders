@@ -414,6 +414,7 @@ function mapSection(value: unknown): Section | null {
       eyebrow: display(value.eyebrow) || undefined,
       heading,
       text: display(value.text) || undefined,
+      layout: logic(value.layout) === "full" ? "full" : "stage",
       links: mapLinks(value.links),
       imageUrl: image.url,
       imageAlt: image.alt,

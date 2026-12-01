@@ -230,6 +230,7 @@ export type Section =
       eyebrow?: string;
       heading: string;
       text?: string;
+      layout?: "stage" | "full";
       links: LinkItem[];
       imageUrl?: string | null;
       imageAlt?: string;
