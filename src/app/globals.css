@@ -57,11 +57,9 @@
 
 :root {
   --header-h: 4.5rem;
-  --banner-h: 0px;
-  --chrome-h: calc(var(--banner-h) + var(--header-h));
+  --chrome-h: var(--header-h);
   --z-cookie: 30;
   --z-header: 40;
-  --z-banner: 50;
   --z-dialog: 60;
   --z-skip: 70;
   --space-tight: 2.75rem;
@@ -1190,7 +1188,7 @@ details:not([open]) > :not(summary) {
 
 .site-header {
   position: fixed;
-  top: var(--banner-h);
+  top: 0;
   right: 0;
   left: 0;
   z-index: var(--z-header);

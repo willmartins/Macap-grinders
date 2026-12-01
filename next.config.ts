@@ -6,7 +6,8 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://va.vercel-scripts.com https://cdn.vercel-insights.com https://core.sanity-cdn.com https://*.sanity.io",
   "style-src 'self' 'unsafe-inline' https://core.sanity-cdn.com",
   "img-src 'self' data: blob: https:",
-  "font-src 'self' data: https://core.sanity-cdn.com",
+  // Studio 6.25 serves its design system fonts from design-system-static.sanity.io.
+  "font-src 'self' data: https://core.sanity-cdn.com https://design-system-static.sanity.io",
   "connect-src 'self' https: wss:",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://*.sanity.io",
   "frame-ancestors 'self' https://*.sanity.io",

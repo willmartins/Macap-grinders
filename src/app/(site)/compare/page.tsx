@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { PhotoSlot } from "@/components/site/photo-slot";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
+import { SampleNote } from "@/components/site/sample-note";
 import { TrackCompare } from "@/components/site/trackers";
 import { compareHref, explainDifferences } from "@/lib/compare";
 import { readCompareSlugs } from "@/lib/filters";
@@ -36,6 +37,7 @@ async function CompareContent({
     if (item) loaded.push(item);
   }
   const grinders = loaded.map((item) => item.grinder);
+  const sample = catalogue.sample || loaded.some((item) => item.sample);
   const selected = new Set(grinders.map((grinder) => grinder.slug));
   const choices = catalogue.grinders.filter(
     (grinder) => grinder.status !== "discontinued" && !selected.has(grinder.slug),
@@ -45,6 +47,7 @@ async function CompareContent({
     <article>
       <TrackCompare models={grinders.map((grinder) => grinder.slug).join(",")} />
       <Breadcrumbs items={[{ name: "Compare", path: "/compare" }]} />
+      {sample ? <SampleNote className="section-tight" /> : null}
       <header className="section-tight border-b border-silver">
         <div className="frame">
           <p className="type-eyebrow text-grey">Grinders</p>

@@ -5,6 +5,7 @@ import { GrinderGrid } from "@/components/grinders/grinder-card";
 import { RangeGrid } from "@/components/grinders/range-card";
 import { SplitHero } from "@/components/site/bleed-hero";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { SampleNote } from "@/components/site/sample-note";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import { compareHref } from "@/lib/compare";
@@ -33,7 +34,7 @@ async function GrindersContent({
 }) {
   const filters = readFilters(await searchParams);
   const perspective = await draftPerspective();
-  const [page, catalogue, { ranges }] = await Promise.all([
+  const [page, catalogue, { ranges, sample: sampleRanges }] = await Promise.all([
     loadGrindersIndex(perspective),
     loadGrinderCards(perspective),
     loadRanges(perspective),
@@ -66,6 +67,8 @@ async function GrindersContent({
         proAlt={pageShots.professionalSplit.alt}
         proFocus={pageShots.professionalSplit.focus}
       />
+
+      {page.sample || catalogue.sample || sampleRanges ? <SampleNote className="section-tight" /> : null}
 
       {/* Every range, under its audience. */}
       <section className="section border-b border-silver bg-white" aria-labelledby="ranges-heading">
