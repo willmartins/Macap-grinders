@@ -3,7 +3,6 @@ import { Suspense } from "react";
 
 import { GrinderModel } from "@/components/grinders/model";
 import { JsonLd } from "@/components/site/json-ld";
-import { SampleBanner } from "@/components/site/sample-banner";
 import { ThemeLock } from "@/components/site/theme-frame";
 import { TrackGrinderView } from "@/components/site/trackers";
 import { grinderFaqs } from "@/lib/faqs";
@@ -53,7 +52,6 @@ async function GrinderContent({ params }: { params: Params }) {
     <article>
       <ThemeLock theme={grinder.audience === "business" ? "professional" : "home"} />
       <TrackGrinderView slug={grinder.slug} name={grinder.name} audience={grinder.audience} />
-      {sample ? <SampleBanner /> : null}
       <GrinderModel
         grinder={grinder}
         sample={sample}

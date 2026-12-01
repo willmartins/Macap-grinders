@@ -85,6 +85,15 @@
 
 html {
   scroll-padding-top: calc(var(--chrome-h) + 0.75rem);
+  /*
+    Hold the scrollbar's width whether the page scrolls or not. Without this a short page,
+    such as the loading state between routes, drops the scrollbar, the viewport grows by
+    its width, and everything right-aligned in the header slides across and back.
+    overflow-y does the work: scrollbar-gutter alone is ignored while the root overflow
+    is visible. The gutter is kept for the platforms that draw scrollbars as an overlay.
+  */
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 
 @theme inline {
@@ -996,15 +1005,24 @@ details:not([open]) > :not(summary) {
   align-items: stretch;
 }
 
+/* Each choice is its own card now, so it carries the hairline the grid used to draw. */
 .choice-card {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   min-width: 0;
+  border: 1px solid var(--silver);
   background: #ffffff;
   padding: 1.5rem;
   color: #000000;
   text-decoration: none;
+  transition: border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choice-card:hover {
+    border-color: var(--black);
+  }
 }
 
 .choice-card .display-sm {
@@ -1075,25 +1093,99 @@ details:not([open]) > :not(summary) {
   left: 0;
 }
 
-/* Banner height is on the document so chrome includes it before hydration. */
-html:has(.sample-banner) {
-  --banner-h: 2.75rem;
+/*
+  Featured grinder. The picture runs to the edge of the screen rather than sitting in a
+  box, and on the wide layout the words lie over it behind a veil. The frame stays 4:5,
+  the shape a film is shot in for a phone.
+*/
+.section-flush {
+  padding-block: 0;
 }
 
-.sample-banner {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: var(--z-banner);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  height: var(--banner-h);
+.featured-grinder {
+  position: relative;
+  display: grid;
+  gap: var(--gap-block);
   overflow: hidden;
-  background: var(--white);
-  color: var(--black);
+  padding-bottom: var(--space-standard);
+}
+
+.featured-grinder-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 68svh;
+  overflow: hidden;
+  background: #000000;
+}
+
+.featured-grinder-veil {
+  display: none;
+}
+
+.featured-grinder-copy {
+  position: relative;
+  z-index: 2;
+}
+
+/* One quiet line, not a table. */
+.featured-grinder-figures {
+  margin-top: 2.25rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.featured-grinder-sep {
+  margin-inline: 0.75rem;
+  color: rgb(255 255 255 / 0.35);
+}
+
+@media (min-width: 1024px) {
+  .featured-grinder {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding-bottom: 0;
+  }
+
+  /*
+    The picture holds the right of the screen and runs off every edge it meets, so only
+    its veiled left side shows. Its height is the band's, so the frame stays 4:5.
+  */
+  .featured-grinder-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 100%;
+    max-height: none;
+  }
+
+  .featured-grinder-veil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      var(--off-black) 0%,
+      var(--off-black) 28%,
+      rgb(17 17 17 / 0.85) 42%,
+      rgb(17 17 17 / 0.35) 58%,
+      rgb(17 17 17 / 0) 72%
+    );
+  }
+
+  .featured-grinder-copy {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .featured-grinder-copy > * {
+    max-width: 30rem;
+  }
 }
 
 .site-header {
@@ -1106,6 +1198,80 @@ html:has(.sample-banner) {
   border-bottom: 1px solid #e4e4e4;
   background: #ffffff;
   color: #000000;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+/*
+  Over the front page's photograph the header has no ground of its own and draws in
+  white. The first scroll brings the white ground back. Everything keys off currentColor,
+  so the logo, the links and the menu all follow.
+*/
+.site-header[data-over-hero="true"][data-solid="false"] {
+  border-bottom-color: transparent;
+  background: transparent;
+  color: #ffffff;
+}
+
+.site-header[data-over-hero="true"][data-solid="false"] a:not(.btn),
+.site-header[data-over-hero="true"][data-solid="false"] .site-menu > summary {
+  color: #ffffff;
+}
+
+/*
+  The open menu brings its own white panel, so its contents keep the ordinary colours
+  rather than inheriting the white the header draws in over the photograph.
+*/
+.site-header[data-over-hero="true"][data-solid="false"] .menu-panel a:not(.btn) {
+  color: var(--black);
+}
+
+.site-header[data-over-hero="true"][data-solid="false"] .menu-panel .btn {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+/* The same treatment the design system gives a button standing on a photograph. */
+.site-header[data-over-hero="true"][data-solid="false"] .btn {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #111111;
+}
+
+.site-header[data-over-hero="true"][data-solid="false"] .btn:hover {
+  border-color: var(--silver);
+  background: var(--silver);
+}
+
+/* With the header over it, the hero owns the whole viewport rather than what is left. */
+.model-hero[data-hero="true"] {
+  min-height: 100svh;
+}
+
+/*
+  A little more shade at the very top, on top of the hero's own scrim, so the white
+  header holds up over a busy photograph or a film. It sits on the scrim's layer:
+  above the picture, below the copy.
+*/
+.model-hero[data-hero="true"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: calc(var(--header-h) + 5rem);
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.12) 45%, rgb(0 0 0 / 0) 100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 .site-menu {

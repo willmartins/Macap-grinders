@@ -139,7 +139,7 @@ export function SplitHero({
     <header className="border-b border-silver">
       {/* The same full-bleed opening as a grinder page, so the front page sets the tone. */}
       {heroImage ? (
-        <div className="model-hero">
+        <div className="model-hero" data-hero="true">
           <div className="model-hero-media">
             <Image
               src={heroImage}
@@ -160,7 +160,7 @@ export function SplitHero({
           </div>
         </div>
       ) : null}
-      {/* Two choices on one hairline grid. The silver gap draws the rule between them. */}
+      {/* Two choices, each its own card, set apart by the grid's inner gap. */}
       <div className="home-choice">
         {heroImage ? null : (
           <div className="frame mb-[var(--gap-block)]">
@@ -169,7 +169,7 @@ export function SplitHero({
             <Heading className="type-h1 mt-3 max-w-3xl text-black">{title}</Heading>
           </div>
         )}
-        <div className="frame grid items-stretch gap-px border border-silver bg-silver md:grid-cols-2">
+        <div className="frame grid items-stretch gap-[var(--gap-inner)] md:grid-cols-2">
         <a href={audiencePages.home.path} className="choice-card">
           <p className="type-h2 max-w-[10ch] text-black">For the home.</p>
           <p className="type-lead max-w-[22rem] text-grey md:min-h-[3.4rem]">Studio and Leo, for a domestic counter.</p>

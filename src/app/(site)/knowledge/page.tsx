@@ -5,7 +5,6 @@ import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import { ContentPage } from "@/components/site/content-page";
 import { JsonLd } from "@/components/site/json-ld";
-import { SampleBanner } from "@/components/site/sample-banner";
 import { articleCardsJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
@@ -32,7 +31,6 @@ async function KnowledgeContent() {
   const count = (slug: string) => posts.posts.filter((post) => post.topicSlug === slug).length;
   return (
     <>
-      {posts.sample && !page.sample ? <SampleBanner /> : null}
       <ContentPage page={page} />
       {/* Topics as one row of links, then every article as a card. */}
       <section className="section" aria-labelledby="articles-heading">

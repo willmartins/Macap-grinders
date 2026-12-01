@@ -31,22 +31,16 @@ export function Header({ links: _links }: { links?: LinkItem[] }) {
   useLayoutEffect(() => {
     const apply = () => {
       const header = document.querySelector<HTMLElement>(".site-header");
-      const banner = document.querySelector<HTMLElement>(".sample-banner");
-      const bannerH = banner ? Math.ceil(banner.getBoundingClientRect().height) : 0;
       const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
-      const chrome = `${bannerH + headerH}px`;
       for (const node of [document.documentElement, document.body]) {
-        node.style.setProperty("--banner-h", `${bannerH}px`);
-        node.style.setProperty("--chrome-h", chrome);
+        node.style.setProperty("--chrome-h", `${headerH}px`);
         if (headerH > 0) node.style.setProperty("--header-h", `${headerH}px`);
       }
     };
     apply();
     const resize = new ResizeObserver(apply);
     const header = document.querySelector(".site-header");
-    const banner = document.querySelector(".sample-banner");
     if (header) resize.observe(header);
-    if (banner) resize.observe(banner);
     const mutations = new MutationObserver(apply);
     mutations.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("resize", apply);
@@ -64,8 +58,16 @@ export function Header({ links: _links }: { links?: LinkItem[] }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
+  // The front page opens on a full-bleed photograph, so the header sits over it
+  // until the first scroll brings its ground in.
+  const overHero = pathname === "/";
+
   return (
-    <header className="site-header" data-solid={solid ? "true" : "false"}>
+    <header
+      className="site-header"
+      data-solid={solid ? "true" : "false"}
+      data-over-hero={overHero ? "true" : "false"}
+    >
       <div className="frame flex min-h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="brand-lockup shrink-0" aria-label="Macap">
           <MacapLogo className="brand-logo" />

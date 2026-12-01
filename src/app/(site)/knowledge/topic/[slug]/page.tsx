@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { ArticleGrid } from "@/components/knowledge/article-card";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { TextLink } from "@/components/site/text-link";
-import { SampleBanner } from "@/components/site/sample-banner";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadPosts, loadTopics } from "@/sanity/lib/load";
@@ -37,7 +36,6 @@ async function TopicContent({ params }: { params: Promise<{ slug: string }> }) {
   const related = posts.posts.filter((post) => post.topicSlug === slug);
   return (
     <article>
-      {topics.sample || posts.sample ? <SampleBanner /> : null}
       <Breadcrumbs
         items={[
           { name: "Knowledge", path: "/knowledge" },

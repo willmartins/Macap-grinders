@@ -5,7 +5,6 @@ import { GrinderGrid } from "@/components/grinders/grinder-card";
 import { RangeGrid } from "@/components/grinders/range-card";
 import { SplitHero } from "@/components/site/bleed-hero";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { SampleBanner } from "@/components/site/sample-banner";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import { compareHref } from "@/lib/compare";
@@ -34,7 +33,7 @@ async function GrindersContent({
 }) {
   const filters = readFilters(await searchParams);
   const perspective = await draftPerspective();
-  const [page, catalogue, { ranges, sample: sampleRanges }] = await Promise.all([
+  const [page, catalogue, { ranges }] = await Promise.all([
     loadGrindersIndex(perspective),
     loadGrinderCards(perspective),
     loadRanges(perspective),
@@ -54,7 +53,6 @@ async function GrindersContent({
 
   return (
     <article>
-      {page.sample || catalogue.sample || sampleRanges ? <SampleBanner /> : null}
 
       {/* Two doors: the audience pages. */}
       <SplitHero
