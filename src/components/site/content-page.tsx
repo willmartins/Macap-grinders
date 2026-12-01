@@ -22,8 +22,12 @@ export function ContentPage({
           </div>
         </header>
       )}
-      {page.sample ? <SampleNote className="section-tight" /> : null}
-      <PageBuilder sections={page.sections} journey={journey} context={context} />
+      <PageBuilder
+        sections={page.sections}
+        journey={journey}
+        context={context}
+        afterHero={page.sample ? <SampleNote className="section-tight" /> : null}
+      />
     </article>
   );
 }
