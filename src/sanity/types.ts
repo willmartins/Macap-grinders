@@ -1098,6 +1098,44 @@ export type Faq = {
   answer: string;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -1248,6 +1286,8 @@ export type AllSanitySchemaTypes =
   | RichText
   | HeroBanner
   | Faq
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -7931,11 +7971,11 @@ export type RANGES_QUERY_RESULT = Array<{
     imageAlt: string | null;
     image: {
       alt: string | null;
-      asset: SanityImageAssetReference | null;
+      asset: SanityImageAssetReference;
       crop: SanityImageCrop | null;
       hotspot: SanityImageHotspot | null;
       lqip: string | null;
-    } | null;
+    };
   } | null;
   modelCount: number;
 }>;
@@ -7963,11 +8003,11 @@ export type RANGE_QUERY_RESULT = {
     imageAlt: string | null;
     image: {
       alt: string | null;
-      asset: SanityImageAssetReference | null;
+      asset: SanityImageAssetReference;
       crop: SanityImageCrop | null;
       hotspot: SanityImageHotspot | null;
       lqip: string | null;
-    } | null;
+    };
   } | null;
   story: BlockContent | null;
   features: Array<{
@@ -8188,11 +8228,12 @@ export type SITEMAP_QUERY_RESULT = {
           | "/grinders"
           | "/grinders/home"
           | "/grinders/professional"
-          | "/knowledge";
+          | "/knowledge"
+          | null;
         _updatedAt: string;
       }
     | {
-        path: "/" | "/about" | "/contact" | "/grinders" | "/knowledge";
+        path: "/" | "/about" | "/contact" | "/grinders" | "/knowledge" | null;
         _updatedAt: string;
       }
   >;
