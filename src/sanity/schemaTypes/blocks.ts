@@ -558,7 +558,6 @@ export const pageBuilderMembers = [
   defineArrayMember({ type: "videoEmbed" }),
   defineArrayMember({ type: "kbPostGrid" }),
   defineArrayMember({ type: "quote" }),
-  defineArrayMember({ type: "contactBlock" }),
 ];
 
 export const sectionsField = defineField({
@@ -567,6 +566,18 @@ export const sectionsField = defineField({
   type: "array",
   of: pageBuilderMembers,
   description: "Add, remove and reorder the sections on this page.",
+});
+
+/**
+ * Page sections for the contact page. The enquiry form belongs here and nowhere else:
+ * another page points at this one with a call to action instead of carrying the form.
+ */
+export const contactSectionsField = defineField({
+  name: "sections",
+  title: "Page sections",
+  type: "array",
+  of: [...pageBuilderMembers, defineArrayMember({ type: "contactBlock" })],
+  description: "Add, remove and reorder the sections on this page. The enquiry form is the contact block.",
 });
 
 /** Page sections for the Home grinders and Professional grinders pages. A range grid is required. */
