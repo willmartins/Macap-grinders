@@ -1368,6 +1368,26 @@ main:has([data-hero]) {
   }
 }
 
+/* The grinder photograph fades when the visitor picks another finish. */
+@keyframes colour-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.colour-fade {
+  animation: colour-fade 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colour-fade {
+    animation: none;
+  }
+}
+
 .snap-row {
   scroll-padding-inline: var(--frame-inset);
 }

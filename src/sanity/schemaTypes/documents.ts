@@ -569,6 +569,52 @@ export const grinder = defineType({
       ],
     }),
     defineField({
+      name: "colours",
+      title: "Colours",
+      type: "array",
+      group: "media",
+      description:
+        "The finishes this grinder is sold in. The first one is shown when the page opens. Each finish needs a swatch, and a photograph of the grinder in that finish.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "grinderColour",
+          title: "Colour",
+          fields: [
+            defineField({
+              name: "name",
+              title: "Name",
+              type: "string",
+              description: "The finish, without the code. For example Wrinkled white.",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "code",
+              title: "Code",
+              type: "string",
+              description: "The Macap finish code, if there is one. For example C04.",
+            }),
+            defineField({
+              name: "optional",
+              title: "Optional extra",
+              type: "boolean",
+              description: "Turn this on for a finish that is not part of the standard range.",
+              initialValue: false,
+            }),
+            imageWithAlt(
+              "swatch",
+              "Swatch",
+              "A small photograph of the finish itself. This is what the visitor clicks.",
+            ),
+            imageWithAlt("photo", "Photograph", "The grinder in this finish."),
+          ],
+          preview: {
+            select: { title: "name", subtitle: "code", media: "swatch" },
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: "specs",
       title: "Specifications",
       type: "grinderSpecs",

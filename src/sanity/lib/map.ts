@@ -14,6 +14,7 @@ import type {
   GrindType,
   Grinder,
   GrinderCard,
+  GrinderColour,
   GrinderStatus,
   Group,
   Journey,
@@ -229,6 +230,7 @@ function mapDetail(value: unknown): Grinder | null {
     imageLqip: image.lqip || card.imageLqip,
     answerFirst: display(value.answerFirst),
     gallery: mapGallery(value.gallery),
+    colours: mapColours(value.colours),
     specs: mapSpecs(value.specs, value.extraSpecs),
     faqs: mapFaqs(value.faqs),
     relatedGrinders: mapCards(value.relatedGrinders),
@@ -237,6 +239,29 @@ function mapDetail(value: unknown): Grinder | null {
     catalogueLabel: display(value.catalogueLabel).trim() || null,
     seo: mapSeo(value),
   };
+}
+
+function mapColours(value: unknown): GrinderColour[] {
+  return list(value).flatMap((item, index) => {
+    if (!isRecord(item)) return [];
+    const name = display(item.name).trim();
+    if (!name) return [];
+    const swatch = picture(item.swatch, 160);
+    const photo = picture(item.photo, 1200);
+    return [
+      {
+        _key: logic(item._key) || `colour-${index}`,
+        name,
+        code: display(item.code).trim() || null,
+        optional: item.optional === true,
+        swatchUrl: swatch.url,
+        swatchAlt: swatch.alt || `The ${name} finish.`,
+        imageUrl: photo.url,
+        imageAlt: photo.alt,
+        imageLqip: photo.lqip,
+      },
+    ];
+  });
 }
 
 function mapGallery(value: unknown): GalleryImage[] {

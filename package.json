@@ -12,7 +12,8 @@
     "check:seo": "tsx scripts/check-structured-data.ts",
     "brand:icons": "node scripts/brand-icons.mjs",
     "typegen": "sanity schema extract --enforce-required-fields --force && sanity typegen generate",
-    "import:content": "node --experimental-strip-types scripts/import/index.ts"
+    "import:content": "node --experimental-strip-types scripts/import/index.ts",
+    "import:colours": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/import/colours.ts"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.3",

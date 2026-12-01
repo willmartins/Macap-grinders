@@ -1,4 +1,4 @@
-import { articleShots, collectionShot, grinderMedia, pageShots } from "@/lib/imagery";
+import { articleShots, collectionShot, grinderColours, grinderMedia, pageShots } from "@/lib/imagery";
 import type {
   ArticleCard,
   Author,
@@ -114,12 +114,13 @@ export const sampleGroups: Group[] = [
 ];
 
 function makeGrinder(
-  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "gallery" | "motorPowerW">,
+  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "gallery" | "colours" | "motorPowerW">,
 ): Grinder {
   return {
     ...input,
     motorPowerW: input.specs.motorPowerW,
     gallery: [],
+    colours: [],
     relatedGrinders: [],
     relatedArticles: [],
   };
@@ -577,6 +578,22 @@ for (const grinder of sampleGrinders) {
     _key: `${grinder.slug}-photo-${index}`,
     url: item.src,
     alt: item.alt,
+  }));
+}
+
+for (const grinder of sampleGrinders) {
+  const colours = grinderColours[grinder.slug];
+  if (!colours) continue;
+  grinder.colours = colours.map((colour, index) => ({
+    _key: `${grinder.slug}-colour-${index}`,
+    name: colour.name,
+    code: colour.code,
+    optional: colour.optional,
+    swatchUrl: colour.swatch.src,
+    swatchAlt: colour.swatch.alt,
+    imageUrl: colour.photo.src,
+    imageAlt: colour.photo.alt,
+    imageLqip: null,
   }));
 }
 

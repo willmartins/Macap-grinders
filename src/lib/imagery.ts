@@ -311,3 +311,615 @@ export function focusFor(src: string | null | undefined): string {
   if (!src) return "center";
   return catalogue.find((item) => item.src === src)?.focus ?? "center";
 }
+
+/**
+ * Finishes, taken from the previous Macap site. Each one has its own swatch and its own
+ * photograph of the grinder, so the picture changes with the finish.
+ * Swap a URL here when the files move into the new Sanity project.
+ */
+export type ColourShot = {
+  name: string;
+  code: string | null;
+  optional: boolean;
+  swatch: Shot;
+  photo: Shot;
+};
+
+export const grinderColours: Record<string, ColourShot[]> = {
+  "supra-68": [
+    {
+      name: "Black",
+      code: null,
+      optional: false,
+      swatch: shot(
+        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "Swatch of the Black finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "dbc043261214f460c8149f1f1dc6981e39e5ad7e-1150x1152.png",
+        "Macap Supra 68 grinder in Black.",
+        1150,
+        1152,
+      ),
+    },
+    {
+      name: "White",
+      code: null,
+      optional: false,
+      swatch: shot(
+        "8baa501cd40077b1109467217c125333dc32b79f-161x161.png",
+        "Swatch of the White finish.",
+        161,
+        161,
+      ),
+      photo: shot(
+        "4f1d78c9e841d332e61ae8d846578748ea59772c-1152x1152.png",
+        "Macap Supra 68 grinder in White.",
+        1152,
+        1152,
+      ),
+    },
+  ],
+  "supra-83": [
+    {
+      name: "Black",
+      code: null,
+      optional: false,
+      swatch: shot(
+        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "Swatch of the Black finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "89d515fdc95b66d7efb9a14b3297bd80418b37a2-1200x1200.png",
+        "Macap Supra 83 grinder in Black.",
+        1200,
+        1200,
+      ),
+    },
+    {
+      name: "White",
+      code: null,
+      optional: false,
+      swatch: shot(
+        "8baa501cd40077b1109467217c125333dc32b79f-161x161.png",
+        "Swatch of the White finish.",
+        161,
+        161,
+      ),
+      photo: shot(
+        "28694b1dccd6b8ce4d0ff5760a546d2b830a1146-1200x1200.png",
+        "Macap Supra 83 grinder in White.",
+        1200,
+        1200,
+      ),
+    },
+  ],
+  "supra-68-g-series": [
+    {
+      name: "Black",
+      code: null,
+      optional: false,
+      swatch: shot(
+        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "Swatch of the Black finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "dbc043261214f460c8149f1f1dc6981e39e5ad7e-1150x1152.png",
+        "Macap Supra 68 G Series grinder in Black.",
+        1150,
+        1152,
+      ),
+    },
+    {
+      name: "White",
+      code: null,
+      optional: false,
+      swatch: shot(
+        "8baa501cd40077b1109467217c125333dc32b79f-161x161.png",
+        "Swatch of the White finish.",
+        161,
+        161,
+      ),
+      photo: shot(
+        "4f1d78c9e841d332e61ae8d846578748ea59772c-1152x1152.png",
+        "Macap Supra 68 G Series grinder in White.",
+        1152,
+        1152,
+      ),
+    },
+  ],
+  "leo-55": [
+    {
+      name: "Black satin",
+      code: "C20",
+      optional: false,
+      swatch: shot(
+        "1dcc5f3a82fa55a7d67fc7f3dbf18fa2ea75322f-81x81.png",
+        "Swatch of the C20 Black satin finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "aba6420f9d2c2c25e9406f464d22fb35ff997e55-1000x1000.webp",
+        "Macap Leo 55 grinder in C20 Black satin.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Wrinkled white",
+      code: "C04",
+      optional: false,
+      swatch: shot(
+        "869812acb015e0780fa73e7d0551e39862dbfffb-81x81.png",
+        "Swatch of the C04 Wrinkled white finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "e4cd98eace755237b915df7062954b88d6f9c135-1000x1000.webp",
+        "Macap Leo 55 grinder in C04 Wrinkled white.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Grey satin",
+      code: "C09",
+      optional: false,
+      swatch: shot(
+        "5f9d948e5a55ca67192f9e83449fa5c088029dd4-81x81.png",
+        "Swatch of the C09 Grey satin finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "aa9e71c94c879e36241e6bdd71999d019e6dbb74-1000x1000.webp",
+        "Macap Leo 55 grinder in C09 Grey satin.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Chrome",
+      code: "C83",
+      optional: true,
+      swatch: shot(
+        "5b34fdd03e7937eb18631ddb71946bec4610ea16-81x81.png",
+        "Swatch of the C83 Chrome finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "131236677cad9553c72353cb0080cc5de81b9ce7-1000x1000.webp",
+        "Macap Leo 55 grinder in C83 Chrome.",
+        1000,
+        1000,
+      ),
+    },
+  ],
+  "m7": [
+    {
+      name: "Black",
+      code: "C18",
+      optional: false,
+      swatch: shot(
+        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "Swatch of the C18 Black finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "31aa327c0ed7f1a574e33b90bab7823c67845928-1000x1000.webp",
+        "Macap M7 grinder in C18 Black.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "White",
+      code: "C05",
+      optional: false,
+      swatch: shot(
+        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "Swatch of the C05 White finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "63050c517f7c10e5e531d17a69fbb796433b0aaa-1000x1000.webp",
+        "Macap M7 grinder in C05 White.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Silver grey",
+      code: "C10",
+      optional: false,
+      swatch: shot(
+        "d32d8bcedebaef687388002c641948c3dd9f2d80-81x81.png",
+        "Swatch of the C10 Silver grey finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "4f926a4e238dfd084bda814b72a8888d32af18b2-1000x1000.webp",
+        "Macap M7 grinder in C10 Silver grey.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Red",
+      code: "C24",
+      optional: false,
+      swatch: shot(
+        "7daf813afd804ffa76e340e62d9063947d98d908-81x81.png",
+        "Swatch of the C24 Red finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "cc85cdcf20cbb5e42c789a96284863bf43869ce5-1000x1000.webp",
+        "Macap M7 grinder in C24 Red.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Chrome",
+      code: "C83",
+      optional: true,
+      swatch: shot(
+        "5b34fdd03e7937eb18631ddb71946bec4610ea16-81x81.png",
+        "Swatch of the C83 Chrome finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "d4d49afc6ce773cbb7168dface2cd307c3dbc0ea-1000x1000.webp",
+        "Macap M7 grinder in C83 Chrome.",
+        1000,
+        1000,
+      ),
+    },
+  ],
+  "mx": [
+    {
+      name: "Black",
+      code: "C18",
+      optional: false,
+      swatch: shot(
+        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "Swatch of the C18 Black finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "f0d5e7276ab9cbbb2c4a0b533f6e317714f7ddbb-1000x1000.webp",
+        "Macap MX grinder in C18 Black.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "White",
+      code: "C05",
+      optional: false,
+      swatch: shot(
+        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "Swatch of the C05 White finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "fbe9f7c31acd0499f1ea1adaf9d7b876ab07935a-1000x1000.webp",
+        "Macap MX grinder in C05 White.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Silver grey",
+      code: "C10",
+      optional: false,
+      swatch: shot(
+        "d32d8bcedebaef687388002c641948c3dd9f2d80-81x81.png",
+        "Swatch of the C10 Silver grey finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "10ba81372447efb77d746599956c704db281ff3a-1000x1000.webp",
+        "Macap MX grinder in C10 Silver grey.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Red",
+      code: "C24",
+      optional: false,
+      swatch: shot(
+        "7daf813afd804ffa76e340e62d9063947d98d908-81x81.png",
+        "Swatch of the C24 Red finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "e28ba631192e8f322ae5a6d2c0423b738cccb7e2-1000x1000.webp",
+        "Macap MX grinder in C24 Red.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Chrome",
+      code: "C83",
+      optional: true,
+      swatch: shot(
+        "5b34fdd03e7937eb18631ddb71946bec4610ea16-81x81.png",
+        "Swatch of the C83 Chrome finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "42b597ac6dcf079b2737e0ea9d4d71093766a67a-1000x1000.webp",
+        "Macap MX grinder in C83 Chrome.",
+        1000,
+        1000,
+      ),
+    },
+  ],
+  "m2m-domus": [
+    {
+      name: "Black",
+      code: "C18",
+      optional: false,
+      swatch: shot(
+        "20a74ad71b3f66d520faea0a2ba6a523225023f4-161x161.png",
+        "Swatch of the C18 Black finish.",
+        161,
+        161,
+      ),
+      photo: shot(
+        "c637eda0b32f1972ba91af924a6ecce1e54a66e1-1000x1000.webp",
+        "Macap M2M Domus grinder in C18 Black.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "White",
+      code: "C05",
+      optional: false,
+      swatch: shot(
+        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "Swatch of the C05 White finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "2236ed1873862baa33b4b377dec7a0fb5e8515eb-1000x1000.webp",
+        "Macap M2M Domus grinder in C05 White.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Matt ivory",
+      code: "C06",
+      optional: false,
+      swatch: shot(
+        "e23085c429aaca09b9043bee7dd9ec19e894c161-80x80.png",
+        "Swatch of the C06 Matt ivory finish.",
+        80,
+        80,
+      ),
+      photo: shot(
+        "d1d58c048e7ea571ef8e8391d70ef3d9651986b8-1000x1000.webp",
+        "Macap M2M Domus grinder in C06 Matt ivory.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Silver grey",
+      code: "C10",
+      optional: false,
+      swatch: shot(
+        "e8f2ebafd9f625535c76d637571243719f37f24d-80x80.png",
+        "Swatch of the C10 Silver grey finish.",
+        80,
+        80,
+      ),
+      photo: shot(
+        "016a1efa10b5f54e92729d498f613b8fc19f4e1e-1000x1000.webp",
+        "Macap M2M Domus grinder in C10 Silver grey.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Matt petroleum",
+      code: "C48",
+      optional: false,
+      swatch: shot(
+        "2d345be3ef7b331e1515424e7b84c60cdf8c1777-80x80.png",
+        "Swatch of the C48 Matt petroleum finish.",
+        80,
+        80,
+      ),
+      photo: shot(
+        "406dc6f637deff1051b4dcff3e3cb7a748f0272a-1000x1000.png",
+        "Macap M2M Domus grinder in C48 Matt petroleum.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Chrome",
+      code: "C83",
+      optional: true,
+      swatch: shot(
+        "5b34fdd03e7937eb18631ddb71946bec4610ea16-81x81.png",
+        "Swatch of the C83 Chrome finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "75e9e3fcfa41f0f955605833cd7d4205fc7c1d90-1000x1000.webp",
+        "Macap M2M Domus grinder in C83 Chrome.",
+        1000,
+        1000,
+      ),
+    },
+  ],
+  "m2e-domus": [
+    {
+      name: "Black",
+      code: "C18",
+      optional: false,
+      swatch: shot(
+        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "Swatch of the C18 Black finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "d3d162eb84348f193fb8a347fb62b5e5852ccd94-1000x1000.webp",
+        "Macap M2E Domus grinder in C18 Black.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "White",
+      code: "C05",
+      optional: false,
+      swatch: shot(
+        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "Swatch of the C05 White finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "e1b153b3b5723d478b246b92e0d495ea788f4117-1000x1000.webp",
+        "Macap M2E Domus grinder in C05 White.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Matt ivory",
+      code: "C06",
+      optional: false,
+      swatch: shot(
+        "f2d960ea689c1405a10a362ca61d58ba4d4eea81-80x81.png",
+        "Swatch of the C06 Matt ivory finish.",
+        80,
+        81,
+      ),
+      photo: shot(
+        "bc7f6fabc796d74979da5405cb52838c4c7d1d96-1000x1000.webp",
+        "Macap M2E Domus grinder in C06 Matt ivory.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Silver grey",
+      code: "C10",
+      optional: false,
+      swatch: shot(
+        "d32d8bcedebaef687388002c641948c3dd9f2d80-81x81.png",
+        "Swatch of the C10 Silver grey finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "21817f8e90e41093a9fbff9a2ab4e5116d24e159-1000x1000.webp",
+        "Macap M2E Domus grinder in C10 Silver grey.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Matt petroleum",
+      code: "C48",
+      optional: false,
+      swatch: shot(
+        "353e2fff713e4a1d4dabf7998eee1a8ace73ec93-80x81.png",
+        "Swatch of the C48 Matt petroleum finish.",
+        80,
+        81,
+      ),
+      photo: shot(
+        "5eebf3eca629174d87295e4363da8860574ab46a-1000x1000.webp",
+        "Macap M2E Domus grinder in C48 Matt petroleum.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Chrome",
+      code: "C83",
+      optional: true,
+      swatch: shot(
+        "5b34fdd03e7937eb18631ddb71946bec4610ea16-81x81.png",
+        "Swatch of the C83 Chrome finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "3c9bee08542010b02d5491c87806c89a830fe49e-1000x1000.webp",
+        "Macap M2E Domus grinder in C83 Chrome.",
+        1000,
+        1000,
+      ),
+    },
+  ],
+  "m2d-silent": [
+    {
+      name: "Black",
+      code: "C18",
+      optional: false,
+      swatch: shot(
+        "20a74ad71b3f66d520faea0a2ba6a523225023f4-161x161.png",
+        "Swatch of the C18 Black finish.",
+        161,
+        161,
+      ),
+      photo: shot(
+        "df41a22c7b143275fc7d6d5adf13e64a998ede84-1000x1000.webp",
+        "Macap M2D Silent grinder in C18 Black.",
+        1000,
+        1000,
+      ),
+    },
+    {
+      name: "Chrome",
+      code: "C83",
+      optional: true,
+      swatch: shot(
+        "5b34fdd03e7937eb18631ddb71946bec4610ea16-81x81.png",
+        "Swatch of the C83 Chrome finish.",
+        81,
+        81,
+      ),
+      photo: shot(
+        "f38c5c0c9b1521122d1df4d4a5e9f1ce566166b9-1000x1000.webp",
+        "Macap M2D Silent grinder in C83 Chrome.",
+        1000,
+        1000,
+      ),
+    },
+  ],
+};

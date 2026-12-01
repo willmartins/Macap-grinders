@@ -104,9 +104,22 @@ export type ArticleCard = {
   imageAlt?: string;
 };
 
+export type GrinderColour = {
+  _key: string;
+  name: string;
+  code: string | null;
+  optional: boolean;
+  swatchUrl: string | null;
+  swatchAlt: string;
+  imageUrl: string | null;
+  imageAlt: string;
+  imageLqip: string | null;
+};
+
 export type Grinder = GrinderCard & {
   answerFirst: string;
   gallery: GalleryImage[];
+  colours: GrinderColour[];
   specs: Specs;
   faqs: FaqItem[];
   relatedGrinders: GrinderCard[];
