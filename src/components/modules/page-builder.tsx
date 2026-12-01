@@ -414,7 +414,7 @@ export function PageBuilder({
                   {section.text ? (
                     <p className={`type-lead mt-5 max-w-2xl ${dark ? "text-white/80" : "text-grey"}`}>{section.text}</p>
                   ) : null}
-                  <p className="mt-8">
+                  <div className="mt-8 flex flex-wrap gap-3">
                     <ButtonLink
                       href={section.link.href}
                       label={section.link.label}
@@ -422,7 +422,16 @@ export function PageBuilder({
                       step={section.step}
                       className={dark ? "btn btn-on-photo" : "btn"}
                     />
-                  </p>
+                    {section.secondaryLink ? (
+                      <ButtonLink
+                        href={section.secondaryLink.href}
+                        label={section.secondaryLink.label}
+                        journey={journey}
+                        step={section.secondaryLink.label}
+                        className={dark ? "btn btn-secondary btn-on-photo" : "btn btn-secondary"}
+                      />
+                    ) : null}
+                  </div>
                 </div>
               ) : null}
 

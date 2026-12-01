@@ -799,6 +799,7 @@ export type CtaBanner = {
   heading: string;
   text?: string;
   link: Link;
+  secondaryLink?: Link;
   step?: string;
 };
 
@@ -1385,7 +1386,7 @@ export type SHELL_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  title,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    "imagePosition": imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_id == "homePage"][0]{  title,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    "imagePosition": imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type HOME_QUERY_RESULT =
   | {
       title: null;
@@ -1462,6 +1463,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -1495,6 +1497,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -1523,6 +1526,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -1620,6 +1624,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -1652,6 +1657,11 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
             body: null;
             features: null;
             faqs: null;
@@ -1684,6 +1694,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -1712,6 +1723,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: Array<{
@@ -1748,6 +1760,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -1819,6 +1832,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: Array<{
               _key: string;
@@ -1857,6 +1871,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -1964,6 +1979,7 @@ export type HOME_QUERY_RESULT =
               href: string;
             }> | null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2002,6 +2018,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             } | null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2030,6 +2047,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2073,6 +2091,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2101,6 +2120,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: BlockContent;
             features: null;
             faqs: null;
@@ -2129,6 +2149,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2200,6 +2221,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2245,6 +2267,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2278,6 +2301,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2375,6 +2399,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2407,6 +2432,11 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
             body: null;
             features: null;
             faqs: null;
@@ -2439,6 +2469,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2467,6 +2498,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: Array<{
@@ -2503,6 +2535,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2574,6 +2607,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: Array<{
               _key: string;
@@ -2612,6 +2646,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2719,6 +2754,7 @@ export type HOME_QUERY_RESULT =
               href: string;
             }> | null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2757,6 +2793,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             } | null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2785,6 +2822,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2828,6 +2866,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2856,6 +2895,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2884,6 +2924,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: BlockContent;
             features: null;
             faqs: null;
@@ -2912,6 +2953,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -2983,6 +3025,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3028,6 +3071,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3061,6 +3105,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3158,6 +3203,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3190,6 +3236,11 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
             body: null;
             features: null;
             faqs: null;
@@ -3222,6 +3273,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3250,6 +3302,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: Array<{
@@ -3286,6 +3339,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3357,6 +3411,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: Array<{
               _key: string;
@@ -3395,6 +3450,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3502,6 +3558,7 @@ export type HOME_QUERY_RESULT =
               href: string;
             }> | null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3540,6 +3597,7 @@ export type HOME_QUERY_RESULT =
               label: string;
               href: string;
             } | null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3568,6 +3626,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3611,6 +3670,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3639,6 +3699,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: BlockContent;
             features: null;
             faqs: null;
@@ -3667,6 +3728,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3738,6 +3800,7 @@ export type HOME_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -3764,7 +3827,7 @@ export type HOME_QUERY_RESULT =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: JOURNEY_QUERY
-// Query: *[_type == "journeyPage" && slug.current == $slug && language == "en-GB"][0]{  title,  "slug": slug.current,  audience,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "journeyPage" && slug.current == $slug && language == "en-GB"][0]{  title,  "slug": slug.current,  audience,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type JOURNEY_QUERY_RESULT = {
   title: string;
   slug: string;
@@ -3790,6 +3853,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -3823,6 +3887,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -3920,6 +3985,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -3952,6 +4018,11 @@ export type JOURNEY_QUERY_RESULT = {
           label: string;
           href: string;
         };
+        secondaryLink: {
+          _key: null;
+          label: string;
+          href: string;
+        } | null;
         body: null;
         features: null;
         faqs: null;
@@ -3984,6 +4055,7 @@ export type JOURNEY_QUERY_RESULT = {
           label: string;
           href: string;
         };
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4012,6 +4084,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: Array<{
@@ -4048,6 +4121,7 @@ export type JOURNEY_QUERY_RESULT = {
           label: string;
           href: string;
         };
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4119,6 +4193,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: Array<{
           _key: string;
@@ -4157,6 +4232,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4264,6 +4340,7 @@ export type JOURNEY_QUERY_RESULT = {
           href: string;
         }> | null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4302,6 +4379,7 @@ export type JOURNEY_QUERY_RESULT = {
           label: string;
           href: string;
         } | null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4330,6 +4408,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4373,6 +4452,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4401,6 +4481,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4429,6 +4510,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: BlockContent;
         features: null;
         faqs: null;
@@ -4457,6 +4539,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4528,6 +4611,7 @@ export type JOURNEY_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -4553,7 +4637,7 @@ export type JOURNEY_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SIMPLE_PAGE_QUERY
-// Query: *[_id == $id][0]{  title,  introduction,  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_id == $id][0]{  title,  introduction,  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type SIMPLE_PAGE_QUERY_RESULT =
   | {
       title: null;
@@ -4630,6 +4714,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -4663,6 +4748,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -4691,6 +4777,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -4788,6 +4875,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -4820,6 +4908,11 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
             body: null;
             features: null;
             faqs: null;
@@ -4852,6 +4945,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -4880,6 +4974,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: Array<{
@@ -4916,6 +5011,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -4992,6 +5088,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: Array<{
               _key: string;
@@ -5030,6 +5127,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5137,6 +5235,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               href: string;
             }> | null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5175,6 +5274,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             } | null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5203,6 +5303,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5246,6 +5347,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5274,6 +5376,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: BlockContent;
             features: null;
             faqs: null;
@@ -5302,6 +5405,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5378,6 +5482,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5423,6 +5528,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5456,6 +5562,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5553,6 +5660,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5585,6 +5693,11 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
             body: null;
             features: null;
             faqs: null;
@@ -5617,6 +5730,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5645,6 +5759,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: Array<{
@@ -5681,6 +5796,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5757,6 +5873,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: Array<{
               _key: string;
@@ -5795,6 +5912,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5902,6 +6020,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               href: string;
             }> | null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5940,6 +6059,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             } | null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -5968,6 +6088,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6011,6 +6132,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6039,6 +6161,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6067,6 +6190,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: BlockContent;
             features: null;
             faqs: null;
@@ -6095,6 +6219,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6171,6 +6296,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6216,6 +6342,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6249,6 +6376,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6346,6 +6474,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6378,6 +6507,11 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
             body: null;
             features: null;
             faqs: null;
@@ -6410,6 +6544,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6438,6 +6573,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: Array<{
@@ -6474,6 +6610,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             };
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6550,6 +6687,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: Array<{
               _key: string;
@@ -6588,6 +6726,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6695,6 +6834,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               href: string;
             }> | null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6733,6 +6873,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
               label: string;
               href: string;
             } | null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6761,6 +6902,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6804,6 +6946,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6832,6 +6975,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: BlockContent;
             features: null;
             faqs: null;
@@ -6860,6 +7004,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -6936,6 +7081,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             image: null;
             links: null;
             link: null;
+            secondaryLink: null;
             body: null;
             features: null;
             faqs: null;
@@ -7120,7 +7266,7 @@ export type GRINDER_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: COLLECTION_QUERY
-// Query: *[_type == "grinderCollection" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, summary, answerFirst, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "grinderCollection" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, summary, answerFirst, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type COLLECTION_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -7178,6 +7324,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7211,6 +7358,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7239,6 +7387,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7336,6 +7485,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7368,6 +7518,11 @@ export type COLLECTION_QUERY_RESULT = {
           label: string;
           href: string;
         };
+        secondaryLink: {
+          _key: null;
+          label: string;
+          href: string;
+        } | null;
         body: null;
         features: null;
         faqs: null;
@@ -7400,6 +7555,7 @@ export type COLLECTION_QUERY_RESULT = {
           label: string;
           href: string;
         };
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7428,6 +7584,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: Array<{
@@ -7464,6 +7621,7 @@ export type COLLECTION_QUERY_RESULT = {
           label: string;
           href: string;
         };
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7540,6 +7698,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: Array<{
           _key: string;
@@ -7578,6 +7737,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7685,6 +7845,7 @@ export type COLLECTION_QUERY_RESULT = {
           href: string;
         }> | null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7723,6 +7884,7 @@ export type COLLECTION_QUERY_RESULT = {
           label: string;
           href: string;
         } | null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7751,6 +7913,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7794,6 +7957,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7822,6 +7986,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: BlockContent;
         features: null;
         faqs: null;
@@ -7850,6 +8015,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;
@@ -7926,6 +8092,7 @@ export type COLLECTION_QUERY_RESULT = {
         image: null;
         links: null;
         link: null;
+        secondaryLink: null;
         body: null;
         features: null;
         faqs: null;

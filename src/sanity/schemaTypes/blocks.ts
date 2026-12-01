@@ -327,6 +327,12 @@ export const ctaBanner = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "secondaryLink",
+      title: "Second link",
+      type: "link",
+      description: "Optional. A quieter second button beside the first, such as Contact us.",
+    }),
+    defineField({
       name: "step",
       title: "Journey step name",
       type: "string",

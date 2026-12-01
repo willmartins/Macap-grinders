@@ -931,10 +931,7 @@ export const sampleHomeJourney: Journey = {
       text: "Choose by how you brew, then by how much you grind.",
       imageUrl: pageShots.homeJourney.src,
       imageAlt: pageShots.homeJourney.alt,
-      links: [
-        { _key: "h1", label: "See the ranges", href: "#home-grinders" },
-        { _key: "h2", label: "Compare two models", href: "/compare?m=m2m-domus,m2e-domus" },
-      ],
+      links: [],
     },
     {
       _key: "h-brew",
@@ -973,6 +970,7 @@ export const sampleHomeJourney: Journey = {
       heading: "Compare the Studio line",
       text: "M2M, M2E and M2D Silent, with the differences in plain language.",
       link: { _key: "hc", label: "Compare home grinders", href: "/compare?m=m2m-domus,m2e-domus,m2d-silent" },
+      secondaryLink: { _key: "hc2", label: "Contact us", href: "/contact" },
       step: "compare",
     },
     {
@@ -1013,10 +1011,7 @@ export const sampleProfessionalJourney: Journey = {
       text: "Choose by output, then by how you dose, then by the counter.",
       imageUrl: pageShots.professionalJourney.src,
       imageAlt: pageShots.professionalJourney.alt,
-      links: [
-        { _key: "p1", label: "See the ranges", href: "#professional-grinders" },
-        { _key: "p2", label: "Compare Supra 68 and 83", href: "/compare?m=supra-68,supra-83" },
-      ],
+      links: [],
     },
     {
       _key: "p-volume",
@@ -1059,6 +1054,7 @@ export const sampleProfessionalJourney: Journey = {
         label: "Open the compare tool",
         href: "/compare?m=supra-68,supra-83,leo-55",
       },
+      secondaryLink: { _key: "pc2", label: "Contact us", href: "/contact" },
       step: "compare",
     },
     {
