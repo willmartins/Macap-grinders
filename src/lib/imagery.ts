@@ -1,6 +1,6 @@
 /**
- * Sample photography from the previous Macap site (Sanity project xb4mqxnu).
- * Swap a URL here when the file moves into project u5o31ts3.
+ * Sample photography, shown where Sanity has no image of its own. The files came from
+ * the previous Macap site and now live in this project, so nothing here depends on it.
  * Left out: author-style portraits, and frames with Italian words set in the picture
  * (Host Milano title card, “qualità costante”).
  */
@@ -14,7 +14,7 @@ export type Shot = {
   focus: string;
 };
 
-const cdn = "https://cdn.sanity.io/images/xb4mqxnu/production";
+const cdn = "https://cdn.sanity.io/images/u5o31ts3/production";
 
 function shot(file: string, alt: string, width: number, height: number, focus = "center"): Shot {
   return { src: `${cdn}/${file}`, alt, width, height, focus };
@@ -22,68 +22,68 @@ function shot(file: string, alt: string, width: number, height: number, focus = 
 
 export const pageShots = {
   homeHero: shot(
-    "7846d779f999f9987ae2da6aa43bdf47cf9a254f-1400x1050.jpg",
+    "76783c0f549a7305404e5a924f6261e0df664d3a-1400x1050.jpg",
     "Close up of a Macap Supra 68 G Series grinder, with its touchscreen and grind adjustment collar.",
     1400,
     1050,
     "center 42%",
   ),
   homeSplit: shot(
-    "bc13d606a47248e2925f0631d01f3da0e1358af3-1920x1080.webp",
+    "2e21f9abfb8fb9b46e6f886c96f6ac4cb3fb11d3-1920x1080.jpg",
     "Macap M2M Domus grinder on a wooden kitchen counter.",
     1920,
     1080,
     "center 62%",
   ),
   professionalSplit: shot(
-    "a257bb9ccf284481a23741303e466408eab8ee11-2400x1600.jpg",
+    "b8c6d68514582f7956e1ac1dfde7567093d618f7-2400x1600.jpg",
     "Macap grinder on a cafe counter with cups and a glass of water.",
     2400,
     1600,
     "center 45%",
   ),
   homeJourney: shot(
-    "1aab3f6692d4081c9afa4018ae8d2c17d3ec89aa-1920x1080.webp",
+    "392e0a417143fb190dde746489791f18dd7e968b-1920x1080.jpg",
     "Macap M2E Domus grinder on a kitchen counter beside a cup.",
     1920,
     1080,
     "center 58%",
   ),
   professionalJourney: shot(
-    "5377a00cd68e1c49e83dba59066f00c125505062-1800x1200.jpg",
+    "3d195324888ac5d4f05314d7c654ff5a93958b31-1800x1200.jpg",
     "Black and white photograph of a Macap grinder on a counter, with a blurred crowd behind it.",
     1800,
     1200,
     "center 40%",
   ),
   dose: shot(
-    "2b983db56e3ef8f5d15b6889d331377565c3d354-1334x890.jpg",
+    "6d1108a4a3c6d64705551adfb39324588796ef4a-1334x890.jpg",
     "Macap Supra 68 G grinder on a bar.",
     1334,
     890,
     "center 50%",
   ),
   supraWide: shot(
-    "bd4298250073711feb9f32eaa056dae7bb3f9db6-1200x801.jpg",
+    "85daa1eac0b6ef314b7b5d67a179e1e609524b0e-1200x801.jpg",
     "Macap Supra 68 grinder on a counter, wide view.",
     1200,
     801,
     "center 48%",
   ),
   aboutHero: shot(
-    "d508e46901997608172f5a61d754b3a821b2c55e-1920x1080.webp",
+    "479f9f46ed9f9b079fae7a306fadbee2880c90be-1920x1080.png",
     "Close view of a Macap grinder on the bench, with a hand on the machine.",
     1920,
     1080,
   ),
   aboutDetail: shot(
-    "38eec291fa9c0f96986b4316c5d9c0aad3a99479-1920x1920.webp",
+    "d6dfe283e1ca46972e51d963b1a562552ad0ef49-1920x1920.jpg",
     "Black and white photograph of a child between two vintage Doge grinders.",
     1920,
     1920,
   ),
   knowledgeHero: shot(
-    "bb5042c0c71080c2e889bf03e789f096ac62b5ef-2400x1600.jpg",
+    "1b591384cf792e52a43c6763b0648fa84389eeca-2400x1600.jpg",
     "Macap grinder on a cafe counter, with a barista at the espresso machine behind it.",
     2400,
     1600,
@@ -98,7 +98,7 @@ export const articleShots: Record<string, Shot> = {
     1899,
   ),
   "dialling-in-with-less-waste": shot(
-    "f08ef94a4a52d60e578e06d20f2f32be54d7e087-1200x1500.jpg",
+    "a70ad9b280cfdcc297e3c0f539e7c1221fcbe770-1200x1500.jpg",
     "Two people adjusting a white Macap Supra 68 grinder at an exhibition stand.",
     1200,
     1500,
@@ -107,31 +107,31 @@ export const articleShots: Record<string, Shot> = {
 
 export const collectionShots: Record<string, Shot> = {
   "home-espresso": shot(
-    "1aab3f6692d4081c9afa4018ae8d2c17d3ec89aa-1920x1080.webp",
+    "392e0a417143fb190dde746489791f18dd7e968b-1920x1080.jpg",
     "Macap M2E Domus grinder on a kitchen counter beside a cup.",
     1920,
     1080,
   ),
   "professional-espresso": shot(
-    "7b9da45e760c05371f99e83599d83b9c02c15bdd-1200x800.jpg",
+    "4834119f861eae801f204d175ac72a8807e7e74d-1200x800.jpg",
     "Macap Supra 83 grinder on a dark counter.",
     1200,
     800,
   ),
   "grind-by-weight": shot(
-    "2b983db56e3ef8f5d15b6889d331377565c3d354-1334x890.jpg",
+    "6d1108a4a3c6d64705551adfb39324588796ef4a-1334x890.jpg",
     "Macap Supra 68 G grinder on a bar.",
     1334,
     890,
   ),
   supra: shot(
-    "f790c22536751fe58810ca55372f72a11e82d89f-1200x1200.jpg",
+    "d4525759d03e682c5f8c8de3950ca93c0d19845d-1200x1200.jpg",
     "Macap Supra grinder, square crop.",
     1200,
     1200,
   ),
   studio: shot(
-    "bc13d606a47248e2925f0631d01f3da0e1358af3-1920x1080.webp",
+    "2e21f9abfb8fb9b46e6f886c96f6ac4cb3fb11d3-1920x1080.jpg",
     "Macap M2M Domus grinder on a wooden kitchen counter.",
     1920,
     1080,
@@ -141,7 +141,7 @@ export const collectionShots: Record<string, Shot> = {
 export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   "supra-68": {
     hero: shot(
-      "bd4298250073711feb9f32eaa056dae7bb3f9db6-1200x801.jpg",
+      "85daa1eac0b6ef314b7b5d67a179e1e609524b0e-1200x801.jpg",
       "Macap Supra 68 grinder on a counter, wide view.",
       1200,
       801,
@@ -149,7 +149,7 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
     ),
     gallery: [
       shot(
-        "f790c22536751fe58810ca55372f72a11e82d89f-1200x1200.jpg",
+        "d4525759d03e682c5f8c8de3950ca93c0d19845d-1200x1200.jpg",
         "Macap Supra grinder, square crop.",
         1200,
         1200,
@@ -164,7 +164,7 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   "supra-83": {
     hero: shot(
-      "7b9da45e760c05371f99e83599d83b9c02c15bdd-1200x800.jpg",
+      "4834119f861eae801f204d175ac72a8807e7e74d-1200x800.jpg",
       "Macap Supra 83 grinder on a dark counter.",
       1200,
       800,
@@ -174,7 +174,7 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   "supra-68-g-series": {
     hero: shot(
-      "2b983db56e3ef8f5d15b6889d331377565c3d354-1334x890.jpg",
+      "6d1108a4a3c6d64705551adfb39324588796ef4a-1334x890.jpg",
       "Macap Supra 68 G grinder on a bar.",
       1334,
       890,
@@ -184,20 +184,20 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   "leo-55": {
     hero: shot(
-      "f8c9e3eee2773dd1e5ff0e71682547eecda97d3d-1920x1080.webp",
+      "ea3f72b3ce0fc7b603e64eb5e7554fc3859e026c-1920x1080.jpg",
       "Macap Leo 55 grinder, front view.",
       1920,
       1080,
     ),
     gallery: [
       shot(
-        "b72312481e5fca2c588d71dd014eb5a066ceb3e7-1000x1000.webp",
+        "5e79bc15b64739af4bced5877f62599a45a367d4-1000x1000.png",
         "Macap Leo 55 grinder, detail.",
         1000,
         1000,
       ),
       shot(
-        "6cf5140186b54cdba4c9ae4c1dbacc2e54384c14-1000x1000.webp",
+        "73a981fd55f58527ade8bebb82df017f62ae8104-1000x1000.png",
         "Macap Leo 55 grinder, side detail.",
         1000,
         1000,
@@ -206,14 +206,14 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   m7: {
     hero: shot(
-      "a65083fa8a01dccc017b009cbb444bc45346ab66-3000x1800.webp",
+      "3ed844c9c7bad99da47d860282c398053eb663b3-3000x1800.png",
       "Macap M7 doser grinder.",
       3000,
       1800,
     ),
     gallery: [
       shot(
-        "20cd1dc98cb88ce66b9703c10e0bd55748ee5431-1000x1000.webp",
+        "dcdaf8f2f40203ac7fa33f365afa998c775e450f-1000x1000.jpg",
         "Macap M7 grinder, detail.",
         1000,
         1000,
@@ -222,14 +222,14 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   mx: {
     hero: shot(
-      "a7d22b95f9621812afa48f896067afc0306799f0-3000x1800.webp",
+      "7157313930c506f01c9df1d36b10235832607238-3000x1800.jpg",
       "Macap MX on-demand grinder.",
       3000,
       1800,
     ),
     gallery: [
       shot(
-        "f8e26df866ebe643d20a8f57b181fdc95f132aef-1000x1000.webp",
+        "36eb3718d0a1b0765063b4b062e33e818c412ea4-1000x1000.jpg",
         "Macap MX grinder, detail.",
         1000,
         1000,
@@ -238,20 +238,20 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   "m2m-domus": {
     hero: shot(
-      "bc13d606a47248e2925f0631d01f3da0e1358af3-1920x1080.webp",
+      "2e21f9abfb8fb9b46e6f886c96f6ac4cb3fb11d3-1920x1080.jpg",
       "Macap M2M Domus grinder on a wooden kitchen counter.",
       1920,
       1080,
     ),
     gallery: [
       shot(
-        "4f54452240b9979c7e76fcb3f58f3292fe6f98b3-1000x1000.webp",
+        "6ba9c24a73e599e5da169da024b3180b020b0398-1000x1000.jpg",
         "Macap M2M Domus grinder, detail.",
         1000,
         1000,
       ),
       shot(
-        "d3210a0c044cf2186657a2296a911bce86f9673c-1000x1000.webp",
+        "1b638f7a096a995de86c7104ae4f5ac577f2bb3a-1000x1000.jpg",
         "Macap M2M Domus grinder, second detail.",
         1000,
         1000,
@@ -260,14 +260,14 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   "m2e-domus": {
     hero: shot(
-      "1aab3f6692d4081c9afa4018ae8d2c17d3ec89aa-1920x1080.webp",
+      "392e0a417143fb190dde746489791f18dd7e968b-1920x1080.jpg",
       "Macap M2E Domus grinder on a kitchen counter beside a cup.",
       1920,
       1080,
     ),
     gallery: [
       shot(
-        "230d2d89de3b618dc7725fb41e7469e878a10582-1000x1000.webp",
+        "fdf116123c025a6523dae3e6cac7ab4408e659c4-1000x1000.jpg",
         "Macap M2E Domus grinder, detail.",
         1000,
         1000,
@@ -276,14 +276,14 @@ export const grinderMedia: Record<string, { hero: Shot; gallery: Shot[] }> = {
   },
   "m2d-silent": {
     hero: shot(
-      "77112bfd8ab9b17f2aeaa40e00e33469af7f64fe-1920x1080.webp",
+      "fc868d3f4efab838877b90cc50db99286251dc06-1920x1080.jpg",
       "Macap M2D Silent grinder.",
       1920,
       1080,
     ),
     gallery: [
       shot(
-        "9d0def52eef83c8158804f405c211f88c8db52e1-1000x1000.webp",
+        "764288e31d5213f355beaeccffa72a9f8b4a3039-1000x1000.jpg",
         "Macap M2D Silent grinder, detail.",
         1000,
         1000,
@@ -314,8 +314,8 @@ export function focusFor(src: string | null | undefined): string {
 
 /**
  * Finishes, taken from the previous Macap site. Each one has its own swatch and its own
- * photograph of the grinder, so the picture changes with the finish.
- * Swap a URL here when the files move into the new Sanity project.
+ * photograph of the grinder, so the picture changes with the finish. These are the
+ * fallback: a grinder in Sanity carries its own finishes on the colours field.
  */
 export type ColourShot = {
   name: string;
@@ -332,7 +332,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: null,
       optional: false,
       swatch: shot(
-        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "d240512009007b5237ff35ae14bf3d573e5faeda-81x81.png",
         "Swatch of the Black finish.",
         81,
         81,
@@ -349,13 +349,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: null,
       optional: false,
       swatch: shot(
-        "8baa501cd40077b1109467217c125333dc32b79f-161x161.png",
+        "f3125d804545d53adf922299854b499c1e6ee064-161x161.png",
         "Swatch of the White finish.",
         161,
         161,
       ),
       photo: shot(
-        "4f1d78c9e841d332e61ae8d846578748ea59772c-1152x1152.png",
+        "c278579e99e9df56515d187dfb069b551d3cf41d-1152x1152.png",
         "Macap Supra 68 grinder in White.",
         1152,
         1152,
@@ -368,13 +368,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: null,
       optional: false,
       swatch: shot(
-        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "d240512009007b5237ff35ae14bf3d573e5faeda-81x81.png",
         "Swatch of the Black finish.",
         81,
         81,
       ),
       photo: shot(
-        "89d515fdc95b66d7efb9a14b3297bd80418b37a2-1200x1200.png",
+        "3f4808d58f23f025d53d220c207d39324de04dfc-1200x1200.png",
         "Macap Supra 83 grinder in Black.",
         1200,
         1200,
@@ -385,13 +385,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: null,
       optional: false,
       swatch: shot(
-        "8baa501cd40077b1109467217c125333dc32b79f-161x161.png",
+        "f3125d804545d53adf922299854b499c1e6ee064-161x161.png",
         "Swatch of the White finish.",
         161,
         161,
       ),
       photo: shot(
-        "28694b1dccd6b8ce4d0ff5760a546d2b830a1146-1200x1200.png",
+        "55e7d384232fbd1670161b68175e04db0b5269e9-1200x1200.png",
         "Macap Supra 83 grinder in White.",
         1200,
         1200,
@@ -404,7 +404,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: null,
       optional: false,
       swatch: shot(
-        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "d240512009007b5237ff35ae14bf3d573e5faeda-81x81.png",
         "Swatch of the Black finish.",
         81,
         81,
@@ -421,13 +421,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: null,
       optional: false,
       swatch: shot(
-        "8baa501cd40077b1109467217c125333dc32b79f-161x161.png",
+        "f3125d804545d53adf922299854b499c1e6ee064-161x161.png",
         "Swatch of the White finish.",
         161,
         161,
       ),
       photo: shot(
-        "4f1d78c9e841d332e61ae8d846578748ea59772c-1152x1152.png",
+        "c278579e99e9df56515d187dfb069b551d3cf41d-1152x1152.png",
         "Macap Supra 68 G Series grinder in White.",
         1152,
         1152,
@@ -446,7 +446,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
         81,
       ),
       photo: shot(
-        "aba6420f9d2c2c25e9406f464d22fb35ff997e55-1000x1000.webp",
+        "ed98edaafe930732eea23edae87411d3f5055fae-1000x1000.jpg",
         "Macap Leo 55 grinder in C20 Black satin.",
         1000,
         1000,
@@ -457,13 +457,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C04",
       optional: false,
       swatch: shot(
-        "869812acb015e0780fa73e7d0551e39862dbfffb-81x81.png",
+        "edb2f11fc2b0545b6f658c00899cd3cffaf61668-81x81.png",
         "Swatch of the C04 Wrinkled white finish.",
         81,
         81,
       ),
       photo: shot(
-        "e4cd98eace755237b915df7062954b88d6f9c135-1000x1000.webp",
+        "f38b7b306d48ac7495348a710c91ed01c3294b25-1000x1000.jpg",
         "Macap Leo 55 grinder in C04 Wrinkled white.",
         1000,
         1000,
@@ -474,13 +474,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C09",
       optional: false,
       swatch: shot(
-        "5f9d948e5a55ca67192f9e83449fa5c088029dd4-81x81.png",
+        "189e319426d8019fa68e9947122c591d3d46b643-81x81.png",
         "Swatch of the C09 Grey satin finish.",
         81,
         81,
       ),
       photo: shot(
-        "aa9e71c94c879e36241e6bdd71999d019e6dbb74-1000x1000.webp",
+        "98d9684213328515ea0dbadd4f5df88f79d66e5f-1000x1000.jpg",
         "Macap Leo 55 grinder in C09 Grey satin.",
         1000,
         1000,
@@ -497,7 +497,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
         81,
       ),
       photo: shot(
-        "131236677cad9553c72353cb0080cc5de81b9ce7-1000x1000.webp",
+        "40b9e075ed1033716b0471484430d2c4ced2fd9a-1000x1000.jpg",
         "Macap Leo 55 grinder in C83 Chrome.",
         1000,
         1000,
@@ -510,13 +510,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C18",
       optional: false,
       swatch: shot(
-        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "d240512009007b5237ff35ae14bf3d573e5faeda-81x81.png",
         "Swatch of the C18 Black finish.",
         81,
         81,
       ),
       photo: shot(
-        "31aa327c0ed7f1a574e33b90bab7823c67845928-1000x1000.webp",
+        "47ac16b2937f1ac8c09a254b2235d6b64635bc27-1000x1000.jpg",
         "Macap M7 grinder in C18 Black.",
         1000,
         1000,
@@ -527,13 +527,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C05",
       optional: false,
       swatch: shot(
-        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "d82030e1df02ceeb13109b5ad164cc2f50501cbc-81x81.png",
         "Swatch of the C05 White finish.",
         81,
         81,
       ),
       photo: shot(
-        "63050c517f7c10e5e531d17a69fbb796433b0aaa-1000x1000.webp",
+        "3b00f5ad80f9c5508cebf37c93f7b661f5a09ab3-1000x1000.jpg",
         "Macap M7 grinder in C05 White.",
         1000,
         1000,
@@ -544,13 +544,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C10",
       optional: false,
       swatch: shot(
-        "d32d8bcedebaef687388002c641948c3dd9f2d80-81x81.png",
+        "60aa6e4c7226643a079d5e103226f6779b39182f-81x81.png",
         "Swatch of the C10 Silver grey finish.",
         81,
         81,
       ),
       photo: shot(
-        "4f926a4e238dfd084bda814b72a8888d32af18b2-1000x1000.webp",
+        "5c97edab117f94c72205118ebaf4cd68545a521c-1000x1000.jpg",
         "Macap M7 grinder in C10 Silver grey.",
         1000,
         1000,
@@ -561,13 +561,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C24",
       optional: false,
       swatch: shot(
-        "7daf813afd804ffa76e340e62d9063947d98d908-81x81.png",
+        "97edfa5278fe822c1ba69ec4c2c2ff062998369d-81x81.png",
         "Swatch of the C24 Red finish.",
         81,
         81,
       ),
       photo: shot(
-        "cc85cdcf20cbb5e42c789a96284863bf43869ce5-1000x1000.webp",
+        "5fa258cf2306aa3a8909ccbea16e35f890db98d6-1000x1000.jpg",
         "Macap M7 grinder in C24 Red.",
         1000,
         1000,
@@ -584,7 +584,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
         81,
       ),
       photo: shot(
-        "d4d49afc6ce773cbb7168dface2cd307c3dbc0ea-1000x1000.webp",
+        "3c8f7a4e8152ae76918f64d8f5c55e2a1ee7ed46-1000x1000.jpg",
         "Macap M7 grinder in C83 Chrome.",
         1000,
         1000,
@@ -597,13 +597,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C18",
       optional: false,
       swatch: shot(
-        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "d240512009007b5237ff35ae14bf3d573e5faeda-81x81.png",
         "Swatch of the C18 Black finish.",
         81,
         81,
       ),
       photo: shot(
-        "f0d5e7276ab9cbbb2c4a0b533f6e317714f7ddbb-1000x1000.webp",
+        "f2511811851f3c5b6c631d159aeea027e702cf43-1000x1000.jpg",
         "Macap MX grinder in C18 Black.",
         1000,
         1000,
@@ -614,13 +614,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C05",
       optional: false,
       swatch: shot(
-        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "d82030e1df02ceeb13109b5ad164cc2f50501cbc-81x81.png",
         "Swatch of the C05 White finish.",
         81,
         81,
       ),
       photo: shot(
-        "fbe9f7c31acd0499f1ea1adaf9d7b876ab07935a-1000x1000.webp",
+        "30139dfd5cedf559e691dce6593a9302e13c0ab3-1000x1000.jpg",
         "Macap MX grinder in C05 White.",
         1000,
         1000,
@@ -631,13 +631,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C10",
       optional: false,
       swatch: shot(
-        "d32d8bcedebaef687388002c641948c3dd9f2d80-81x81.png",
+        "60aa6e4c7226643a079d5e103226f6779b39182f-81x81.png",
         "Swatch of the C10 Silver grey finish.",
         81,
         81,
       ),
       photo: shot(
-        "10ba81372447efb77d746599956c704db281ff3a-1000x1000.webp",
+        "de9ac4d23d57358609da8edb63e7de763f2628d1-1000x1000.jpg",
         "Macap MX grinder in C10 Silver grey.",
         1000,
         1000,
@@ -648,13 +648,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C24",
       optional: false,
       swatch: shot(
-        "7daf813afd804ffa76e340e62d9063947d98d908-81x81.png",
+        "97edfa5278fe822c1ba69ec4c2c2ff062998369d-81x81.png",
         "Swatch of the C24 Red finish.",
         81,
         81,
       ),
       photo: shot(
-        "e28ba631192e8f322ae5a6d2c0423b738cccb7e2-1000x1000.webp",
+        "b46e24204512f5f669e5e27b2c5168c4a7d02975-1000x1000.jpg",
         "Macap MX grinder in C24 Red.",
         1000,
         1000,
@@ -671,7 +671,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
         81,
       ),
       photo: shot(
-        "42b597ac6dcf079b2737e0ea9d4d71093766a67a-1000x1000.webp",
+        "e891016eadb95a38973f5b5f6b455ba9d6fb9a83-1000x1000.jpg",
         "Macap MX grinder in C83 Chrome.",
         1000,
         1000,
@@ -684,13 +684,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C18",
       optional: false,
       swatch: shot(
-        "20a74ad71b3f66d520faea0a2ba6a523225023f4-161x161.png",
+        "af35c0ce82d75b335bf0d6d065935a01df85625a-161x161.png",
         "Swatch of the C18 Black finish.",
         161,
         161,
       ),
       photo: shot(
-        "c637eda0b32f1972ba91af924a6ecce1e54a66e1-1000x1000.webp",
+        "8c15d8c72d2923ea8043c1a90c15261a65232a15-1000x1000.jpg",
         "Macap M2M Domus grinder in C18 Black.",
         1000,
         1000,
@@ -701,13 +701,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C05",
       optional: false,
       swatch: shot(
-        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "d82030e1df02ceeb13109b5ad164cc2f50501cbc-81x81.png",
         "Swatch of the C05 White finish.",
         81,
         81,
       ),
       photo: shot(
-        "2236ed1873862baa33b4b377dec7a0fb5e8515eb-1000x1000.webp",
+        "e336eda92c2c3774a3a3da88720752f7291a8614-1000x1000.jpg",
         "Macap M2M Domus grinder in C05 White.",
         1000,
         1000,
@@ -718,13 +718,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C06",
       optional: false,
       swatch: shot(
-        "e23085c429aaca09b9043bee7dd9ec19e894c161-80x80.png",
+        "fedd8a3e8aada76206e1d6c83dfc9a181e3a2641-80x80.png",
         "Swatch of the C06 Matt ivory finish.",
         80,
         80,
       ),
       photo: shot(
-        "d1d58c048e7ea571ef8e8391d70ef3d9651986b8-1000x1000.webp",
+        "40848983ee90a309e46bbf9b8eaa4ff2e09fb0b8-1000x1000.jpg",
         "Macap M2M Domus grinder in C06 Matt ivory.",
         1000,
         1000,
@@ -735,13 +735,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C10",
       optional: false,
       swatch: shot(
-        "e8f2ebafd9f625535c76d637571243719f37f24d-80x80.png",
+        "0029dee654af19493a1b3ffb09228d61d544542d-80x80.png",
         "Swatch of the C10 Silver grey finish.",
         80,
         80,
       ),
       photo: shot(
-        "016a1efa10b5f54e92729d498f613b8fc19f4e1e-1000x1000.webp",
+        "6db2cd11fe17a3487cd3b00cece69e89b397e202-1000x1000.jpg",
         "Macap M2M Domus grinder in C10 Silver grey.",
         1000,
         1000,
@@ -752,7 +752,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C48",
       optional: false,
       swatch: shot(
-        "2d345be3ef7b331e1515424e7b84c60cdf8c1777-80x80.png",
+        "4fd8a66d796ade4a63fdf8101b24f7a7380f4a9d-80x80.png",
         "Swatch of the C48 Matt petroleum finish.",
         80,
         80,
@@ -775,7 +775,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
         81,
       ),
       photo: shot(
-        "75e9e3fcfa41f0f955605833cd7d4205fc7c1d90-1000x1000.webp",
+        "b90dbe454ecbd77eb43cda2d84f3983048f4ced1-1000x1000.jpg",
         "Macap M2M Domus grinder in C83 Chrome.",
         1000,
         1000,
@@ -788,13 +788,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C18",
       optional: false,
       swatch: shot(
-        "c0f8909a574a6f2252e03be3d0a9555d5796b76b-81x81.png",
+        "d240512009007b5237ff35ae14bf3d573e5faeda-81x81.png",
         "Swatch of the C18 Black finish.",
         81,
         81,
       ),
       photo: shot(
-        "d3d162eb84348f193fb8a347fb62b5e5852ccd94-1000x1000.webp",
+        "47ac3ee08e604b7fb35c26b3f4b9ec8a0426100b-1000x1000.jpg",
         "Macap M2E Domus grinder in C18 Black.",
         1000,
         1000,
@@ -805,13 +805,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C05",
       optional: false,
       swatch: shot(
-        "b0b5e3dac18d4e46267722bffbac1e736607846c-81x81.png",
+        "d82030e1df02ceeb13109b5ad164cc2f50501cbc-81x81.png",
         "Swatch of the C05 White finish.",
         81,
         81,
       ),
       photo: shot(
-        "e1b153b3b5723d478b246b92e0d495ea788f4117-1000x1000.webp",
+        "829f0eec1ec73bfef220cc380231b3e4e91024c5-1000x1000.jpg",
         "Macap M2E Domus grinder in C05 White.",
         1000,
         1000,
@@ -822,13 +822,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C06",
       optional: false,
       swatch: shot(
-        "f2d960ea689c1405a10a362ca61d58ba4d4eea81-80x81.png",
+        "d3ec0bb84da20523b35afda7540783c8d63cd455-80x81.png",
         "Swatch of the C06 Matt ivory finish.",
         80,
         81,
       ),
       photo: shot(
-        "bc7f6fabc796d74979da5405cb52838c4c7d1d96-1000x1000.webp",
+        "bfff050a6575fc09fa330616a57344a8fdb2ebd3-1000x1000.jpg",
         "Macap M2E Domus grinder in C06 Matt ivory.",
         1000,
         1000,
@@ -839,13 +839,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C10",
       optional: false,
       swatch: shot(
-        "d32d8bcedebaef687388002c641948c3dd9f2d80-81x81.png",
+        "60aa6e4c7226643a079d5e103226f6779b39182f-81x81.png",
         "Swatch of the C10 Silver grey finish.",
         81,
         81,
       ),
       photo: shot(
-        "21817f8e90e41093a9fbff9a2ab4e5116d24e159-1000x1000.webp",
+        "b3cb788993efebf1eeae71b8cad409389c746693-1000x1000.jpg",
         "Macap M2E Domus grinder in C10 Silver grey.",
         1000,
         1000,
@@ -856,13 +856,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C48",
       optional: false,
       swatch: shot(
-        "353e2fff713e4a1d4dabf7998eee1a8ace73ec93-80x81.png",
+        "45c3b872c6b6d6ec34bf6b34feff6037c15cd6b1-80x81.png",
         "Swatch of the C48 Matt petroleum finish.",
         80,
         81,
       ),
       photo: shot(
-        "5eebf3eca629174d87295e4363da8860574ab46a-1000x1000.webp",
+        "7475bcf83972e8a9a9b593ddfa7076f2b3ad2d0d-1000x1000.jpg",
         "Macap M2E Domus grinder in C48 Matt petroleum.",
         1000,
         1000,
@@ -879,7 +879,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
         81,
       ),
       photo: shot(
-        "3c9bee08542010b02d5491c87806c89a830fe49e-1000x1000.webp",
+        "21abcea29098e4e6ad7d673723de9070007fa6ce-1000x1000.jpg",
         "Macap M2E Domus grinder in C83 Chrome.",
         1000,
         1000,
@@ -892,13 +892,13 @@ export const grinderColours: Record<string, ColourShot[]> = {
       code: "C18",
       optional: false,
       swatch: shot(
-        "20a74ad71b3f66d520faea0a2ba6a523225023f4-161x161.png",
+        "af35c0ce82d75b335bf0d6d065935a01df85625a-161x161.png",
         "Swatch of the C18 Black finish.",
         161,
         161,
       ),
       photo: shot(
-        "df41a22c7b143275fc7d6d5adf13e64a998ede84-1000x1000.webp",
+        "40d09b2af5ac646aeffea50831fa4fd93b56cad6-1000x1000.jpg",
         "Macap M2D Silent grinder in C18 Black.",
         1000,
         1000,
@@ -915,7 +915,7 @@ export const grinderColours: Record<string, ColourShot[]> = {
         81,
       ),
       photo: shot(
-        "f38c5c0c9b1521122d1df4d4a5e9f1ce566166b9-1000x1000.webp",
+        "bc2e3f768ebd566e2c431469f0ad2f3007666a8e-1000x1000.jpg",
         "Macap M2D Silent grinder in C83 Chrome.",
         1000,
         1000,
