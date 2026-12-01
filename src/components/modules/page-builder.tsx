@@ -84,10 +84,11 @@ function SectionIntro({ heading, intro, step }: { heading?: string; intro?: stri
  * The ground a module sits on, from the design system: white by default,
  * light grey for reference content, off-black for the closing banner.
  */
-function groundFor(section: Section, isLast: boolean): string {
+function groundFor(section: Section, isLast: boolean, journey?: string): string {
   if (section._type === "specTable" || section._type === "comparisonTable") return "bg-light-grey";
   if (section._type === "ctaBanner" && isLast) return "bg-off-black text-white";
-  return "bg-white";
+  // An audience page opens on a white hero, so what follows takes a light ground to part from it.
+  return journey ? "bg-light-grey" : "bg-white";
 }
 
 export function PageBuilder({
@@ -247,7 +248,7 @@ export function PageBuilder({
           <section
             key={section._key}
             id={section._key}
-            className={`section ${groundFor(section, isLast)} ${rule(sectionIndex)} ${
+            className={`section ${groundFor(section, isLast, journey)} ${rule(sectionIndex)} ${
               section._type === "distributorLocator" ? "section-hero overflow-hidden" : ""
             }`.trim()}
           >

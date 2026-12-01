@@ -1292,7 +1292,13 @@ main {
   padding-top: var(--chrome-h);
 }
 
-main:has([data-hero]) {
+/*
+  The front page alone opens on a full-bleed photograph with the header over it. This asks
+  the header whether it is over a hero, rather than looking for a hero element in the page:
+  a hero node from the front page can survive a client-side route change, and then the
+  header turns solid while the next page keeps no offset and slides under it.
+*/
+body:has(.site-header[data-over-hero="true"]) main {
   padding-top: 0;
 }
 
@@ -1426,6 +1432,11 @@ main:has([data-hero]) {
   .stage-grid,
   .home-choice-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* The words sit against the middle of the photograph, not its top edge. */
+  .stage-copy {
+    align-self: center;
   }
 
   .stage-figures {

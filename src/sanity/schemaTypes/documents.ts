@@ -17,7 +17,12 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 import { countries, isCountryCode } from "@/lib/countries";
 import { languageField, seoField } from "@/sanity/schemaTypes/objects";
-import { audienceSectionsField, collectionSectionsField, sectionsField } from "@/sanity/schemaTypes/blocks";
+import {
+  audienceSectionsField,
+  collectionSectionsField,
+  contactSectionsField,
+  sectionsField,
+} from "@/sanity/schemaTypes/blocks";
 
 const audienceOptions = [
   { title: "Home", value: "home" },
@@ -217,7 +222,7 @@ export const contactPage = defineType({
       type: "text",
       rows: 3,
     }),
-    sectionsField,
+    contactSectionsField,
     seoField,
   ],
   preview: { prepare: () => ({ title: "Contact" }) },
