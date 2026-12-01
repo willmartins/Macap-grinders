@@ -17,7 +17,7 @@ Page sections share one name in code and in Sanity Studio. They are rendered by 
 | specTable | src/components/modules/page-builder.tsx | specTable | Any page section | A real HTML specification table for one grinder. |
 | comparisonTable | src/components/modules/page-builder.tsx | comparisonTable | Journeys | Side-by-side specifications and plain-language differences. |
 | faqAccordion | src/components/modules/page-builder.tsx | faqAccordion | Journeys, grinders, articles | Questions and answers, using disclosure elements. |
-| ctaBanner | src/components/modules/page-builder.tsx | ctaBanner | Home, journeys | A next step, such as compare or contact. |
+| ctaBanner | src/components/modules/page-builder.tsx | ctaBanner | Home, journeys, about | A next step, such as compare or contact. |
 | videoEmbed | src/components/modules/page-builder.tsx | videoEmbed | Any page section | A YouTube film. Other addresses are shown as links. |
 | kbPostGrid | src/components/modules/page-builder.tsx | kbPostGrid | Home, journeys, knowledge | A short list of knowledge articles. |
 | quote | src/components/modules/page-builder.tsx | quote | Any page section | A short quotation with an attribution. |
