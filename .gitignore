@@ -43,3 +43,4 @@ schema.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.colour-assets.json

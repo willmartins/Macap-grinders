@@ -56,6 +56,7 @@ const grinder = {
   imageAlt: "Supra 68",
   answerFirst: "The Supra 68 is a commercial espresso grinder. Flat burrs, 68 mm.",
   gallery: [],
+  colours: [],
   specs: {
     burrType: "flat",
     burrDiameterMm: 68,

@@ -220,6 +220,7 @@ export const GRINDER_QUERY = defineQuery(`*[_type == "grinder" && slug.current =
   "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
   "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
   gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },
+  colours[]{ _key, name, code, optional, swatch${sanityImage}, photo${sanityImage} },
   specs${specs},
   extraSpecs[]{ _key, label, value },
   faqs[]{ _key, question, answer },

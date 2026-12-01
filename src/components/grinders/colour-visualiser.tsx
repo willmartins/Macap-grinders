@@ -4,80 +4,23 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { SectionHeader } from "@/components/site/section-header";
-import type { Grinder } from "@/lib/content/types";
+import type { Grinder, GrinderColour } from "@/lib/content/types";
 
-/**
- * Finish colours are product data: they show the real powder coat, so they keep their own values
- * and are not part of the site palette.
- */
-type ColourOption = {
-  id: string;
-  name: string;
-  italianName: string;
-  hex: string;
-  borderHex?: string;
-  description: string;
-  code: string;
-  glowRgba: string;
-};
-
-const COLOUR_OPTIONS: ColourOption[] = [
-  {
-    id: "matt-black",
-    name: "Matt Black",
-    italianName: "Nero Opaco",
-    hex: "#18181b",
-    borderHex: "#3f3f46",
-    description: "Satin-finish micro-texture powder coat. Resists coffee oils, fingerprints, and daily counter wear.",
-    code: "C18 • RAL 9005",
-    glowRgba: "rgba(255, 255, 255, 0.08)",
-  },
-  {
-    id: "pure-white",
-    name: "Pure White",
-    italianName: "Bianco Lucido",
-    hex: "#f4f4f5",
-    borderHex: "#d4d4d8",
-    description: "High-density architectural white satin coating cured over die-cast aluminium.",
-    code: "C01 • RAL 9016",
-    glowRgba: "rgba(255, 255, 255, 0.25)",
-  },
-  {
-    id: "polished-chrome",
-    name: "Polished Chrome",
-    italianName: "Alluminio Lucidato",
-    hex: "#d4d4d8",
-    borderHex: "#a1a1aa",
-    description: "Hand-polished aluminium housing sealed with an anti-oxidising clear protective coat.",
-    code: "C02 • Chrome Finish",
-    glowRgba: "rgba(212, 212, 216, 0.25)",
-  },
-  {
-    id: "venetian-red",
-    name: "Venetian Red",
-    italianName: "Rosso Veneziano",
-    hex: "#991b1b",
-    borderHex: "#b91c1c",
-    description: "Signature Italian racing red gloss finish celebrating Macap's Venice heritage since 1930.",
-    code: "C04 • RAL 3000",
-    glowRgba: "rgba(153, 27, 27, 0.35)",
-  },
-  {
-    id: "anthracite-grey",
-    name: "Anthracite Grey",
-    italianName: "Grigio Antracite",
-    hex: "#3f3f46",
-    borderHex: "#52525b",
-    description: "Deep metallic charcoal with fine textured stipple for an understated, low-glare aesthetic.",
-    code: "C10 • RAL 7016",
-    glowRgba: "rgba(63, 63, 70, 0.3)",
-  },
-];
+function label(colour: GrinderColour) {
+  return colour.code ? `${colour.code} ${colour.name}` : colour.name;
+}
 
 export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
-  const [selectedColour, setSelectedColour] = useState<ColourOption>(COLOUR_OPTIONS[0]);
+  const colours = grinder.colours;
+  const [selectedKey, setSelectedKey] = useState(colours[0]?._key ?? "");
+  const selected = colours.find((colour) => colour._key === selectedKey) ?? colours[0];
 
-  const displayImage = grinder.imageUrl;
+  if (!selected) return null;
+
+  const stageImage = selected.imageUrl ?? grinder.imageUrl;
+  const stageAlt = selected.imageUrl
+    ? selected.imageAlt || `${grinder.name} in ${label(selected)}.`
+    : grinder.imageAlt;
 
   return (
     <section className="section border-b border-silver bg-sand" aria-labelledby="colours-heading">
@@ -85,133 +28,80 @@ export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
         <SectionHeader
           id="colours-heading"
           eyebrow="Finishes"
-          title="Colour options & finishes"
-          description="Choose a finish to complement your espresso machine and counter architecture."
+          title="Colour options"
+          description="Select a finish to see the grinder in that colour."
         />
 
         <div className="mt-10 grid gap-8 border border-silver bg-white p-6 sm:p-8 md:grid-cols-12 md:gap-12 md:p-10">
-          {/* Visualiser Stage */}
-          <div className="relative flex flex-col items-center justify-center bg-off-black p-3 sm:p-8 md:p-10 md:col-span-7 overflow-hidden min-h-[24rem] sm:min-h-[28rem]">
-            {/* Dynamic ambient backlight reflecting the chosen colour */}
-            <div
-              className="pointer-events-none absolute inset-0 transition-all duration-500 ease-out"
-              style={{
-                background: `radial-gradient(circle at 50% 55%, ${selectedColour.glowRgba} 0%, transparent 65%)`,
-              }}
-              aria-hidden="true"
-            />
-
-            {/* Subtle floor reflection podium */}
-            <div
-              className="pointer-events-none absolute bottom-4 inset-x-8 h-12 rounded-full opacity-40 blur-xl transition-colors duration-500"
-              style={{ background: selectedColour.hex }}
-              aria-hidden="true"
-            />
-
-            {/* Machine Display: On mobile crop in and scale up to fill vertical space */}
-            {displayImage ? (
-              <div className="relative z-10 h-72 sm:h-84 md:h-96 w-full max-w-sm scale-110 sm:scale-100 transition-transform">
+          {/* Stage. The photography is shot on white, so the stage is plain white and the
+              photograph sits in it without a seam. */}
+          <div className="relative flex items-center justify-center overflow-hidden border border-silver bg-white p-3 sm:p-8 md:col-span-7 md:p-10 min-h-[24rem] sm:min-h-[28rem]">
+            {stageImage ? (
+              <div
+                key={selected._key}
+                className="colour-fade relative z-10 h-72 w-full max-w-sm sm:h-84 md:h-96"
+              >
                 <Image
-                  src={displayImage}
-                  alt={`${grinder.name} in ${selectedColour.name}`}
+                  src={stageImage}
+                  alt={stageAlt}
                   fill
                   sizes="(min-width: 768px) 35vw, 90vw"
-                  className="object-contain drop-shadow-[0_20px_40px_var(--tw-drop-shadow-color)] drop-shadow-black/80 select-none"
+                  className="select-none object-contain"
                 />
               </div>
             ) : (
-              <div className="relative z-10 text-center type-body text-white/60">
-                Machine visualiser preview
+              <div className="relative z-10 text-center type-body text-grey">
+                Photography to follow
               </div>
             )}
-
-            {/* Current Colour Badge */}
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2 bg-black/70 backdrop-blur-md border border-white/15 px-3 py-1.5 type-eyebrow text-white">
-              <span
-                className="h-2.5 w-2.5 rounded-full border border-white/30"
-                style={{ backgroundColor: selectedColour.hex }}
-              />
-              <span>{selectedColour.name}</span>
-            </div>
           </div>
 
-          {/* Selector & Details Panel */}
-          <div className="flex flex-col justify-between md:col-span-5">
-            <div>
-              <p className="type-eyebrow text-grey">Select finish</p>
+          {/* Selector */}
+          <div className="md:col-span-5">
+            <p className="type-eyebrow text-grey">Select finish</p>
 
-              {/* Swatches Grid */}
-              <div className="mt-4 flex flex-wrap gap-3" role="radiogroup" aria-label="Available colours">
-                {COLOUR_OPTIONS.map((colour) => {
-                  const isSelected = colour.id === selectedColour.id;
-                  return (
-                    <button
-                      key={colour.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      onClick={() => setSelectedColour(colour)}
-                      className={`group relative flex h-12 w-12 items-center justify-center rounded-full transition-all focus:outline-none ${
-                        isSelected
-                          ? "ring-2 ring-yellow ring-offset-2 ring-offset-white scale-105"
-                          : "hover:scale-105 opacity-80 hover:opacity-100"
-                      }`}
-                      style={{
-                        backgroundColor: colour.hex,
-                        border: `1.5px solid ${colour.borderHex || colour.hex}`,
-                      }}
-                      title={`${colour.name} (${colour.code})`}
-                    >
-                      {isSelected && (
-                        <span
-                          className={`h-2.5 w-2.5 rounded-full ${
-                            colour.id === "pure-white" ? "bg-black" : "bg-white"
-                          }`}
-                        />
-                      )}
-                      <span className="sr-only">{colour.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Finish Details */}
-              <div className="mt-8 border border-silver bg-light-grey p-5">
-                <div className="flex items-baseline justify-between">
-                  <h3 className="type-h3 text-black">
-                    {selectedColour.name}
-                  </h3>
-                  <span className="type-mono text-grey">{selectedColour.code}</span>
-                </div>
-                <p className="mt-1 type-body text-grey">
-                  {selectedColour.italianName}
-                </p>
-                <p className="mt-3 type-body text-grey">
-                  {selectedColour.description}
-                </p>
-              </div>
-
-              {/* Material Assurance */}
-              <ul className="mt-6 space-y-2.5 type-body text-grey">
-                <li className="flex items-center gap-2.5">
-                  <span className="font-semibold text-black">✓</span>
-                  <span>Electrostatically applied powder coat cured at 200°C</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <span className="font-semibold text-black">✓</span>
-                  <span>UV and chemical resistant against espresso cleaning agents</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <span className="font-semibold text-black">✓</span>
-                  <span>Cast aluminium body for thermal mass and stability</span>
-                </li>
-              </ul>
+            <div className="mt-4 flex flex-wrap gap-3" role="radiogroup" aria-label="Available finishes">
+              {colours.map((colour) => {
+                const isSelected = colour._key === selected._key;
+                return (
+                  <button
+                    key={colour._key}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => setSelectedKey(colour._key)}
+                    title={label(colour)}
+                    className={`group relative h-12 w-12 overflow-hidden rounded-full border border-silver transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow ${
+                      isSelected
+                        ? "scale-105 ring-2 ring-yellow ring-offset-2 ring-offset-white"
+                        : "opacity-80 hover:scale-105 hover:opacity-100"
+                    }`}
+                  >
+                    {colour.swatchUrl ? (
+                      <Image
+                        src={colour.swatchUrl}
+                        alt=""
+                        width={96}
+                        height={96}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="block h-full w-full bg-light-grey" />
+                    )}
+                    <span className="sr-only">{label(colour)}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Custom Fleet Note */}
-            <div className="mt-8 pt-5 border-t border-silver type-body text-grey">
-              <strong className="text-black block font-semibold mb-1">Custom fleet orders</strong>
-              Custom RAL colour matching and laser-etched branding are available on volume orders for roasters and cafe groups.
+            <div className="mt-8 border border-silver bg-light-grey p-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="type-h3 text-black">{selected.name}</h3>
+                {selected.code ? <span className="type-mono text-grey">{selected.code}</span> : null}
+              </div>
+              <p className="mt-1 type-body text-grey">
+                {selected.optional ? "Optional finish, to order." : "Standard finish."}
+              </p>
             </div>
           </div>
         </div>
