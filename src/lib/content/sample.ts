@@ -1099,7 +1099,6 @@ export const sampleHomePage: PageDocument = {
     {
       _key: "home-distributors",
       _type: "distributorLocator",
-      eyebrow: "Distributors",
       heading: "Find your local distributor.",
       text: "Macap grinders are sold and serviced through distributors. Find the partner for your country.",
       link: { _key: "dist-go", label: "Find a distributor", href: "/distributors" },

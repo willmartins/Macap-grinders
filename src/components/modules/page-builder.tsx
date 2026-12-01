@@ -85,7 +85,6 @@ function SectionIntro({ heading, intro, step }: { heading?: string; intro?: stri
  */
 function groundFor(section: Section, isLast: boolean): string {
   if (section._type === "specTable" || section._type === "comparisonTable") return "bg-light-grey";
-  if (section._type === "featuredGrinder") return "bg-off-black text-white";
   if (section._type === "ctaBanner" && isLast) return "bg-off-black text-white";
   return "bg-white";
 }
@@ -166,6 +165,22 @@ export function PageBuilder({
           );
         }
 
+        if (section._type === "featuredGrinder") {
+          if (!section.grinder) return null;
+          return (
+            <section key={section._key} id={section._key} className="bg-off-black text-white">
+              <FeaturedGrinder
+                grinder={section.grinder}
+                eyebrow={section.eyebrow}
+                heading={section.heading}
+                text={section.text}
+                videoUrl={section.videoUrl}
+                link={section.link}
+              />
+            </section>
+          );
+        }
+
         if (section._type === "imageText") {
           const step = journey
             ? String(sections.slice(0, sectionIndex).filter((item) => item._type === "imageText").length + 1).padStart(2, "0")
@@ -225,7 +240,7 @@ export function PageBuilder({
             key={section._key}
             id={section._key}
             className={`section ${groundFor(section, isLast)} ${rule(sectionIndex)} ${
-              section._type === "distributorLocator" ? "overflow-hidden" : ""
+              section._type === "distributorLocator" ? "section-hero overflow-hidden" : ""
             }`.trim()}
           >
             <div className="frame">
@@ -321,17 +336,6 @@ export function PageBuilder({
                     ))}
                   </ol>
                 </>
-              ) : null}
-
-              {section._type === "featuredGrinder" && section.grinder ? (
-                <FeaturedGrinder
-                  grinder={section.grinder}
-                  eyebrow={section.eyebrow}
-                  heading={section.heading}
-                  text={section.text}
-                  videoUrl={section.videoUrl}
-                  link={section.link}
-                />
               ) : null}
 
               {section._type === "distributorLocator" ? (

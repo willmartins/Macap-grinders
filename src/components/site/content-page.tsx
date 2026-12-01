@@ -1,5 +1,4 @@
 import { PageBuilder, type PageBuilderContext } from "@/components/modules/page-builder";
-import { SampleBanner } from "@/components/site/sample-banner";
 import type { PageDocument } from "@/lib/content/types";
 
 export function ContentPage({
@@ -14,7 +13,6 @@ export function ContentPage({
   const hero = page.sections[0]?._type === "heroBanner";
   return (
     <article>
-      {page.sample ? <SampleBanner /> : null}
       {hero ? null : (
         <header className="section-tight border-b border-silver">
           <div className="frame">

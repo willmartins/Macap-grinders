@@ -10,7 +10,6 @@ import { BleedHero } from "@/components/site/bleed-hero";
 import { bodySections, RichTextBody } from "@/components/site/rich-text";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
-import { SampleBanner } from "@/components/site/sample-banner";
 import { formatDate } from "@/lib/format";
 import { articleJsonLd, faqJsonLd, jsonLdGraph } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
@@ -43,7 +42,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
   const perspective = await draftPerspective();
   const [loaded, all] = await Promise.all([loadPost(slug, perspective), loadPosts(perspective)]);
   if (!loaded) notFound();
-  const { post, sample } = loaded;
+  const { post } = loaded;
   const sections = bodySections(post.body);
   // Up to three more articles: the same topic first, then the newest.
   const others = all.posts.filter((item) => item.slug !== post.slug);
@@ -53,7 +52,6 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
   ].slice(0, 3);
   return (
     <article>
-      {sample ? <SampleBanner /> : null}
       {post.imageUrl ? (
         <BleedHero
           imageUrl={post.imageUrl}
