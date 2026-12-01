@@ -319,9 +319,6 @@ export type GrinderCollection = {
       } & Quote)
     | ({
         _key: string;
-      } & ContactBlock)
-    | ({
-        _key: string;
       } & CollectionModels)
   >;
   seo?: Seo;
@@ -386,9 +383,6 @@ export type JourneyPage = {
       } & Quote)
     | ({
         _key: string;
-      } & ContactBlock)
-    | ({
-        _key: string;
       } & RangeGrid)
   >;
   seo?: Seo;
@@ -448,9 +442,6 @@ export type GrindersIndexPage = {
     | ({
         _key: string;
       } & Quote)
-    | ({
-        _key: string;
-      } & ContactBlock)
   >;
   seo?: Seo;
 };
@@ -509,9 +500,6 @@ export type KnowledgeHubPage = {
     | ({
         _key: string;
       } & Quote)
-    | ({
-        _key: string;
-      } & ContactBlock)
   >;
   seo?: Seo;
 };
@@ -631,9 +619,6 @@ export type AboutPage = {
     | ({
         _key: string;
       } & Quote)
-    | ({
-        _key: string;
-      } & ContactBlock)
   >;
   seo?: Seo;
 };
@@ -692,9 +677,6 @@ export type HomePage = {
     | ({
         _key: string;
       } & Quote)
-    | ({
-        _key: string;
-      } & ContactBlock)
   >;
   seo?: Seo;
 };
@@ -1603,34 +1585,6 @@ export type HOME_QUERY_RESULT =
           }
         | {
             _key: string;
-            _type: "contactBlock";
-            eyebrow: null;
-            heading: string;
-            text: string | null;
-            intro: null;
-            quote: null;
-            attribution: null;
-            role: null;
-            caption: null;
-            url: null;
-            step: null;
-            videoUrl: null;
-            imageAlt: null;
-            imagePosition: null;
-            image: null;
-            links: null;
-            link: null;
-            body: null;
-            features: null;
-            faqs: null;
-            grinders: null;
-            detailGrinders: null;
-            specGrinder: null;
-            collections: null;
-            posts: null;
-          }
-        | {
-            _key: string;
             _type: "ctaBanner";
             eyebrow: null;
             heading: string;
@@ -2380,6 +2334,733 @@ export type HOME_QUERY_RESULT =
             faqs: null;
             grinders: null;
             detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "ctaBanner";
+            eyebrow: null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: string | null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            };
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "distributorLocator";
+            eyebrow: string | null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            };
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "faqAccordion";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: Array<{
+              _key: string;
+              question: string;
+              answer: string;
+            }>;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "featuredGrinder";
+            eyebrow: string | null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: string | null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            };
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: {
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              answerFirst: string;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+            };
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "featureList";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: Array<{
+              _key: string;
+              title: string;
+              text: string;
+              icon: null;
+              ground: null;
+              imageAlt: null;
+              image: null;
+              linkLabel: null;
+              linkHref: null;
+            }>;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "grinderGrid";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              motorPowerW: number | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+            }>;
+            detailGrinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              answerFirst: string;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            }>;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "heroBanner";
+            eyebrow: string | null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: string | null;
+            imagePosition: null;
+            image: {
+              alt: string | null;
+              asset: SanityImageAssetReference | null;
+              crop: SanityImageCrop | null;
+              hotspot: SanityImageHotspot | null;
+              lqip: string | null;
+            } | null;
+            links: Array<{
+              _key: string;
+              label: string;
+              href: string;
+            }> | null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "imageText";
+            eyebrow: null;
+            heading: string;
+            text: string;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: string;
+            imagePosition: "left" | "right" | null;
+            image: {
+              alt: string;
+              asset: SanityImageAssetReference | null;
+              crop: SanityImageCrop | null;
+              hotspot: SanityImageHotspot | null;
+              lqip: string | null;
+            };
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "kbPostGrid";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: Array<{
+              title: string;
+              slug: string;
+              excerpt: string;
+              publishedAt: string;
+              topicTitle: string;
+              topicSlug: string;
+              imageAlt: string | null;
+              image: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+            }>;
+          }
+        | {
+            _key: string;
+            _type: "quote";
+            eyebrow: null;
+            heading: null;
+            text: null;
+            intro: null;
+            quote: string;
+            attribution: string;
+            role: string | null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "richText";
+            eyebrow: null;
+            heading: string | null;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: BlockContent;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "specTable";
+            eyebrow: null;
+            heading: string | null;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: {
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              answerFirst: string;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+            };
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "videoEmbed";
+            eyebrow: null;
+            heading: string | null;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: string | null;
+            url: string;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+      > | null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | {
+      title: string;
+      introduction: string | null;
+      sections: Array<
+        | {
+            _key: string;
+            _type: "collectionCarousel";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: Array<{
+              name: string;
+              slug: string;
+              summary: string;
+              audience: "both" | "business" | "home";
+            }>;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "comparisonTable";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              motorPowerW: number | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+            }>;
+            detailGrinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              answerFirst: string;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            }>;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -3141,34 +3822,6 @@ export type HOME_QUERY_RESULT =
           }
         | {
             _key: string;
-            _type: "contactBlock";
-            eyebrow: null;
-            heading: string;
-            text: string | null;
-            intro: null;
-            quote: null;
-            attribution: null;
-            role: null;
-            caption: null;
-            url: null;
-            step: null;
-            videoUrl: null;
-            imageAlt: null;
-            imagePosition: null;
-            image: null;
-            links: null;
-            link: null;
-            body: null;
-            features: null;
-            faqs: null;
-            grinders: null;
-            detailGrinders: null;
-            specGrinder: null;
-            collections: null;
-            posts: null;
-          }
-        | {
-            _key: string;
             _type: "ctaBanner";
             eyebrow: null;
             heading: string;
@@ -3897,34 +4550,6 @@ export type JOURNEY_QUERY_RESULT = {
             answer: string;
           }> | null;
         }>;
-        specGrinder: null;
-        collections: null;
-        posts: null;
-      }
-    | {
-        _key: string;
-        _type: "contactBlock";
-        eyebrow: null;
-        heading: string;
-        text: string | null;
-        intro: null;
-        quote: null;
-        attribution: null;
-        role: null;
-        caption: null;
-        url: null;
-        step: null;
-        videoUrl: null;
-        imageAlt: null;
-        imagePosition: null;
-        image: null;
-        links: null;
-        link: null;
-        body: null;
-        features: null;
-        faqs: null;
-        grinders: null;
-        detailGrinders: null;
         specGrinder: null;
         collections: null;
         posts: null;
@@ -4771,34 +5396,6 @@ export type SIMPLE_PAGE_QUERY_RESULT =
           }
         | {
             _key: string;
-            _type: "contactBlock";
-            eyebrow: null;
-            heading: string;
-            text: string | null;
-            intro: null;
-            quote: null;
-            attribution: null;
-            role: null;
-            caption: null;
-            url: null;
-            step: null;
-            videoUrl: null;
-            imageAlt: null;
-            imagePosition: null;
-            image: null;
-            links: null;
-            link: null;
-            body: null;
-            features: null;
-            faqs: null;
-            grinders: null;
-            detailGrinders: null;
-            specGrinder: null;
-            collections: null;
-            posts: null;
-          }
-        | {
-            _key: string;
             _type: "ctaBanner";
             eyebrow: null;
             heading: string;
@@ -5558,6 +6155,743 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             faqs: null;
             grinders: null;
             detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "ctaBanner";
+            eyebrow: null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: string | null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            };
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "distributorLocator";
+            eyebrow: string | null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            };
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "faqAccordion";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: Array<{
+              _key: string;
+              question: string;
+              answer: string;
+            }>;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "featuredGrinder";
+            eyebrow: string | null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: string | null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            };
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: {
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              answerFirst: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            };
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "featureList";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: Array<{
+              _key: string;
+              title: string;
+              text: string;
+              icon: null;
+              ground: null;
+              imageAlt: null;
+              image: null;
+              linkLabel: null;
+              linkHref: null;
+            }>;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "grinderGrid";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              motorPowerW: number | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+            }>;
+            detailGrinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              answerFirst: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            }>;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "heroBanner";
+            eyebrow: string | null;
+            heading: string;
+            text: string | null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: string | null;
+            imagePosition: null;
+            image: {
+              alt: string | null;
+              asset: SanityImageAssetReference | null;
+              crop: SanityImageCrop | null;
+              hotspot: SanityImageHotspot | null;
+              lqip: string | null;
+            } | null;
+            links: Array<{
+              _key: string;
+              label: string;
+              href: string;
+            }> | null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "imageText";
+            eyebrow: null;
+            heading: string;
+            text: string;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: string;
+            imagePosition: "left" | "right" | null;
+            image: {
+              alt: string;
+              asset: SanityImageAssetReference | null;
+              crop: SanityImageCrop | null;
+              hotspot: SanityImageHotspot | null;
+              lqip: string | null;
+            };
+            links: null;
+            link: {
+              _key: null;
+              label: string;
+              href: string;
+            } | null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "kbPostGrid";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: Array<{
+              title: string;
+              slug: string;
+              excerpt: string;
+              publishedAt: string;
+              topicTitle: string;
+              topicSlug: string;
+              imageAlt: string | null;
+              image: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+            }>;
+          }
+        | {
+            _key: string;
+            _type: "quote";
+            eyebrow: null;
+            heading: null;
+            text: null;
+            intro: null;
+            quote: string;
+            attribution: string;
+            role: string | null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "richText";
+            eyebrow: null;
+            heading: string | null;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: BlockContent;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "specTable";
+            eyebrow: null;
+            heading: string | null;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: {
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              answerFirst: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            };
+            collections: null;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "videoEmbed";
+            eyebrow: null;
+            heading: string | null;
+            text: null;
+            intro: null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: string | null;
+            url: string;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: null;
+            posts: null;
+          }
+      > | null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | {
+      title: string;
+      introduction: string | null;
+      sections: Array<
+        | {
+            _key: string;
+            _type: "collectionCarousel";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: null;
+            detailGrinders: null;
+            specGrinder: null;
+            collections: Array<{
+              name: string;
+              slug: string;
+              summary: string;
+              audience: "both" | "business" | "home";
+            }>;
+            posts: null;
+          }
+        | {
+            _key: string;
+            _type: "comparisonTable";
+            eyebrow: null;
+            heading: string;
+            text: null;
+            intro: string | null;
+            quote: null;
+            attribution: null;
+            role: null;
+            caption: null;
+            url: null;
+            step: null;
+            videoUrl: null;
+            imageAlt: null;
+            imagePosition: null;
+            image: null;
+            links: null;
+            link: null;
+            body: null;
+            features: null;
+            faqs: null;
+            grinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              motorPowerW: number | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+            }>;
+            detailGrinders: Array<{
+              _id: string;
+              name: string;
+              slug: string;
+              audience: "business" | "home";
+              status: "current" | "discontinued" | "new";
+              shortDescription: string;
+              answerFirst: string;
+              groupName: string;
+              groupSlug: string;
+              burrDiameterMm: number | null;
+              burrType: "conical" | "flat" | null;
+              grindType: "both" | "espresso" | "filter" | null;
+              imageAlt: string | null;
+              heroImage: {
+                alt: string | null;
+                asset: SanityImageAssetReference | null;
+                crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                lqip: string | null;
+              } | null;
+              specs: {
+                burrType: "conical" | "flat" | null;
+                burrDiameterMm: number | null;
+                grindType: "both" | "espresso" | "filter" | null;
+                motorPowerW: number | null;
+                rpm: number | null;
+                hopperCapacityG: number | null;
+                outputGPerS: number | null;
+                adjustment: string | null;
+                widthMm: number | null;
+                depthMm: number | null;
+                heightMm: number | null;
+                weightKg: number | null;
+                voltage: string | null;
+                display: string | null;
+                features: Array<string> | null;
+              } | null;
+              extraSpecs: Array<{
+                _key: string;
+                label: string;
+                value: string;
+              }> | null;
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            }>;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -6323,34 +7657,6 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 answer: string;
               }> | null;
             }>;
-            specGrinder: null;
-            collections: null;
-            posts: null;
-          }
-        | {
-            _key: string;
-            _type: "contactBlock";
-            eyebrow: null;
-            heading: string;
-            text: string | null;
-            intro: null;
-            quote: null;
-            attribution: null;
-            role: null;
-            caption: null;
-            url: null;
-            step: null;
-            videoUrl: null;
-            imageAlt: null;
-            imagePosition: null;
-            image: null;
-            links: null;
-            link: null;
-            body: null;
-            features: null;
-            faqs: null;
-            grinders: null;
-            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -7313,34 +8619,6 @@ export type COLLECTION_QUERY_RESULT = {
             answer: string;
           }> | null;
         }>;
-        specGrinder: null;
-        collections: null;
-        posts: null;
-      }
-    | {
-        _key: string;
-        _type: "contactBlock";
-        eyebrow: null;
-        heading: string;
-        text: string | null;
-        intro: null;
-        quote: null;
-        attribution: null;
-        role: null;
-        caption: null;
-        url: null;
-        step: null;
-        videoUrl: null;
-        imageAlt: null;
-        imagePosition: null;
-        image: null;
-        links: null;
-        link: null;
-        body: null;
-        features: null;
-        faqs: null;
-        grinders: null;
-        detailGrinders: null;
         specGrinder: null;
         collections: null;
         posts: null;

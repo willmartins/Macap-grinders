@@ -21,7 +21,7 @@ Page sections share one name in code and in Sanity Studio. They are rendered by 
 | videoEmbed | src/components/modules/page-builder.tsx | videoEmbed | Any page section | A YouTube film. Other addresses are shown as links. |
 | kbPostGrid | src/components/modules/page-builder.tsx | kbPostGrid | Home, journeys, knowledge | A short list of knowledge articles. |
 | quote | src/components/modules/page-builder.tsx | quote | Any page section | A short quotation with an attribution. |
-| contactBlock | src/components/modules/page-builder.tsx | contactBlock | Contact, professional journey | The enquiry form, inline. |
+| contactBlock | src/components/modules/page-builder.tsx | contactBlock | Contact | The enquiry form, inline. Offered on the contact page alone. Another page points here with a ctaBanner instead. |
 
 Document types that are not page sections: `siteSettings`, `homePage`, `aboutPage`, `contactPage`, `knowledgeHubPage`, `grindersIndexPage`, `journeyPage` (Audience page), `grinderGroup` (Range), `grinder`, `grinderCollection`, `author`, `kbTopic`, `kbPost`, `legalPage`, `redirect`, `distributor`. Shared objects: `seo`, `link`, `faq`, `blockContent`, `grinderSpecs`.
 
