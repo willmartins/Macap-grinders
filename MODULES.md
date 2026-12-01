@@ -11,9 +11,9 @@ Page sections share one name in code and in Sanity Studio. They are rendered by 
 | collectionCarousel | src/components/modules/page-builder.tsx | collectionCarousel | Audience pages | A sideways list of collections. |
 | rangeGrid | src/components/modules/page-builder.tsx | rangeGrid | Home grinders and Professional grinders only, required | The page audience's ranges as cards, then its collections. Filled from the ranges, so it has no list to pick. |
 | collectionModels | src/components/modules/page-builder.tsx | collectionModels | Collections only, required | The collection's grinders as cards, in the collection's order. |
-| featureList | src/components/modules/page-builder.tsx | featureList | Journeys, collections, about | Three or more short points, such as brew, burr and noise. |
+| featureList | src/components/modules/page-builder.tsx | featureList | Journeys, collections, about | Three or more short points, such as brew, burr and noise. Ground sets the colour behind it, named as the icon cards name theirs. |
 | featuredGrinder | src/components/grinders/featured-grinder.tsx | featuredGrinder | Home | One grinder on the dark ground: an optional film, its photograph, copy, its figures and the way through to its range. The grinder is a reference. |
-| distributorLocator | src/components/modules/page-builder.tsx | distributorLocator | Home | Two columns: a drawn map of the world and the way to a distributor. The map plots nothing, so it claims no coverage. |
+| distributorLocator | src/components/modules/page-builder.tsx | distributorLocator | Home, about | Two columns: a drawn map of the world and the way to a distributor. The map plots nothing, so it claims no coverage. |
 | specTable | src/components/modules/page-builder.tsx | specTable | Any page section | A real HTML specification table for one grinder. |
 | comparisonTable | src/components/modules/page-builder.tsx | comparisonTable | Journeys | Side-by-side specifications and plain-language differences. |
 | faqAccordion | src/components/modules/page-builder.tsx | faqAccordion | Journeys, grinders, articles | Questions and answers, using disclosure elements. |

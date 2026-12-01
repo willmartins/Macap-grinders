@@ -265,6 +265,7 @@ export type Section =
   | {
       _key: string;
       _type: "featureList";
+      ground?: "light-grey" | "sand" | "off-black";
       heading: string;
       intro?: string;
       features: FeatureItem[];

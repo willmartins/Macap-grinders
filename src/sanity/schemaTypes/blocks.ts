@@ -221,6 +221,19 @@ export const featureList = defineType({
     }),
     defineField({ name: "intro", title: "Introduction", type: "text", rows: 2 }),
     defineField({
+      name: "ground",
+      title: "Ground",
+      type: "string",
+      description: "The colour behind this section. White if empty. The same names the icon cards use.",
+      options: {
+        list: [
+          { title: "Light grey", value: "light-grey" },
+          { title: "Sand", value: "sand" },
+          { title: "Off black", value: "off-black" },
+        ],
+      },
+    }),
+    defineField({
       name: "features",
       title: "Features",
       type: "array",
