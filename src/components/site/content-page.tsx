@@ -1,4 +1,5 @@
 import { PageBuilder, type PageBuilderContext } from "@/components/modules/page-builder";
+import { SampleNote } from "@/components/site/sample-note";
 import type { PageDocument } from "@/lib/content/types";
 
 export function ContentPage({
@@ -21,6 +22,7 @@ export function ContentPage({
           </div>
         </header>
       )}
+      {page.sample ? <SampleNote className="section-tight" /> : null}
       <PageBuilder sections={page.sections} journey={journey} context={context} />
     </article>
   );

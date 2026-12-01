@@ -10,6 +10,7 @@ import { BleedHero } from "@/components/site/bleed-hero";
 import { bodySections, RichTextBody } from "@/components/site/rich-text";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
+import { SampleNote } from "@/components/site/sample-note";
 import { formatDate } from "@/lib/format";
 import { articleJsonLd, faqJsonLd, jsonLdGraph } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
@@ -42,7 +43,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
   const perspective = await draftPerspective();
   const [loaded, all] = await Promise.all([loadPost(slug, perspective), loadPosts(perspective)]);
   if (!loaded) notFound();
-  const { post } = loaded;
+  const { post, sample } = loaded;
   const sections = bodySections(post.body);
   // Up to three more articles: the same topic first, then the newest.
   const others = all.posts.filter((item) => item.slug !== post.slug);
@@ -92,6 +93,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
           </header>
         </>
       )}
+      {sample ? <SampleNote className="section-tight" /> : null}
       {/* The answer first, then who wrote it. Without a photograph it sits under the title as one opening. */}
       <div className={`border-b border-silver ${post.imageUrl ? "section-tight" : "pt-5 pb-[var(--space-tight)]"}`}>
         <div className="frame grid gap-6 lg:grid-cols-12 lg:gap-[var(--gap-block)]">

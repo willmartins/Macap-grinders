@@ -9,6 +9,7 @@ import { ProductOverview } from "@/components/grinders/product-overview";
 import { SpecSection } from "@/components/grinders/spec-section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { SectionHeader } from "@/components/site/section-header";
+import { SampleNote } from "@/components/site/sample-note";
 import { TextLink } from "@/components/site/text-link";
 import { compareHref } from "@/lib/compare";
 import type { FaqItem, Grinder, GrinderCard } from "@/lib/content/types";
@@ -33,6 +34,7 @@ function positionLine(text: string, name: string): string {
 
 export function GrinderModel({
   grinder,
+  sample,
   faqs,
   siblings,
   allGrinders,
@@ -116,6 +118,8 @@ export function GrinderModel({
           </div>
         </header>
       )}
+
+      {sample ? <SampleNote className="section-tight" /> : null}
 
       {/* 2. PRODUCT OVERVIEW: Two-column design with image on left and title, written copy & download button on right */}
       <ProductOverview grinder={grinder} />

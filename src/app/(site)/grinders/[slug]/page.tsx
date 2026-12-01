@@ -6,6 +6,7 @@ import { PageBuilder } from "@/components/modules/page-builder";
 import { BleedHero } from "@/components/site/bleed-hero";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
+import { SampleNote } from "@/components/site/sample-note";
 import { ThemeLock } from "@/components/site/theme-frame";
 import type { Collection, Section, ThemeName } from "@/lib/content/types";
 import { collectionShot } from "@/lib/imagery";
@@ -83,7 +84,7 @@ async function RangeContent({ slug }: { slug: string }) {
   const perspective = await draftPerspective();
   const [loaded, { ranges }] = await Promise.all([loadRange(slug, perspective), loadRanges(perspective)]);
   if (!loaded) notFound();
-  const { range } = loaded;
+  const { range, sample } = loaded;
   const otherRanges = ranges.filter(
     (item) =>
       item.slug !== range.slug &&
@@ -92,6 +93,7 @@ async function RangeContent({ slug }: { slug: string }) {
   return (
     <article>
       <ThemeLock theme={themeFor(range.audience)} />
+      {sample ? <SampleNote className="section-tight" /> : null}
       <RangePage range={range} otherRanges={otherRanges} />
       <JsonLd
         data={collectionJsonLd({
@@ -108,7 +110,7 @@ async function RangeContent({ slug }: { slug: string }) {
 async function CollectionContent({ slug }: { slug: string }) {
   const loaded = await loadCollection(slug, await draftPerspective());
   if (!loaded) notFound();
-  const { collection } = loaded;
+  const { collection, sample } = loaded;
   const sections = collectionSections(collection);
   const leadsWithHero = sections[0]?._type === "heroBanner";
   const shot = collection.imageUrl
@@ -143,6 +145,7 @@ async function CollectionContent({ slug }: { slug: string }) {
           </header>
         </>
       )}
+      {sample ? <SampleNote className="section-tight" /> : null}
       <PageBuilder sections={sections} context={{ grinders: collection.grinders }} />
       <JsonLd
         data={collectionJsonLd({

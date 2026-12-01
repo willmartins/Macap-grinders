@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import { ContentPage } from "@/components/site/content-page";
 import { JsonLd } from "@/components/site/json-ld";
+import { SampleNote } from "@/components/site/sample-note";
 import { articleCardsJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
@@ -32,6 +33,7 @@ async function KnowledgeContent() {
   return (
     <>
       <ContentPage page={page} />
+      {posts.sample && !page.sample ? <SampleNote className="section-tight" /> : null}
       {/* Topics as one row of links, then every article as a card. */}
       <section className="section" aria-labelledby="articles-heading">
         <div className="frame">
