@@ -301,6 +301,7 @@ export type Section =
       heading: string;
       text?: string;
       link: LinkItem;
+      secondaryLink?: LinkItem;
       step?: string;
     }
   | {

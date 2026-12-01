@@ -520,6 +520,7 @@ function mapSection(value: unknown): Section | null {
       heading,
       text: display(value.text) || undefined,
       link,
+      secondaryLink: mapLink(value.secondaryLink) || undefined,
       step: logic(value.step) || undefined,
     };
   }
