@@ -1,3 +1,5 @@
+import { cacheTag } from "next/cache";
+
 import { client } from "@/sanity/lib/client";
 import { readToken } from "@/sanity/env";
 
@@ -42,15 +44,21 @@ export type DistributorListing = {
   website: string | null;
 };
 
+/**
+ * Marked `use cache` like the Sanity loaders. Without it the fetch is still in flight when
+ * the prerender of /distributors finishes, and it rejects with HANGING_PROMISE_REJECTION.
+ */
 export async function listDistributors(): Promise<DistributorListing[]> {
+  "use cache";
+  cacheTag("distributor");
   try {
     const rows = await client
       .withConfig({ useCdn: false, token: readToken || undefined, perspective: "published", stega: false })
       .fetch<DistributorListing[]>(listQuery);
     if (!Array.isArray(rows)) return [];
     return rows.filter((row) => row.name && Array.isArray(row.countries) && row.countries.length > 0);
-  } catch {
-    console.error("Distributor list failed.");
+  } catch (error) {
+    console.error("Distributor list failed.", error);
     return [];
   }
 }
@@ -77,8 +85,8 @@ export async function lookupDistributor(country: string): Promise<DistributorRec
       })
       .fetch<DistributorRecord[]>(query);
     records = Array.isArray(rows) ? rows : [];
-  } catch {
-    console.error("Distributor lookup failed.");
+  } catch (error) {
+    console.error("Distributor lookup failed.", error);
     if (process.env.NODE_ENV !== "development") return null;
   }
 
