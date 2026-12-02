@@ -29,7 +29,7 @@ export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
           id="colours-heading"
           eyebrow="Finishes"
           title="Colour options"
-          description="Select a finish to see the grinder in that colour."
+          description="Choose a finish to see the grinder in that colour."
         />
 
         <div className="mt-10 grid gap-8 border border-silver bg-white p-6 sm:p-8 md:grid-cols-12 md:gap-12 md:p-10">
@@ -58,7 +58,7 @@ export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
 
           {/* Selector */}
           <div className="md:col-span-5">
-            <p className="type-eyebrow text-grey">Select finish</p>
+            <p className="type-eyebrow text-grey">Choose a finish</p>
 
             <div className="mt-4 flex flex-wrap gap-3" role="radiogroup" aria-label="Available finishes">
               {colours.map((colour) => {

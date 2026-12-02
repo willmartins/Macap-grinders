@@ -9,7 +9,7 @@ import { articleShot } from "@/lib/imagery";
  * An article on a card. It shares the grinder card's frame and foot, so the knowledge base
  * reads as part of the same site. The whole card is one link.
  */
-export function ArticleCardView({ post, priority = false }: { post: ArticleCard; priority?: boolean }) {
+export function ArticleCardView({ post, preload = false }: { post: ArticleCard; preload?: boolean }) {
   const sample = articleShot(post.slug);
   const imageUrl = post.imageUrl || sample?.src || null;
   const date = post.publishedAt ? formatDate(post.publishedAt) : "";
@@ -23,7 +23,7 @@ export function ArticleCardView({ post, priority = false }: { post: ArticleCard;
               src={imageUrl}
               alt=""
               fill
-              priority={priority}
+              preload={preload}
               sizes="(min-width: 1024px) 24rem, (min-width: 640px) 46vw, 84vw"
               className="object-cover"
             />
@@ -58,12 +58,12 @@ export function ArticleCardView({ post, priority = false }: { post: ArticleCard;
   );
 }
 
-export function ArticleGrid({ posts, priorityFirst = false }: { posts: ArticleCard[]; priorityFirst?: boolean }) {
+export function ArticleGrid({ posts, preloadFirst = false }: { posts: ArticleCard[]; preloadFirst?: boolean }) {
   return (
     <ul className="machine-grid">
       {posts.map((post, index) => (
         <li key={post.slug}>
-          <ArticleCardView post={post} priority={priorityFirst && index < 3} />
+          <ArticleCardView post={post} preload={preloadFirst && index === 0} />
         </li>
       ))}
     </ul>

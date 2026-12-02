@@ -5,6 +5,31 @@ import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import type { Grinder } from "@/lib/content/types";
 import { focusFor } from "@/lib/imagery";
+import { specEntries } from "@/lib/specs";
+
+function plain(value: string): string {
+  return value.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+}
+
+/** The answer-first line, without a title that is only the model name. */
+function answerParts(grinder: Grinder): { title: string; description?: string } {
+  const source = grinder.answerFirst.trim() || grinder.shortDescription.trim();
+  if (!source) return { title: grinder.name };
+  const take = (value: string) => {
+    const match = value.match(/^.*?[.!?](?:\s|$)/);
+    const sentence = (match ? match[0] : value).trim();
+    return { sentence, rest: value.slice(sentence.length).trim() };
+  };
+  let { sentence, rest } = take(source);
+  if (rest && plain(sentence) === plain(grinder.name)) {
+    const next = take(rest);
+    sentence = next.sentence;
+    rest = next.rest;
+  }
+  const summary = grinder.shortDescription.trim();
+  const description = rest || (summary && summary !== sentence && summary !== source ? summary : undefined);
+  return { title: sentence, description };
+}
 
 export function ProductOverview({
   grinder,
@@ -17,21 +42,13 @@ export function ProductOverview({
     grinder.gallery && grinder.gallery.length > 0
       ? grinder.gallery[0]
       : grinder.imageUrl
-        ? { url: grinder.imageUrl, alt: grinder.imageAlt || grinder.name }
+        ? { url: grinder.imageUrl, alt: grinder.imageAlt || grinder.name, lqip: grinder.imageLqip }
         : null;
-
-  const downloadHref = grinder.catalogueUrl || "#specifications";
-
-  const marqueePhrases = [
-    "PRECISION BURR GEOMETRY",
-    "STEPLESS MICROMETRIC CALIBRATION",
-    "HIGH-TORQUE INDUCTION DRIVE",
-    "HAND-ASSEMBLED IN VENICE SINCE 1930",
-    "100% ITALIAN COMPONENTS",
-    "ZERO-RETENTION ANTI-STATIC CHUTE",
-    "RAPID BURR CHAMBER ACCESS",
-  ];
-  const marqueeString = `${marqueePhrases.join("  +  ")}  +  `;
+  const copy = answerParts(grinder);
+  const ticker = specEntries(grinder)
+    .filter((row) => row.label !== "Audience" && row.label !== "Status" && row.label !== "Features")
+    .map((row) => `${row.label} ${row.value}`);
+  const marqueeString = `${(ticker.length ? ticker : ["Macap, Venice area, since 1930"]).join("  +  ")}  +  `;
 
   return (
     <section className="section bg-white border-b border-silver overflow-hidden !pb-0" aria-labelledby="overview-heading">
@@ -39,7 +56,7 @@ export function ProductOverview({
         <div className="grid items-center gap-10 md:grid-cols-12 md:gap-14 lg:gap-20 pb-12 sm:pb-16">
           {/* Left Column: 4:5 Aspect Ratio supporting Video with Image backup */}
           <div className="md:col-span-6 lg:col-span-5 relative">
-            {/* Spinning Circular Text Emblem: "Made in Venice - Shaping Coffee" */}
+            {/* Since 1930, set around the year. */}
             <div className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 z-20 h-24 w-24 sm:h-28 sm:w-28 rounded-full bg-off-black text-white border border-white/20 shadow-2xl flex items-center justify-center p-1.5 select-none pointer-events-none">
               <svg viewBox="0 0 100 100" className="h-full w-full motion-safe:animate-[spin_60s_linear_infinite]">
                 <defs>
@@ -51,7 +68,7 @@ export function ProductOverview({
                 </defs>
                 <text fill="currentColor" fontSize="8.2" fontWeight="600" letterSpacing="0.16em">
                   <textPath href="#circleTextPath" startOffset="0%">
-                    MADE IN VENICE • SHAPING COFFEE •
+                    MACAP • VENICE AREA • 1930 •
                   </textPath>
                 </text>
               </svg>
@@ -67,10 +84,11 @@ export function ProductOverview({
                 <video
                   src={videoUrl}
                   poster={overviewImage?.url || undefined}
-                  autoPlay
+                  preload="none"
                   muted
                   loop
                   playsInline
+                  controls
                   className="h-full w-full object-cover"
                 />
               ) : overviewImage?.url ? (
@@ -79,6 +97,8 @@ export function ProductOverview({
                   alt={overviewImage.alt || grinder.name}
                   fill
                   sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 92vw"
+                  placeholder={overviewImage?.lqip ? "blur" : "empty"}
+                  blurDataURL={overviewImage?.lqip || undefined}
                   className="object-cover"
                   style={{ objectPosition: focusFor(overviewImage.url) }}
                 />
@@ -92,23 +112,22 @@ export function ProductOverview({
 
           {/* Right Column: Title, one short paragraph, and the spec sheet download */}
           <div className="flex flex-col justify-center md:col-span-6 lg:col-span-7">
-            <SectionHeader
-              id="overview-heading"
-              title="Engineered in Venice for espresso consistency."
-              description={`Conceived for busy bars and specialty coffee programmes, the ${grinder.name} unites precision Italian burrs with micrometric calibration and robust thermal control. It preserves dialled-in recipes dose after dose, minimising waste and ensuring uniform particle distribution throughout daily service.`}
-            />
+            <SectionHeader id="overview-heading" title={copy.title} description={copy.description} />
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <a
-                href={downloadHref}
-                className="btn btn-no-arrow"
-                data-analytics="download"
-                data-slug={grinder.slug}
-                {...(grinder.catalogueUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                Download spec sheet
-                <DownloadIcon />
-              </a>
+              {grinder.catalogueUrl ? (
+                <a
+                  href={grinder.catalogueUrl}
+                  className="btn btn-no-arrow"
+                  data-analytics="download"
+                  data-slug={grinder.slug}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {grinder.catalogueLabel || "Download spec sheet"}
+                  <DownloadIcon />
+                </a>
+              ) : null}
               <TextLink href="#specifications" className="type-body font-semibold text-black link-underline">
                 View specifications table
               </TextLink>

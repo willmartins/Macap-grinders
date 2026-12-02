@@ -1,4 +1,5 @@
-import type { CollectionCard, Grinder, Post } from "@/lib/content/types";
+import type { CollectionCard } from "@/lib/content/types";
+import type { LlmsGrinder, LlmsPost } from "@/sanity/lib/map";
 import { specEntries } from "@/lib/specs";
 import { getSiteUrl } from "@/lib/site";
 import { audiencePages, collectionPath, grinderPath } from "@/lib/paths";
@@ -26,6 +27,8 @@ export function buildLlmsIndex(input: {
     `- [All grinders](${abs("/grinders")}): filter the range.`,
     `- [Compare](${abs("/compare")}): two or three grinders, side by side.`,
     `- [Knowledge](${abs("/knowledge")}): notes on choosing, dialling in and care.`,
+    `- [About](${abs("/about")}): Macap has made coffee grinders in the Venice area since 1930.`,
+    `- [Distributors](${abs("/distributors")}): partners by country.`,
     `- [Contact](${abs("/contact")})`,
     "",
     "## Grinders",
@@ -49,7 +52,7 @@ export function buildLlmsIndex(input: {
   return lines.join("\n");
 }
 
-export function buildLlmsFull(grinders: Grinder[], posts: Post[]): string {
+export function buildLlmsFull(grinders: LlmsGrinder[], posts: LlmsPost[]): string {
   const blocks = [
     "# Macap, full notes",
     "",

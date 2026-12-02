@@ -3,7 +3,7 @@ import { z } from "zod";
 import { isCountryCode } from "@/lib/countries";
 
 export const enquiryRoles = [
-  { value: "cafe", label: "Cafe" },
+  { value: "cafe", label: "Café" },
   { value: "roastery", label: "Roastery / coffee supplier" },
   { value: "supplier", label: "Equipment supplier / distributor" },
   { value: "home", label: "Home barista" },

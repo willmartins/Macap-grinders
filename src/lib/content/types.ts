@@ -156,6 +156,7 @@ export type RangeCard = {
   position: number | null;
   imageUrl: string | null;
   imageAlt: string;
+  imageLqip?: string | null;
   /** The range's own picture is a photograph. Without one, the first model's cut-out stands in. */
   imageKind: "photo" | "cutout";
   /** Current and new models. Discontinued models are not counted. */

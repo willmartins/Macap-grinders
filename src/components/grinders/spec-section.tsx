@@ -43,20 +43,22 @@ export function SpecSection({
           <div className="lg:col-span-7">
             <SectionHeader
               id="specs-heading"
-              eyebrow="Technical Data"
               title="Specifications"
-              description={`Operational figures, electrical ratings, and dimensions for the ${grinder.name}.`}
+              description={`Published figures for the ${grinder.name}. A missing figure is left out.`}
               action={
-                <a
-                  href={downloadHref || `/contact?subject=Specification+Sheet+Request+-+${encodeURIComponent(grinder.name)}`}
-                  className="btn btn-secondary btn-no-arrow"
-                  data-analytics="download"
-                  data-slug={grinder.slug}
-                  {...(downloadHref ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  Download spec sheet
-                  <DownloadIcon />
-                </a>
+                downloadHref ? (
+                  <a
+                    href={downloadHref}
+                    className="btn btn-secondary btn-no-arrow"
+                    data-analytics="download"
+                    data-slug={grinder.slug}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Download spec sheet
+                    <DownloadIcon />
+                  </a>
+                ) : null
               }
             />
 
@@ -91,12 +93,7 @@ export function SpecSection({
           <div className="lg:col-span-5">
             {questions.length ? (
               <>
-                <SectionHeader
-                  id="faq-heading"
-                  eyebrow="Support"
-                  title="Frequently asked questions"
-                  description="Operational advice, routine maintenance, and counter installation."
-                />
+                <SectionHeader id="faq-heading" title="Questions" />
                 <div className="mt-8">
                   <FaqList faqs={questions} />
                 </div>
@@ -104,13 +101,13 @@ export function SpecSection({
             ) : null}
 
             <div className={`border border-silver bg-white p-5 ${questions.length ? "mt-8" : ""}`.trim()}>
-              <p className="type-body font-semibold text-black">Need sales or technical support?</p>
+              <p className="type-body font-semibold text-black">Ask Macap.</p>
               <p className="mt-1.5 type-body text-grey">
-                Our Venice team and regional distribution partners are here to assist with machine selection, installation requirements, and commercial quotes.
+                Send a message and Macap will reply. Distributors sell and service the grinders.
               </p>
               <div className="mt-3.5">
                 <TextLink href="/contact" className="type-body font-semibold text-black link-underline">
-                  Contact sales & support team
+                  Contact
                 </TextLink>
               </div>
             </div>

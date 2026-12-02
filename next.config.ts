@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
     sanity,
   },
   images: {
+    loader: "custom",
+    loaderFile: "./src/sanity/lib/image-loader.ts",
+    // Caps the srcset. The loader also refuses to ask for more pixels than the file has.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2400],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
     ],

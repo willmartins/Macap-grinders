@@ -3,8 +3,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export function AnalyticsScripts() {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  // GTM owns the GA4 tag when it is configured. Loading both counts each visit twice.
+  const gaId = gtmId ? undefined : process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   return (
     <>
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}

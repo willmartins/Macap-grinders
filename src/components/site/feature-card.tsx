@@ -107,13 +107,13 @@ export function FeatureCard({
         <div>
           <div className="flex items-center">
             <span className="inline-block border border-white/15 bg-white/5 px-2.5 py-1 type-eyebrow text-yellow">
-              Key Technology
+              Feature
             </span>
           </div>
 
           <h3 className={`${titleShown} mt-8 type-h3 text-white`}>{feature.title}</h3>
 
-          <p className="mt-4 type-body text-white/75">{feature.text}</p>
+          {feature.text ? <p className="mt-4 type-body text-white/75">{feature.text}</p> : null}
         </div>
 
         {feature.buttonHref && feature.buttonLabel ? (
@@ -154,7 +154,7 @@ export function FeatureCard({
 
         <h3 className={`${titleShown} type-h3 text-black`}>{feature.title}</h3>
 
-        <p className="mt-3 type-body text-grey">{feature.text}</p>
+        {feature.text ? <p className="mt-3 type-body text-grey">{feature.text}</p> : null}
       </div>
 
       {feature.buttonHref && feature.buttonLabel ? (

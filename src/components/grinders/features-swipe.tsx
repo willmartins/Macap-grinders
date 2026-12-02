@@ -5,64 +5,108 @@ import { useEffect, useRef, useState } from "react";
 import { FeatureCard, type FeatureCardItem } from "@/components/site/feature-card";
 import { SectionHeader } from "@/components/site/section-header";
 import type { Grinder } from "@/lib/content/types";
-import { pageShots } from "@/lib/imagery";
+import { formatNumber } from "@/lib/format";
 
 /** Kept for callers that used the old name. */
 export type ProductFeatureItem = FeatureCardItem;
 
+const burrName = { flat: "Flat", conical: "Conical" } as const;
+const grindName = { espresso: "Espresso", filter: "Filter", both: "Espresso and filter" } as const;
+
+/**
+ * Cards from this grinder's own fields. A missing figure is left out.
+ * Nothing is added that the document does not say.
+ */
 export function buildGrinderFeatures(grinder: Grinder): ProductFeatureItem[] {
   const specs = grinder.specs;
   const items: ProductFeatureItem[] = [];
 
-  // Card 1: Adjustment mechanism. Image card (image, title, body, optional link).
-  items.push({
-    _key: "feat-adjustment",
-    title: "Micrometric Adjustment & Fast Opening",
-    text: "Stepless micrometric ring gives continuous micron-level control over particle size, while the fast-opening system permits instant burr access without losing calibration.",
-    imageUrl: pageShots.aboutDetail.src,
-    imageAlt: pageShots.aboutDetail.alt,
-    buttonLabel: "Read dialling-in guide",
-    buttonHref: "/knowledge/dialling-in-with-less-waste",
-  });
-
-  // Card 2: Burrs. Image card (image, title, body, optional link).
-  items.push({
-    _key: "feat-burrs",
-    title: `${specs.burrDiameterMm || 68} mm Precision Burrs`,
-    text: `Machined from premium hardened tool steel in Italy to produce an unimodal particle distribution for superior espresso extraction clarity.`,
-    imageUrl: pageShots.knowledgeHero.src,
-    imageAlt: pageShots.knowledgeHero.alt,
-    buttonLabel: "Explore burr geometries",
-    buttonHref: "/knowledge/flat-burrs-and-conical-burrs",
-  });
-
-  // Card 3: Commercial Drive Motor (ICON VERSION WITH MATCHED IMAGE CONTAINER)
-  if (specs.motorPowerW) {
+  if (specs.burrType || specs.burrDiameterMm != null) {
+    const parts = [
+      specs.burrType ? `${burrName[specs.burrType]} burrs` : null,
+      specs.burrDiameterMm != null ? `${formatNumber(specs.burrDiameterMm)} mm` : null,
+      specs.grindType ? grindName[specs.grindType] : null,
+    ].filter((part): part is string => Boolean(part));
     items.push({
-      _key: "feat-motor",
-      title: `${specs.motorPowerW} W Commercial Drive`,
-      text: "Direct-drive induction motor engineered for constant rotational speed and thermal resistance under relentless continuous café service.",
-      icon: "motor",
-      containerBg: "off-black",
-    });
-  } else {
-    items.push({
-      _key: "feat-motor-default",
-      title: "High-Torque Induction Motor",
-      text: "Low-RPM drive engineered to eliminate thermal bean expansion and preserve delicate aromatics during extended service rushes.",
-      icon: "motor",
-      containerBg: "off-black",
+      _key: "burrs",
+      title: "Burrs",
+      text: `${parts.join(". ")}.`,
+      icon: "burrs",
+      containerBg: "light-grey",
     });
   }
 
-  // Card 4: Coffee Targeting System (HIGH-IMPACT TYPOGRAPHIC TREATMENT - NO 04 COUNTER)
-  items.push({
-    _key: "feat-targeting",
-    title: "Coffee Targeting & Anti-Clumping System",
-    text: "Engineered delivery fork with static dissipation geometry directs a uniform, fluffy dose directly into the centre of your portafilter basket without counter scatter.",
-    imageUrl: null,
-    icon: null, // Triggers bold typographic impact card!
-  });
+  if (specs.motorPowerW != null || specs.rpm != null) {
+    const parts = [
+      specs.motorPowerW != null ? `${formatNumber(specs.motorPowerW)} W` : null,
+      specs.rpm != null ? `${formatNumber(specs.rpm)} rpm` : null,
+    ].filter((part): part is string => Boolean(part));
+    items.push({
+      _key: "motor",
+      title: "Motor",
+      text: `${parts.join(". ")}.`,
+      icon: "motor",
+      containerBg: "light-grey",
+    });
+  }
+
+  if (specs.adjustment) {
+    items.push({
+      _key: "adjustment",
+      title: "Adjustment",
+      text: specs.adjustment,
+      icon: "dial",
+      containerBg: "light-grey",
+    });
+  }
+
+  if (specs.hopperCapacityG != null) {
+    items.push({
+      _key: "hopper",
+      title: "Hopper",
+      text: `${formatNumber(specs.hopperCapacityG)} g.`,
+      icon: "scale",
+      containerBg: "light-grey",
+    });
+  }
+
+  if (specs.outputGPerS != null) {
+    items.push({
+      _key: "output",
+      title: "Output",
+      text: `${formatNumber(specs.outputGPerS)} g/s.`,
+      icon: "scale",
+      containerBg: "sand",
+    });
+  }
+
+  if (specs.display) {
+    items.push({
+      _key: "display",
+      title: "Display",
+      text: specs.display,
+      icon: "screen",
+      containerBg: "light-grey",
+    });
+  }
+
+  for (const extra of specs.extra) {
+    items.push({
+      _key: extra._key || extra.label,
+      title: extra.label,
+      text: extra.value,
+      icon: "dial",
+      containerBg: "silver",
+    });
+  }
+
+  for (const [index, feature] of specs.features.entries()) {
+    items.push({
+      _key: `feature-${index}`,
+      title: feature,
+      text: "",
+    });
+  }
 
   return items;
 }
@@ -102,28 +146,23 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
     return () => el.removeEventListener("scroll", handleScroll);
   }, [features.length]);
 
+  if (!features.length) return null;
+
   return (
     <section className="section border-b border-silver bg-white" aria-labelledby="features-heading">
       <div className="frame">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            {/* Desktop Section Heading */}
             <div className="hidden sm:block">
-              <SectionHeader id="features-heading" eyebrow="Engineering" title="Engineered features & technology" />
+              <SectionHeader id="features-heading" eyebrow={grinder.name} title="Features" />
             </div>
 
-            {/* Mobile: Eyebrow + Dynamic active card title outside the cards */}
             <div className="sm:hidden min-h-[4.25rem] flex flex-col justify-end">
-              <p className="type-eyebrow text-grey">
-                Features & technology
-              </p>
-              <h2 className="mt-2.5 type-h3 text-black">
-                {features[activeIndex]?.title}
-              </h2>
+              <p className="type-eyebrow text-grey">Features</p>
+              <h2 className="mt-2.5 type-h3 text-black">{features[activeIndex]?.title}</h2>
             </div>
           </div>
 
-          {/* Swipe / Arrow Controls */}
           <div className="hidden sm:flex items-center gap-2">
             <button
               type="button"
@@ -146,12 +185,11 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
           </div>
         </div>
 
-        {/* Swiping track - NO HORIZONTAL SCROLLBAR */}
         <div
           ref={scrollRef}
           className="mt-8 flex gap-6 overflow-x-auto pb-2 pt-2 snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           tabIndex={0}
-          aria-label="Engineered features list"
+          aria-label="Features"
         >
           {features.map((feature) => (
             <FeatureCard
@@ -163,7 +201,6 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
           ))}
         </div>
 
-        {/* Carousel Bar Indicators */}
         <div className="mt-6 flex justify-center items-center gap-2" role="tablist" aria-label="Feature slides">
           {features.map((feature, idx) => {
             const isCurrent = idx === activeIndex;

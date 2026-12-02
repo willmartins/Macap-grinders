@@ -10,9 +10,10 @@ export function ProductHero({
   title,
   text,
   children,
-  priority = true,
+  preload = true,
   figures,
   crumbs,
+  blur = null,
 }: {
   imageUrl: string;
   alt: string;
@@ -20,9 +21,10 @@ export function ProductHero({
   title: string;
   text?: string;
   children?: ReactNode;
-  priority?: boolean;
+  preload?: boolean;
   figures?: Figure[];
   crumbs?: ReactNode;
+  blur?: string | null;
 }) {
   return (
     <header className="relative isolate grid [--hero-photo-w:min(66vw,calc((max(calc(100dvh-var(--chrome-h)),36rem)-2rem)*0.82))] [--hero-photo-right:max(calc(var(--frame-inset)+(100vw-2*var(--frame-inset))/4-var(--hero-photo-w)/2),calc(var(--hero-photo-w)*-0.2))] h-[max(calc(100dvh-var(--chrome-h)),36rem)] w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] overflow-hidden bg-off-black text-white wide:flex">
@@ -61,8 +63,10 @@ export function ProductHero({
             src={imageUrl}
             alt={alt}
             fill
-            priority={priority}
+            preload={preload}
             sizes="(min-width: 768px) and (orientation: landscape) 66vw, 124vw"
+            placeholder={blur ? "blur" : "empty"}
+            blurDataURL={blur || undefined}
             className="object-contain object-bottom wide:drop-shadow-[0_25px_60px_var(--tw-drop-shadow-color)] wide:drop-shadow-black/85"
           />
         </div>
@@ -78,29 +82,13 @@ export function ProductHero({
         aria-hidden="true"
       />
 
-      {/* Row 1: breadcrumbs and eyebrow */}
-      <div className="relative z-30 col-start-1 row-start-1 flex items-center justify-between gap-3 px-[var(--frame-inset)] pt-4 wide:hidden">
-        {crumbs}
-        {eyebrow ? (
-          <span className="shrink-0 border border-white/20 bg-black/40 px-2.5 py-1 type-eyebrow text-white/90 backdrop-blur-sm">
-            {eyebrow}
-          </span>
-        ) : null}
-      </div>
-
-      {/* Row 3: title and lead, over the lower part of the grinder */}
-      <div className="relative z-20 col-start-1 row-start-3 px-[var(--frame-inset)] pb-3 wide:hidden">
-        <h1 className="type-display text-white drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80">
-          {title}
-        </h1>
-
-        {text ? (
-          <p className="mt-2 type-body text-white/85 line-clamp-2 drop-shadow-[0_1px_8px_var(--tw-drop-shadow-color)] drop-shadow-black/70">
-            {text}
-          </p>
-        ) : null}
-      </div>
-
+      {/*
+        The lead, the figures and the buttons stay as two blocks. Portrait puts a clamped
+        line and a full-width figure row under the photograph. Landscape puts a larger
+        lead, the figures and the buttons in the left column of a 12-column grid, under
+        the divider, with a width that stays clear of the grinder. One shared node would
+        have to jump across that divider.
+      */}
       {/* Row 4: figures and buttons. Clears the cookie banner while it shows. */}
       <div className="relative z-20 col-start-1 row-start-4 px-[var(--frame-inset)] pb-[calc(1.5rem+var(--consent-banner,0px))] md:pb-[calc(2rem+var(--consent-banner,0px))] wide:hidden">
         {/* Columns take the width of their figure, so a range does not run into its neighbour. */}
@@ -133,31 +121,37 @@ export function ProductHero({
       {/* ========================================================================= */}
       {/* SIDE BY SIDE (landscape from 768px): grinder sits on top of the divider line */}
       {/* ========================================================================= */}
-      <div className="relative hidden h-full w-full flex-col justify-between pt-8 pb-[calc(2rem+var(--consent-banner,0px))] wide:flex">
-        {/* Top bar: Breadcrumbs and Eyebrow */}
-        <div className="frame relative z-30 flex items-center justify-between gap-4">
+      {/*
+        One title for both layouts. On a portrait screen these wrappers disappear
+        (display: contents) and the title is grid row 3. On a wide screen they become
+        the side-by-side column, with the same title in the frame above the divider.
+      */}
+      <div className="contents wide:relative wide:flex wide:h-full wide:w-full wide:flex-col wide:justify-between wide:pt-8 wide:pb-[calc(2rem+var(--consent-banner,0px))]">
+        <div className="relative z-30 col-start-1 row-start-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-[var(--frame-inset)] pt-4 wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:items-center wide:gap-4 wide:px-0 wide:pt-0 [&_nav]:min-w-0 [&_nav]:flex-1">
           {crumbs}
           {eyebrow ? (
-            <span className="border border-white/20 bg-white/5 px-3.5 py-1.5 type-eyebrow text-white/80">
+            <span className="shrink-0 border border-white/20 bg-black/40 px-2.5 py-1 type-eyebrow text-white/90 backdrop-blur-sm wide:bg-white/5 wide:px-3.5 wide:py-1.5 wide:text-white/80 wide:backdrop-blur-none">
               {eyebrow}
             </span>
           ) : null}
         </div>
 
-        {/* Lower Aligned Content Area */}
-        <div className="relative z-10 mt-auto flex flex-col justify-end">
-          {/* Massive Expressive Title (Dynamic clamp scale) */}
-          <div className="frame">
-            <h1 className="type-display text-white">
+        <div className="contents wide:relative wide:z-10 wide:mt-auto wide:flex wide:w-full wide:flex-col wide:justify-end">
+          <div className="relative z-20 col-start-1 row-start-3 px-[var(--frame-inset)] pb-3 wide:z-auto wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:px-0 wide:pb-0">
+            <h1 className="type-display text-white drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80 wide:drop-shadow-none">
               {title}
             </h1>
+            {text ? (
+              <p className="mt-2 type-body text-white/85 line-clamp-2 drop-shadow-[0_1px_8px_var(--tw-drop-shadow-color)] drop-shadow-black/70 wide:hidden">
+                {text}
+              </p>
+            ) : null}
           </div>
 
-          {/* Full-width Horizon Divider Line (At z-10, so the grinder sits ON TOP of it!) */}
-          <div className="relative z-10 my-6 w-full border-t border-white/20" />
+          <div className="relative z-10 my-6 hidden w-full border-t border-white/20 wide:block" />
 
           {/* Under Divider: Lead Copy, Stats, and Action Buttons */}
-          <div className="frame relative z-30">
+          <div className="frame relative z-30 hidden wide:block">
             <div className="grid grid-cols-12 gap-8 items-end">
               {/* Left Column: Lead and Buttons */}
               <div className="col-span-7 lg:col-span-6 flex flex-col justify-between pr-4 wide:max-w-[calc(100vw-var(--hero-photo-right)-var(--hero-photo-w)*0.844-var(--frame-inset)-2rem)]">

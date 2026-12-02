@@ -15,15 +15,14 @@ export function FinalCtaSection({ grinder }: { grinder: Grinder }) {
       <div className="frame relative z-10">
         <div className="max-w-4xl">
           {/* Same eyebrow, title and lead spacing as SectionHeader, in white for the dark ground. */}
-          <p className="type-eyebrow text-yellow mb-2.5">Macap Venice • Est. 1930</p>
+          <p className="type-eyebrow text-yellow mb-2.5">Macap, since 1930</p>
 
           <h2 id="cta-heading" className="type-h1 text-white">
-            Ready to specify the {grinder.name} for your counter?
+            Enquire about the {grinder.name}.
           </h2>
 
           <p className="mt-3 type-lead text-white/80 max-w-2xl">
-            Whether planning a multi-site café rollout or selecting the centrepiece for a single specialty bar,
-            our Venetian technical team and authorised international distributor network are at your service.
+            Macap will reply to the enquiry. Distributors sell and service the grinders.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -37,12 +36,9 @@ export function FinalCtaSection({ grinder }: { grinder: Grinder }) {
                 imageAlt: grinder.imageAlt,
               }}
             />
-            <a
-              href="/contact"
-              className="btn btn-secondary btn-on-photo"
-            >
+            <a href="/distributors" className="btn btn-secondary btn-on-photo">
               <PinIcon />
-              Locate a distributor
+              Find a distributor
             </a>
             {grinder.catalogueUrl ? (
               <TextLink

@@ -11,7 +11,7 @@ export function BleedHero({
   title,
   text,
   children,
-  priority = true,
+  preload = true,
   focus = "center",
   figures,
   crumbs,
@@ -24,7 +24,7 @@ export function BleedHero({
   title: string;
   text?: string;
   children?: ReactNode;
-  priority?: boolean;
+  preload?: boolean;
   short?: boolean;
   focus?: string;
   figures?: Figure[];
@@ -40,7 +40,7 @@ export function BleedHero({
             src={imageUrl}
             alt={alt}
             fill
-            priority={priority}
+            preload={preload}
             sizes="100vw"
             placeholder={blur ? "blur" : "empty"}
             blurDataURL={blur || undefined}
@@ -88,7 +88,7 @@ export function BleedHero({
             src={imageUrl}
             alt={alt}
             fill
-            priority={priority}
+            preload={preload}
             sizes="(min-width: 900px) 36rem, 100vw"
             placeholder={blur ? "blur" : "empty"}
             blurDataURL={blur || undefined}
@@ -135,6 +135,9 @@ export function SplitHero({
   proFocus: string;
 }) {
   const Heading = headingLevel;
+  // The opening photograph fills the first screen. The two choices sit under it, so they
+  // must not compete for the preload. With no opening photograph, the choices are the first screen.
+  const cardsFirst = !heroImage;
   return (
     <header className="border-b border-silver">
       {/* The same full-bleed opening as a grinder page, so the front page sets the tone. */}
@@ -145,7 +148,7 @@ export function SplitHero({
               src={heroImage}
               alt={heroAlt || ""}
               fill
-              priority
+              preload
               sizes="100vw"
               className="object-cover"
               style={{ objectPosition: heroFocus }}
@@ -179,7 +182,7 @@ export function SplitHero({
               src={homeImage}
               alt={homeAlt}
               fill
-              priority
+              preload={cardsFirst}
               sizes="(min-width: 768px) 36rem, 100vw"
               className="object-cover"
               style={{ objectPosition: homeFocus }}
@@ -195,7 +198,7 @@ export function SplitHero({
               src={proImage}
               alt={proAlt}
               fill
-              priority
+              preload={cardsFirst}
               sizes="(min-width: 768px) 36rem, 100vw"
               className="object-cover"
               style={{ objectPosition: proFocus }}

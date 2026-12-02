@@ -31,8 +31,10 @@ export function consentGranted(): boolean {
 export function trackEvent(event: AnalyticsEvent): void {
   const props = event.props as Props;
   track(event.name, props);
-  if (process.env.NEXT_PUBLIC_GTM_ID && window.dataLayer) {
-    window.dataLayer.push({ event: event.name, ...props });
+  // One analytics tag. GTM receives the event on the data layer. GA4 is direct only when GTM is absent.
+  if (process.env.NEXT_PUBLIC_GTM_ID) {
+    window.dataLayer?.push({ event: event.name, ...props });
+    return;
   }
   if (consentGranted() && process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && window.gtag) {
     window.gtag("event", event.name, props);

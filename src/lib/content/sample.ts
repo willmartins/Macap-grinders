@@ -157,7 +157,7 @@ const supra68 = makeGrinder({
     weightKg: null,
     display: "3.5 inch touch screen",
     features: ["Coffee Targeting System", "Fast Opening System"],
-    extra: [{ _key: "rate", label: "Productivity", value: "3.8-4.5 g/s" }],
+    extra: [{ _key: "rate", label: "Output", value: "3.8 to 4.5 g/s" }],
   }),
   faqs: [
     {
@@ -1081,7 +1081,7 @@ export const sampleHomePage: PageDocument = {
   seo: {
     title: "Macap coffee grinders",
     description:
-      "Macap designs and manufactures coffee grinders in Italy. Explore home grinders or professional grinders for the bar.",
+      "Macap designs and manufactures coffee grinders in Italy, for the home and for the bar.",
   },
   sections: [
     {
@@ -1119,7 +1119,7 @@ export const sampleHomePage: PageDocument = {
     {
       _key: "home-knowledge",
       _type: "kbPostGrid",
-      heading: "Learn about coffee grinding technology",
+      heading: "Notes on grinding",
       intro: "Choosing a grinder, dialling in, and burr care. Each article answers the question first.",
       posts: [postCards[0], postCards[1], postCards[2]],
     },

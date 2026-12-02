@@ -29,7 +29,7 @@ export function explainDifferences(grinders: Grinder[]): string[] {
       (grinder) =>
         `${grinder.name}: ${burrLabel[grinder.specs.burrType || ""] || grinder.specs.burrType} burrs`,
     );
-    notes.push(`Burrs: ${parts.join(". ")}. Both grind coffee. The particle shape differs.`);
+    notes.push(`Burrs: ${parts.join(". ")}.`);
   }
 
   const sized = grinders.filter((grinder) => grinder.specs.burrDiameterMm != null);
@@ -45,7 +45,7 @@ export function explainDifferences(grinders: Grinder[]): string[] {
       smallest.specs.burrDiameterMm !== largest.specs.burrDiameterMm
     ) {
       notes.push(
-        `Burrs: ${largest.name} has ${largest.specs.burrDiameterMm} mm burrs. ${smallest.name} has ${smallest.specs.burrDiameterMm} mm burrs. A larger burr is for busier service.`,
+        `Burrs: ${largest.name} has ${largest.specs.burrDiameterMm} mm burrs. ${smallest.name} has ${smallest.specs.burrDiameterMm} mm burrs.`,
       );
     }
   }
@@ -86,7 +86,7 @@ export function explainDifferences(grinders: Grinder[]): string[] {
       .filter((grinder) => grinder.audience === "business")
       .map((grinder) => grinder.name);
     notes.push(
-      `Application: ${home.join(" and ") || "The home model"} is for a home counter. ${business.join(" and ") || "The professional model"} is for the bar.`,
+      `Use: ${home.join(" and ") || "The home model"} is for a home counter. ${business.join(" and ") || "The professional model"} is for the bar.`,
     );
   }
 

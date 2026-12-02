@@ -11,7 +11,7 @@ export function PhotoSlot({
   imageUrl,
   alt,
   sizes,
-  priority = false,
+  preload = false,
   ratio = "4/3",
   fit = "cover",
   blur = null,
@@ -19,7 +19,7 @@ export function PhotoSlot({
   imageUrl?: string | null;
   alt: string;
   sizes: string;
-  priority?: boolean;
+  preload?: boolean;
   ratio?: keyof typeof ratioClass;
   fit?: "cover" | "contain";
   blur?: string | null;
@@ -31,7 +31,7 @@ export function PhotoSlot({
           src={imageUrl}
           alt={alt}
           fill
-          priority={priority}
+          preload={preload}
           sizes={sizes}
           placeholder={blur ? "blur" : "empty"}
           blurDataURL={blur || undefined}

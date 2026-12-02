@@ -74,6 +74,7 @@ export function GrinderModel({
           text={positionLine(grinder.answerFirst, grinder.name)}
           figures={figures}
           crumbs={crumbs}
+          blur={grinder.imageLqip}
         >
           <Enquire
             variant="photo"
