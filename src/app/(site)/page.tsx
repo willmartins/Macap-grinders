@@ -24,7 +24,7 @@ async function HomeContent() {
   // Sample band under the opening hero, until the page has a photo band of its own in Studio.
   const sections = [...page.sections];
   if (!sections.some((section) => section._type === "immersiveBand")) sections.splice(1, 0, homeBand);
-  return <ContentPage page={{ ...page, sections }} />;
+  return <ContentPage page={{ ...page, sections }} context={{ kbColumns: 4, kbSwipe: true }} />;
 }
 
 export default function HomePage() {

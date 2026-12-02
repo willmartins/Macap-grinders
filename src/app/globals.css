@@ -583,6 +583,31 @@ section[id],
   min-height: 100%;
 }
 
+/* A phone swipes through the cards. The row runs to the screen edges. */
+@media (max-width: 639px) {
+  .machine-grid-swipe {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--frame-inset));
+    /* Room above and below, so a raised card and its shadow are not cut by the row. */
+    margin-block: -0.5rem -1rem;
+    padding: 0.5rem var(--frame-inset) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--frame-inset);
+    scrollbar-width: none;
+  }
+
+  .machine-grid-swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .machine-grid-swipe > li {
+    flex: 0 0 min(80vw, 22rem);
+    scroll-snap-align: start;
+  }
+}
+
 .machine-card {
   display: flex;
   flex: 1 1 auto;
@@ -697,6 +722,10 @@ section[id],
 @media (min-width: 1024px) {
   .machine-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .machine-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -2308,4 +2337,100 @@ video.immersive-card-image {
   border-color: rgb(255 255 255 / 0.25);
   color: rgb(255 255 255 / 0.3);
   cursor: default;
+}
+
+/* The closing call to action: one big line on black, a trace of the mark behind it. */
+.cta-closing {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(5rem, 12vw, 11rem);
+  background: linear-gradient(155deg, #1a1a1a 0%, #090909 48%, #000000 100%) !important;
+}
+
+.cta-closing::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(120vw, 70rem);
+  aspect-ratio: 132 / 114;
+  transform: translate(-50%, -50%);
+  background: url("/brand/macap-icon-white.svg") center / contain no-repeat;
+  opacity: 0.1;
+  /* The mark is brightest at the top right and gone by the lower left, across the ground's own diagonal. */
+  -webkit-mask-image: linear-gradient(235deg, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 85%);
+  mask-image: linear-gradient(235deg, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 85%);
+  pointer-events: none;
+}
+
+.cta-closing-inner {
+  position: relative;
+  max-width: 62rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cta-closing-title {
+  margin-top: 1.25rem;
+  color: var(--white);
+  font-size: var(--type-6);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+/* Dots under a swipe row. Only a phone swipes, so only a phone shows them. */
+.swipe-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+}
+
+.swipe-dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.swipe-dot::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.22);
+  transition: width 250ms ease, background-color 250ms ease;
+}
+
+.swipe-dot[data-active="true"]::after {
+  width: 1.75rem;
+  background: var(--black);
+}
+
+.swipe-dot:focus {
+  outline: none;
+}
+
+.swipe-dot:focus-visible::after {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .swipe-dots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-dot::after {
+    transition: none;
+  }
 }

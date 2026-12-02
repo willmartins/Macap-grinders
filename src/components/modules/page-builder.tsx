@@ -25,6 +25,10 @@ import { safeHref, telHref } from "@/lib/security";
  * the range grid lists the page's ranges and collections, and collection models lists the collection's grinders.
  */
 export type PageBuilderContext = {
+  /** Columns for the article row on a wide screen. */
+  kbColumns?: 3 | 4;
+  /** The article row swipes on a phone instead of stacking. */
+  kbSwipe?: boolean;
   ranges?: RangeCard[];
   collections?: CollectionCard[];
   grinders?: GrinderCard[];
@@ -291,7 +295,7 @@ export function PageBuilder({
             id={section._key}
             className={`section ${groundFor(section, isLast, journey)} ${rule(sectionIndex)} ${
               section._type === "distributorLocator" ? "section-hero overflow-hidden" : ""
-            }`.trim()}
+            } ${section._type === "ctaBanner" && isLast ? "cta-closing" : ""}`.trim()}
           >
             <div className="frame">
               {section._type === "richText" ? (
@@ -394,14 +398,14 @@ export function PageBuilder({
               ) : null}
 
               {section._type === "distributorLocator" ? (
-                <div className="relative">
+                <div className="relative md:flex md:min-h-[34rem] md:items-center lg:min-h-[40rem]">
                   {/*
                     The map is oversized and runs off the left of the section, fading out
-                    before the copy. On a phone it sits above the words at its own size.
+                    just behind the copy, so only a faint trace sits behind the title. On a phone it sits above the words at its own size.
                   */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none mb-10 text-black md:absolute md:top-1/2 md:-left-[14%] md:mb-0 md:w-[112%] md:-translate-y-1/2 md:[-webkit-mask-image:linear-gradient(to_right,#000_40%,transparent_86%)] md:[mask-image:linear-gradient(to_right,#000_40%,transparent_86%)]"
+                    className="pointer-events-none mb-10 text-black md:absolute md:top-1/2 md:-left-[14%] md:mb-0 md:w-[112%] md:-translate-y-1/2 md:[-webkit-mask-image:linear-gradient(to_right,#000_6%,rgb(0_0_0/0.75)_22%,rgb(0_0_0/0.45)_38%,rgb(0_0_0/0.2)_54%,rgb(0_0_0/0.07)_66%,transparent_76%)] md:[mask-image:linear-gradient(to_right,#000_6%,rgb(0_0_0/0.75)_22%,rgb(0_0_0/0.45)_38%,rgb(0_0_0/0.2)_54%,rgb(0_0_0/0.07)_66%,transparent_76%)]"
                   >
                     <WorldDots className="w-full" />
                   </div>
@@ -456,6 +460,31 @@ export function PageBuilder({
               ) : null}
 
               {section._type === "ctaBanner" ? (
+                isLast ? (
+                  <div className="cta-closing-inner">
+                    <p className="type-eyebrow text-yellow">Get in touch</p>
+                    <h2 className="cta-closing-title">{section.heading}</h2>
+                    {section.text ? <p className="type-lead mx-auto mt-6 max-w-xl text-white/75">{section.text}</p> : null}
+                    <div className="mt-10 flex flex-wrap justify-center gap-3">
+                      <ButtonLink
+                        href={section.link.href}
+                        label={section.link.label}
+                        journey={journey}
+                        step={section.step}
+                        className="btn btn-yellow"
+                      />
+                      {section.secondaryLink ? (
+                        <ButtonLink
+                          href={section.secondaryLink.href}
+                          label={section.secondaryLink.label}
+                          journey={journey}
+                          step={section.secondaryLink.label}
+                          className="btn btn-secondary btn-on-photo"
+                        />
+                      ) : null}
+                    </div>
+                  </div>
+                ) : (
                 <div className="max-w-3xl">
                   <h2 className={`type-h2 ${dark ? "text-white" : "text-black"}`}>{section.heading}</h2>
                   {section.text ? (
@@ -480,6 +509,7 @@ export function PageBuilder({
                     ) : null}
                   </div>
                 </div>
+                )
               ) : null}
 
               {section._type === "videoEmbed" ? (
@@ -490,7 +520,7 @@ export function PageBuilder({
                 <>
                   <SectionIntro heading={section.heading} intro={section.intro} />
                   {/* The same card as the knowledge index, so an article reads the same everywhere. */}
-                  <ArticleGrid posts={section.posts} />
+                  <ArticleGrid posts={section.posts} columns={context.kbColumns} swipe={context.kbSwipe} />
                 </>
               ) : null}
 

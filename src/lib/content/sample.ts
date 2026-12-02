@@ -1103,8 +1103,8 @@ export const sampleHomeJourney: Journey = {
     {
       _key: "h-contact",
       _type: "ctaBanner",
-      heading: "Contact Macap",
-      text: "Write if you are choosing a home grinder.",
+      heading: "Connect with us.",
+      text: "Our grinders are available across the world. Reach out to find out more about how we can help you.",
       link: { _key: "hco", label: "Contact us", href: "/contact" },
       step: "contact",
     },

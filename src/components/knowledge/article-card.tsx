@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { SwipeList } from "@/components/site/swipe-list";
 import { ArrowText } from "@/components/site/text-link";
 import type { ArticleCard } from "@/lib/content/types";
 import { formatDate } from "@/lib/format";
@@ -58,14 +59,31 @@ export function ArticleCardView({ post, preload = false }: { post: ArticleCard; 
   );
 }
 
-export function ArticleGrid({ posts, preloadFirst = false }: { posts: ArticleCard[]; preloadFirst?: boolean }) {
-  return (
-    <ul className="machine-grid">
-      {posts.map((post, index) => (
-        <li key={post.slug}>
-          <ArticleCardView post={post} preload={preloadFirst && index === 0} />
-        </li>
-      ))}
-    </ul>
-  );
+export function ArticleGrid({
+  posts,
+  preloadFirst = false,
+  columns = 3,
+  swipe = false,
+}: {
+  posts: ArticleCard[];
+  preloadFirst?: boolean;
+  /** Columns on a wide screen. */
+  columns?: 3 | 4;
+  /** On a phone, a row to swipe instead of a stack. */
+  swipe?: boolean;
+}) {
+  const className = `machine-grid${columns === 4 ? " machine-grid-4" : ""}${swipe ? " machine-grid-swipe" : ""}`;
+  const items = posts.map((post, index) => (
+    <li key={post.slug}>
+      <ArticleCardView post={post} preload={preloadFirst && index === 0} />
+    </li>
+  ));
+  if (swipe) {
+    return (
+      <SwipeList className={className} label="Articles">
+        {items}
+      </SwipeList>
+    );
+  }
+  return <ul className={className}>{items}</ul>;
 }
