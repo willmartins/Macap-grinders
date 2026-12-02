@@ -24,6 +24,7 @@ import type {
   Post,
   Range,
   RangeCard,
+  RangeDetail,
   RichText,
   Section,
   SeoFields,
@@ -395,6 +396,7 @@ export function mapRange(value: unknown): Range | null {
     ...card,
     answerFirst: display(value.answerFirst),
     story: richText(value.story),
+    detail: mapRangeDetail(value.detail),
     features: mapRangeFeatures(value.features),
     grinders,
     // A collection with the range's own slug is shadowed by the range, so it is not offered as a link.
@@ -405,6 +407,21 @@ export function mapRange(value: unknown): Range | null {
 
 function richText(value: unknown): RichText {
   return Array.isArray(value) ? (value as RichText) : [];
+}
+
+/** The closer-look row. Without text and without a picture there is no row. */
+function mapRangeDetail(value: unknown): RangeDetail | null {
+  if (!isRecord(value)) return null;
+  const body = richText(value.body);
+  const image = picture(value.image, 1600);
+  if (!body.length && !image.url) return null;
+  return {
+    title: display(value.title).trim() || "A closer look",
+    body,
+    imageUrl: image.url,
+    imageAlt: image.alt,
+    imageLqip: image.lqip,
+  };
 }
 
 function mapSection(value: unknown): Section | null {

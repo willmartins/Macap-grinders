@@ -164,9 +164,19 @@ export type RangeCard = {
 };
 
 /** A range page. The layout is fixed; these are the fields that fill it. */
+/** The closer-look row on a range page: one picture beside a longer piece. */
+export type RangeDetail = {
+  title: string;
+  body: RichText;
+  imageUrl: string | null;
+  imageAlt: string;
+  imageLqip?: string | null;
+};
+
 export type Range = RangeCard & {
   answerFirst: string;
   story: RichText;
+  detail: RangeDetail | null;
   features: FeatureCardItem[];
   grinders: GrinderCard[];
   /** Collections that hold at least one of this range's models. */

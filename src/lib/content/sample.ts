@@ -1,3 +1,4 @@
+import type { Shot } from "@/lib/imagery";
 import { articleShots, collectionShot, grinderColours, grinderMedia, pageShots } from "@/lib/imagery";
 import type {
   ArticleCard,
@@ -13,6 +14,7 @@ import type {
   Post,
   Range,
   RangeCard,
+  RangeDetail,
   RichText,
   Shell,
   Specs,
@@ -828,6 +830,53 @@ const rangeIntros: Record<string, string> = {
   studio: "Studio is Macap's home range, for a domestic counter.",
 };
 
+/**
+ * Sample copy for the closer-look row, so the section renders without Sanity.
+ * The page carries the sample note, and nothing here is a specification.
+ */
+const rangeDetails: Record<string, { title: string; paragraphs: string[]; shot: Shot }> = {
+  supra: {
+    title: "Built for the bar",
+    paragraphs: [
+      "Supra is the commercial range. The body is cast and machined in the Venice area, where Macap has made grinders since 1930.",
+      "The burrs, the motor and the adjustment are matched to a long day of service, so the grind holds while the bar is busy.",
+    ],
+    shot: pageShots.professionalSplit,
+  },
+  "supra-g-series": {
+    title: "The Supra, by weight",
+    paragraphs: [
+      "Supra G is the Supra with grind-by-weight dosing. The grinder weighs the dose as it grinds, and stops when the dose is reached.",
+      "Everything else follows the Supra: the same body, the same burrs and the same service parts.",
+    ],
+    shot: pageShots.homeHero,
+  },
+  pro: {
+    title: "Doser, on demand and shop",
+    paragraphs: [
+      "Pro covers the three ways a bar works: a doser for a steady service, on demand for a single dose, and a shop grinder for bags.",
+      "The models share their parts, so a bar can run more than one without a second set of spares.",
+    ],
+    shot: pageShots.professionalSplit,
+  },
+  leo: {
+    title: "Less counter, same grind",
+    paragraphs: [
+      "Leo is the compact range. It is drawn for a bar with little counter to give, and keeps the burrs and the adjustment of a larger grinder.",
+      "The shape is new, and the parts are Macap's own.",
+    ],
+    shot: pageShots.homeSplit,
+  },
+  studio: {
+    title: "On a kitchen counter",
+    paragraphs: [
+      "Studio is the home range. It is made in the same works as the commercial grinders, to the same tolerances.",
+      "The size and the finish are drawn for a domestic kitchen, not a bar.",
+    ],
+    shot: pageShots.homeSplit,
+  },
+};
+
 function rangeModels(slug: string): GrinderCard[] {
   return sampleGrinderCards().filter((item) => item.groupSlug === slug);
 }
@@ -849,6 +898,17 @@ export const sampleRanges: RangeCard[] = sampleGroups.map((group, index) => {
   };
 });
 
+function detailFor(slug: string): RangeDetail | null {
+  const entry = rangeDetails[slug];
+  if (!entry) return null;
+  return {
+    title: entry.title,
+    body: entry.paragraphs.map((value, index) => text(`${slug}-detail-${index}`, "normal", value)),
+    imageUrl: entry.shot.src,
+    imageAlt: entry.shot.alt,
+  };
+}
+
 export function sampleRange(slug: string): Range | null {
   const card = sampleRanges.find((item) => item.slug === slug);
   if (!card) return null;
@@ -858,6 +918,7 @@ export function sampleRange(slug: string): Range | null {
     ...card,
     answerFirst: rangeIntros[slug] || card.summary,
     story: [],
+    detail: detailFor(slug),
     features: [],
     grinders,
     collections: sampleCollections

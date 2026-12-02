@@ -263,6 +263,11 @@ export const RANGE_QUERY = defineQuery(`*[_type == "grinderGroup" && slug.curren
     "imageAlt": heroImage.alt, "image": heroImage${sanityImage}
   },
   story,
+  detail{
+    title,
+    body,
+    "imageAlt": image.alt, "image": image${sanityImage}
+  },
   features[]{
     _key, title, text, icon, ground,
     "imageAlt": image.alt, "image": image${sanityImage},

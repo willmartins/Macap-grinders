@@ -396,6 +396,28 @@ export const grinderGroup = defineType({
       description: "A few short paragraphs on what the models share. Optional.",
     }),
     defineField({
+      name: "detail",
+      title: "A closer look",
+      type: "object",
+      description:
+        "A row of one picture and a longer piece about the range, after the models. Leave it empty to leave the row out.",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Title",
+          type: "string",
+          description: "The heading for the row, for example A closer look.",
+        }),
+        defineField({
+          name: "body",
+          title: "Text",
+          type: "blockContent",
+          description: "The longer piece about the range.",
+        }),
+        imageWithAlt("image", "Image", "The picture beside the text."),
+      ],
+    }),
+    defineField({
       name: "features",
       title: "Feature cards",
       type: "array",

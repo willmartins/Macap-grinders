@@ -10,8 +10,18 @@ import type { FaqItem } from "@/lib/content/types";
  * Below the side-by-side layout (1024px) they close on load to keep the page short.
  * `collapsed` starts them all closed at every width, as on a knowledge article.
  * The answers stay in the HTML either way, so search and answer engines still read them.
+ * `tone` set to dark puts the same list on a dark ground.
  */
-export function FaqList({ faqs, collapsed = false }: { faqs: FaqItem[]; collapsed?: boolean }) {
+export function FaqList({
+  faqs,
+  collapsed = false,
+  tone = "light",
+}: {
+  faqs: FaqItem[];
+  collapsed?: boolean;
+  tone?: "light" | "dark";
+}) {
+  const dark = tone === "dark";
   const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,17 +32,25 @@ export function FaqList({ faqs, collapsed = false }: { faqs: FaqItem[]; collapse
   }, [collapsed]);
 
   return (
-    <div ref={list} className="divide-y divide-silver border-y border-silver">
+    <div
+      ref={list}
+      className={
+        dark ? "divide-y divide-white/15 border-y border-white/15" : "divide-y divide-silver border-y border-silver"
+      }
+    >
       {faqs.map((faq) => (
         <details key={faq._key} open={!collapsed} className="group">
           <summary className="cursor-pointer justify-between gap-6 py-4">
-            <h3 className="type-body font-semibold text-black">{faq.question}</h3>
-            <span className="shrink-0 type-lead leading-none text-grey" aria-hidden="true">
+            <h3 className={`type-body font-semibold ${dark ? "text-white" : "text-black"}`}>{faq.question}</h3>
+            <span
+              className={`shrink-0 type-lead leading-none ${dark ? "text-white/60" : "text-grey"}`}
+              aria-hidden="true"
+            >
               <span className="group-open:hidden">+</span>
               <span className="hidden group-open:inline">−</span>
             </span>
           </summary>
-          <p className="max-w-prose pb-5 type-body text-grey">{faq.answer}</p>
+          <p className={`max-w-prose pb-5 type-body ${dark ? "text-white/70" : "text-grey"}`}>{faq.answer}</p>
         </details>
       ))}
     </div>

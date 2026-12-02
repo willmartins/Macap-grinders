@@ -973,6 +973,18 @@ export type GrinderGroup = {
     _type: "image";
   };
   story?: BlockContent;
+  detail?: {
+    title?: string;
+    body?: BlockContent;
+    image?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    };
+  };
   features?: Array<{
     title: string;
     text: string;
@@ -9347,7 +9359,7 @@ export type RANGES_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: RANGE_QUERY
-// Query: *[_type == "grinderGroup" && slug.current == $slug && language == "en-GB"][0]{  _id,  name,  "slug": slug.current,  summary,  answerFirst,  audience,  position,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "fallback": *[_type == "grinder" && language == "en-GB" && group._ref == ^._id && status != "discontinued" && defined(heroImage.asset)]|order(name asc)[0]{    "imageAlt": heroImage.alt, "image": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }  },  story,  features[]{    _key, title, text, icon, ground,    "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "linkLabel": link.label, "linkHref": link.href  },  "grinders": *[_type == "grinder" && language == "en-GB" && group._ref == ^._id]|order(name asc){  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  "collections": *[_type == "grinderCollection" && language == "en-GB"]{    name, "slug": slug.current, summary, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "grinderIds": grinders[]._ref  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "grinderGroup" && slug.current == $slug && language == "en-GB"][0]{  _id,  name,  "slug": slug.current,  summary,  answerFirst,  audience,  position,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "fallback": *[_type == "grinder" && language == "en-GB" && group._ref == ^._id && status != "discontinued" && defined(heroImage.asset)]|order(name asc)[0]{    "imageAlt": heroImage.alt, "image": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }  },  story,  detail{    title,    body,    "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }  },  features[]{    _key, title, text, icon, ground,    "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "linkLabel": link.label, "linkHref": link.href  },  "grinders": *[_type == "grinder" && language == "en-GB" && group._ref == ^._id]|order(name asc){  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  "collections": *[_type == "grinderCollection" && language == "en-GB"]{    name, "slug": slug.current, summary, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "grinderIds": grinders[]._ref  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type RANGE_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -9375,6 +9387,18 @@ export type RANGE_QUERY_RESULT = {
     };
   } | null;
   story: BlockContent | null;
+  detail: {
+    title: string | null;
+    body: BlockContent | null;
+    imageAlt: string | null;
+    image: {
+      alt: string | null;
+      asset: SanityImageAssetReference | null;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
+      lqip: string | null;
+    } | null;
+  } | null;
   features: Array<{
     _key: string;
     title: string;

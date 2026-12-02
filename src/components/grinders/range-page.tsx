@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { GrinderGrid } from "@/components/grinders/grinder-card";
+import { RangeContactFaqs } from "@/components/grinders/range-contact-faqs";
 import { CollectionGrid, RangeGrid } from "@/components/grinders/range-card";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { FeatureCard } from "@/components/site/feature-card";
@@ -8,6 +9,7 @@ import { RichTextBody } from "@/components/site/rich-text";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import { compareHref } from "@/lib/compare";
+import { rangeFaqs } from "@/lib/faqs";
 import type { Range, RangeCard } from "@/lib/content/types";
 import { audiencePages, grinderPath, rangePath } from "@/lib/paths";
 
@@ -19,7 +21,8 @@ function audiencePage(range: RangeCard) {
 
 /**
  * The range page. A fixed layout, so every range reads the same way:
- * header, models, about the range, feature cards, collections, other ranges.
+ * header, models, about the range, feature cards, collections, a closer look,
+ * the enquiry and questions, other ranges.
  * Sections without content are left out.
  */
 export function RangePage({ range, otherRanges }: { range: Range; otherRanges: RangeCard[] }) {
@@ -32,11 +35,14 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
     { name: "Grinders", path: "/grinders" },
     { name: range.name, path: rangePath(range.slug) },
   ];
+  const faqs = rangeFaqs(range);
   const sections = [
     current.length || discontinued.length ? "models" : null,
     range.story.length ? "story" : null,
     range.features.length ? "features" : null,
     range.collections.length ? "collections" : null,
+    range.detail ? "detail" : null,
+    faqs.length ? "cta" : null,
     otherRanges.length ? "others" : null,
   ].filter(Boolean);
   // A hairline closes each section. The last one has none, because the footer draws its own.
@@ -176,6 +182,44 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
           </div>
         </section>
       ) : null}
+
+      {sections.includes("detail") && range.detail ? (
+        <section
+          className={`section bg-light-grey ${rule("detail")}`.trim()}
+          aria-labelledby="detail-heading"
+        >
+          <div className="frame grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="relative aspect-[4/3] bg-silver">
+              {range.detail.imageUrl ? (
+                <Image
+                  src={range.detail.imageUrl}
+                  alt={range.detail.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  placeholder={range.detail.imageLqip ? "blur" : "empty"}
+                  blurDataURL={range.detail.imageLqip || undefined}
+                  className="object-cover"
+                />
+              ) : (
+                <p className="type-eyebrow absolute inset-0 grid place-items-center text-grey">
+                  Photography to follow
+                </p>
+              )}
+            </div>
+            <div>
+              <SectionHeader
+                id="detail-heading"
+                eyebrow={range.name}
+                title={range.detail.title}
+                className="mb-6"
+              />
+              <RichTextBody value={range.detail.body} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {faqs.length ? <RangeContactFaqs range={range} faqs={faqs} /> : null}
 
       {sections.includes("others") ? (
         <section className={`section bg-white ${rule("others")}`.trim()} aria-labelledby="others-heading">

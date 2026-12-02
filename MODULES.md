@@ -35,9 +35,11 @@ Addresses are built in `src/lib/paths.ts`. Do not write a grinder, range or coll
 | `/grinders` | Grinders index | `grindersIndexPage` | Two doors to the audience pages, every range by audience, every model with filters. |
 | `/grinders/home` | Home grinders | `journeyPage` with slug `home-grinders` | Page builder. A `rangeGrid` is required. |
 | `/grinders/professional` | Professional grinders | `journeyPage` with slug `professional` | Page builder. A `rangeGrid` is required. |
-| `/grinders/<range>` | Range, such as Supra | `grinderGroup` | Fixed: header, models, about the range, feature cards, collections, other ranges. Empty parts are left out. |
+| `/grinders/<range>` | Range, such as Supra | `grinderGroup` | Fixed: header, models, about the range, feature cards, collections, a closer look, the enquiry and questions, other ranges. Empty parts are left out. |
 | `/grinders/<collection>` | Collection, such as G Series | `grinderCollection` | Page builder. A `collectionModels` section is required. |
 | `/grinders/<range>/<model>` | Grinder | `grinder` | Fixed. |
+
+A range page closes with two rows before the other ranges. "A closer look" is one picture beside a longer piece, written in the range's `detail` field; without text and without a picture the row is left out. The enquiry and questions row is one dark ground: the enquiry on the left, and up to three questions on the right drawn from the range's own models in `src/lib/faqs.ts`. They are not written in Studio.
 
 A grinder belongs to exactly one range, and its address sits under that range. A grinder can be in any number of collections. A collection is a landing page about something models share, such as a technology, and can span ranges and audiences.
 
@@ -61,7 +63,7 @@ Type sizes sit on one scale that starts from the 15px body size: a minor third (
 
 Buttons use `.btn`, with `.btn-secondary`, `.btn-on-photo` and `.btn-yellow`. An icon is an `svg` inside the button, from `src/components/site/icons.tsx`. `.btn-no-arrow` removes the arrow when a trailing icon takes its place. A text link that stands on its own can add `.link-underline`.
 
-Shared components that are not yet on that page: `SectionHeader` (src/components/site/section-header.tsx), `FeatureCard` (src/components/site/feature-card.tsx, three versions chosen by the content: image, icon on a colour ground, or text only), `FaqList` (src/components/grinders/faq-list.tsx).
+Shared components that are not yet on that page: `SectionHeader` (src/components/site/section-header.tsx), `FeatureCard` (src/components/site/feature-card.tsx, three versions chosen by the content: image, icon on a colour ground, or text only), `FaqList` (src/components/grinders/faq-list.tsx, light or dark).
 
 ## Enquiries
 
