@@ -1574,6 +1574,19 @@ body:has(.site-header[data-over-hero="true"]) main {
   background: #e4e4e4;
 }
 
+/* A taller picture for an image and text section outside a journey, such as About. */
+.editorial-media.is-tall {
+  height: 24rem;
+}
+
+@media (min-width: 768px) {
+  .editorial-media.is-tall {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 44rem;
+  }
+}
+
 .stack-block {
   margin-bottom: var(--gap-block);
 }

@@ -244,14 +244,20 @@ export function PageBuilder({
             : undefined;
           const flip = section.imagePosition === "right";
           return (
-            <section key={section._key} id={section._key} className={`section bg-white ${rule(sectionIndex)}`.trim()}>
+            <section
+              key={section._key}
+              id={section._key}
+              className={`${journey ? "section" : "section-hero"} bg-white ${rule(sectionIndex)}`.trim()}
+            >
               <div
                 className={`frame grid items-center gap-[var(--gap-block)] ${
                   flip ? "md:grid-cols-[0.85fr_1.15fr]" : "md:grid-cols-[1.15fr_0.85fr]"
                 }`}
               >
                 {section.imageUrl ? (
-                  <div className={flip ? "editorial-media md:order-2" : "editorial-media"}>
+                  <div
+                    className={`editorial-media ${journey ? "" : "is-tall"} ${flip ? "md:order-2" : ""}`.replace(/\s+/g, " ").trim()}
+                  >
                     <Image
                       src={section.imageUrl}
                       alt={section.imageAlt}
