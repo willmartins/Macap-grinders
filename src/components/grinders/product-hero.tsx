@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import type { Figure } from "@/lib/specs";
 
@@ -26,10 +26,6 @@ export function ProductHero({
   crumbs?: ReactNode;
   blur?: string | null;
 }) {
-  const wideCrumbs =
-    isValidElement<{ jsonLd?: boolean }>(crumbs)
-      ? cloneElement(crumbs as ReactElement<{ jsonLd?: boolean }>, { jsonLd: false })
-      : crumbs;
   return (
     <header className="relative isolate grid [--hero-photo-w:min(66vw,calc((max(calc(100dvh-var(--chrome-h)),36rem)-2rem)*0.82))] [--hero-photo-right:max(calc(var(--frame-inset)+(100vw-2*var(--frame-inset))/4-var(--hero-photo-w)/2),calc(var(--hero-photo-w)*-0.2))] h-[max(calc(100dvh-var(--chrome-h)),36rem)] w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] overflow-hidden bg-off-black text-white wide:flex">
       {/* Background ambient lighting */}
@@ -86,16 +82,13 @@ export function ProductHero({
         aria-hidden="true"
       />
 
-      {/* Row 1: breadcrumbs and eyebrow */}
-      <div className="relative z-30 col-start-1 row-start-1 flex items-center justify-between gap-3 px-[var(--frame-inset)] pt-4 wide:hidden">
-        {crumbs}
-        {eyebrow ? (
-          <span className="shrink-0 border border-white/20 bg-black/40 px-2.5 py-1 type-eyebrow text-white/90 backdrop-blur-sm">
-            {eyebrow}
-          </span>
-        ) : null}
-      </div>
-
+      {/*
+        The lead, the figures and the buttons stay as two blocks. Portrait puts a clamped
+        line and a full-width figure row under the photograph. Landscape puts a larger
+        lead, the figures and the buttons in the left column of a 12-column grid, under
+        the divider, with a width that stays clear of the grinder. One shared node would
+        have to jump across that divider.
+      */}
       {/* Row 4: figures and buttons. Clears the cookie banner while it shows. */}
       <div className="relative z-20 col-start-1 row-start-4 px-[var(--frame-inset)] pb-[calc(1.5rem+var(--consent-banner,0px))] md:pb-[calc(2rem+var(--consent-banner,0px))] wide:hidden">
         {/* Columns take the width of their figure, so a range does not run into its neighbour. */}
@@ -134,10 +127,10 @@ export function ProductHero({
         the side-by-side column, with the same title in the frame above the divider.
       */}
       <div className="contents wide:relative wide:flex wide:h-full wide:w-full wide:flex-col wide:justify-between wide:pt-8 wide:pb-[calc(2rem+var(--consent-banner,0px))]">
-        <div className="frame relative z-30 hidden items-center justify-between gap-4 wide:flex">
-          {wideCrumbs}
+        <div className="relative z-30 col-start-1 row-start-1 flex items-center justify-between gap-3 px-[var(--frame-inset)] pt-4 wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:gap-4 wide:px-0 wide:pt-0">
+          {crumbs}
           {eyebrow ? (
-            <span className="border border-white/20 bg-white/5 px-3.5 py-1.5 type-eyebrow text-white/80">
+            <span className="shrink-0 border border-white/20 bg-black/40 px-2.5 py-1 type-eyebrow text-white/90 backdrop-blur-sm wide:bg-white/5 wide:px-3.5 wide:py-1.5 wide:text-white/80 wide:backdrop-blur-none">
               {eyebrow}
             </span>
           ) : null}

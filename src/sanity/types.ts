@@ -1368,7 +1368,7 @@ export type SHELL_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  title,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    "imagePosition": imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_id == "homePage"][0]{  title,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    "imagePosition": imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type HOME_QUERY_RESULT =
   | {
       title: null;
@@ -1541,6 +1541,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -1554,7 +1555,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -1726,6 +1726,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -1739,7 +1740,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -1762,7 +1762,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -1850,55 +1855,7 @@ export type HOME_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              answerFirst: string;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -2115,6 +2072,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -2128,7 +2086,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -2151,7 +2108,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -2287,6 +2249,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -2300,7 +2263,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -2501,6 +2463,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -2514,7 +2477,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -2537,7 +2499,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -2625,55 +2592,7 @@ export type HOME_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              answerFirst: string;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -2890,6 +2809,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -2903,7 +2823,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -2926,7 +2845,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -3062,6 +2986,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -3075,7 +3000,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -3247,6 +3171,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -3260,7 +3185,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -3283,7 +3207,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -3371,55 +3300,7 @@ export type HOME_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              answerFirst: string;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -3665,6 +3546,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -3678,7 +3560,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -3701,7 +3582,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -3837,6 +3723,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -3850,7 +3737,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -4022,6 +3908,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -4035,7 +3922,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -4058,7 +3944,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -4146,55 +4037,7 @@ export type HOME_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              answerFirst: string;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -4411,6 +4254,7 @@ export type HOME_QUERY_RESULT =
               audience: "business" | "home";
               status: "current" | "discontinued" | "new";
               shortDescription: string;
+              answerFirst: string;
               groupName: string;
               groupSlug: string;
               burrDiameterMm: number | null;
@@ -4424,7 +4268,6 @@ export type HOME_QUERY_RESULT =
                 hotspot: SanityImageHotspot | null;
                 lqip: string | null;
               } | null;
-              answerFirst: string;
               specs: {
                 burrType: "conical" | "flat" | null;
                 burrDiameterMm: number | null;
@@ -4447,7 +4290,12 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
-            };
+              faqs: Array<{
+                _key: string;
+                question: string;
+                answer: string;
+              }> | null;
+            } | null;
             collections: null;
             posts: null;
           }
@@ -4497,7 +4345,7 @@ export type HOME_QUERY_RESULT =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: JOURNEY_QUERY
-// Query: *[_type == "journeyPage" && slug.current == $slug && language == "en-GB"][0]{  title,  "slug": slug.current,  audience,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      answerFirst,      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "journeyPage" && slug.current == $slug && language == "en-GB"][0]{  title,  "slug": slug.current,  audience,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt,    imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type JOURNEY_QUERY_RESULT = {
   title: string;
   slug: string;
@@ -4590,6 +4438,7 @@ export type JOURNEY_QUERY_RESULT = {
           audience: "business" | "home";
           status: "current" | "discontinued" | "new";
           shortDescription: string;
+          answerFirst: string;
           groupName: string;
           groupSlug: string;
           burrDiameterMm: number | null;
@@ -4603,7 +4452,6 @@ export type JOURNEY_QUERY_RESULT = {
             hotspot: SanityImageHotspot | null;
             lqip: string | null;
           } | null;
-          answerFirst: string;
           specs: {
             burrType: "conical" | "flat" | null;
             burrDiameterMm: number | null;
@@ -4775,6 +4623,7 @@ export type JOURNEY_QUERY_RESULT = {
           audience: "business" | "home";
           status: "current" | "discontinued" | "new";
           shortDescription: string;
+          answerFirst: string;
           groupName: string;
           groupSlug: string;
           burrDiameterMm: number | null;
@@ -4788,7 +4637,6 @@ export type JOURNEY_QUERY_RESULT = {
             hotspot: SanityImageHotspot | null;
             lqip: string | null;
           } | null;
-          answerFirst: string;
           specs: {
             burrType: "conical" | "flat" | null;
             burrDiameterMm: number | null;
@@ -4811,7 +4659,12 @@ export type JOURNEY_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
-        };
+          faqs: Array<{
+            _key: string;
+            question: string;
+            answer: string;
+          }> | null;
+        } | null;
         collections: null;
         posts: null;
       }
@@ -4899,55 +4752,7 @@ export type JOURNEY_QUERY_RESULT = {
             lqip: string | null;
           } | null;
         }>;
-        detailGrinders: Array<{
-          _id: string;
-          name: string;
-          slug: string;
-          audience: "business" | "home";
-          status: "current" | "discontinued" | "new";
-          shortDescription: string;
-          groupName: string;
-          groupSlug: string;
-          burrDiameterMm: number | null;
-          burrType: "conical" | "flat" | null;
-          grindType: "both" | "espresso" | "filter" | null;
-          imageAlt: string | null;
-          heroImage: {
-            alt: string | null;
-            asset: SanityImageAssetReference | null;
-            crop: SanityImageCrop | null;
-            hotspot: SanityImageHotspot | null;
-            lqip: string | null;
-          } | null;
-          answerFirst: string;
-          specs: {
-            burrType: "conical" | "flat" | null;
-            burrDiameterMm: number | null;
-            grindType: "both" | "espresso" | "filter" | null;
-            motorPowerW: number | null;
-            rpm: number | null;
-            hopperCapacityG: number | null;
-            outputGPerS: number | null;
-            adjustment: string | null;
-            widthMm: number | null;
-            depthMm: number | null;
-            heightMm: number | null;
-            weightKg: number | null;
-            voltage: string | null;
-            display: string | null;
-            features: Array<string> | null;
-          } | null;
-          extraSpecs: Array<{
-            _key: string;
-            label: string;
-            value: string;
-          }> | null;
-          faqs: Array<{
-            _key: string;
-            question: string;
-            answer: string;
-          }> | null;
-        }>;
+        detailGrinders: null;
         specGrinder: null;
         collections: null;
         posts: null;
@@ -5193,6 +4998,7 @@ export type JOURNEY_QUERY_RESULT = {
           audience: "business" | "home";
           status: "current" | "discontinued" | "new";
           shortDescription: string;
+          answerFirst: string;
           groupName: string;
           groupSlug: string;
           burrDiameterMm: number | null;
@@ -5206,7 +5012,6 @@ export type JOURNEY_QUERY_RESULT = {
             hotspot: SanityImageHotspot | null;
             lqip: string | null;
           } | null;
-          answerFirst: string;
           specs: {
             burrType: "conical" | "flat" | null;
             burrDiameterMm: number | null;
@@ -5229,7 +5034,12 @@ export type JOURNEY_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
-        };
+          faqs: Array<{
+            _key: string;
+            question: string;
+            answer: string;
+          }> | null;
+        } | null;
         collections: null;
         posts: null;
       }
@@ -5278,7 +5088,7 @@ export type JOURNEY_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SIMPLE_PAGE_QUERY
-// Query: *[_id == $id][0]{  title,  introduction,  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_id == $id][0]{  title,  introduction,  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type SIMPLE_PAGE_QUERY_RESULT =
   | {
       title: null;
@@ -5677,7 +5487,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -5765,55 +5575,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              answerFirst: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -6071,7 +5833,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -6462,7 +6224,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -6550,55 +6312,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              answerFirst: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -6856,7 +6570,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -7218,7 +6932,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -7306,55 +7020,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              answerFirst: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -7641,7 +7307,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -8003,7 +7669,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -8091,55 +7757,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 lqip: string | null;
               } | null;
             }>;
-            detailGrinders: Array<{
-              _id: string;
-              name: string;
-              slug: string;
-              audience: "business" | "home";
-              status: "current" | "discontinued" | "new";
-              shortDescription: string;
-              answerFirst: string;
-              groupName: string;
-              groupSlug: string;
-              burrDiameterMm: number | null;
-              burrType: "conical" | "flat" | null;
-              grindType: "both" | "espresso" | "filter" | null;
-              imageAlt: string | null;
-              heroImage: {
-                alt: string | null;
-                asset: SanityImageAssetReference | null;
-                crop: SanityImageCrop | null;
-                hotspot: SanityImageHotspot | null;
-                lqip: string | null;
-              } | null;
-              specs: {
-                burrType: "conical" | "flat" | null;
-                burrDiameterMm: number | null;
-                grindType: "both" | "espresso" | "filter" | null;
-                motorPowerW: number | null;
-                rpm: number | null;
-                hopperCapacityG: number | null;
-                outputGPerS: number | null;
-                adjustment: string | null;
-                widthMm: number | null;
-                depthMm: number | null;
-                heightMm: number | null;
-                weightKg: number | null;
-                voltage: string | null;
-                display: string | null;
-                features: Array<string> | null;
-              } | null;
-              extraSpecs: Array<{
-                _key: string;
-                label: string;
-                value: string;
-              }> | null;
-              faqs: Array<{
-                _key: string;
-                question: string;
-                answer: string;
-              }> | null;
-            }>;
+            detailGrinders: null;
             specGrinder: null;
             collections: null;
             posts: null;
@@ -8397,7 +8015,7 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 question: string;
                 answer: string;
               }> | null;
-            };
+            } | null;
             collections: null;
             posts: null;
           }
@@ -8605,7 +8223,7 @@ export type GRINDER_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: COLLECTION_QUERY
-// Query: *[_type == "grinderCollection" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, summary, answerFirst, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},    "detailGrinders": grinders[]->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    "specGrinder": grinder->{      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,      "groupName": group->name, "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,      "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},      extraSpecs[]{ _key, label, value },      faqs[]{ _key, question, answer }    },    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "grinderCollection" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, summary, answerFirst, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type COLLECTION_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -8985,7 +8603,7 @@ export type COLLECTION_QUERY_RESULT = {
             question: string;
             answer: string;
           }> | null;
-        };
+        } | null;
         collections: null;
         posts: null;
       }
@@ -9073,55 +8691,7 @@ export type COLLECTION_QUERY_RESULT = {
             lqip: string | null;
           } | null;
         }>;
-        detailGrinders: Array<{
-          _id: string;
-          name: string;
-          slug: string;
-          audience: "business" | "home";
-          status: "current" | "discontinued" | "new";
-          shortDescription: string;
-          answerFirst: string;
-          groupName: string;
-          groupSlug: string;
-          burrDiameterMm: number | null;
-          burrType: "conical" | "flat" | null;
-          grindType: "both" | "espresso" | "filter" | null;
-          imageAlt: string | null;
-          heroImage: {
-            alt: string | null;
-            asset: SanityImageAssetReference | null;
-            crop: SanityImageCrop | null;
-            hotspot: SanityImageHotspot | null;
-            lqip: string | null;
-          } | null;
-          specs: {
-            burrType: "conical" | "flat" | null;
-            burrDiameterMm: number | null;
-            grindType: "both" | "espresso" | "filter" | null;
-            motorPowerW: number | null;
-            rpm: number | null;
-            hopperCapacityG: number | null;
-            outputGPerS: number | null;
-            adjustment: string | null;
-            widthMm: number | null;
-            depthMm: number | null;
-            heightMm: number | null;
-            weightKg: number | null;
-            voltage: string | null;
-            display: string | null;
-            features: Array<string> | null;
-          } | null;
-          extraSpecs: Array<{
-            _key: string;
-            label: string;
-            value: string;
-          }> | null;
-          faqs: Array<{
-            _key: string;
-            question: string;
-            answer: string;
-          }> | null;
-        }>;
+        detailGrinders: null;
         specGrinder: null;
         collections: null;
         posts: null;
@@ -9379,7 +8949,7 @@ export type COLLECTION_QUERY_RESULT = {
             question: string;
             answer: string;
           }> | null;
-        };
+        } | null;
         collections: null;
         posts: null;
       }

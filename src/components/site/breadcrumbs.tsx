@@ -10,7 +10,7 @@ export function Breadcrumbs({
   items: Array<{ name: string; path: string }>;
   overlay?: boolean;
   bare?: boolean;
-  /** The grinder hero draws the trail twice, once per layout. Only one emits the script. */
+  /** Set false when a second trail is only visual, so the page emits one BreadcrumbList. */
   jsonLd?: boolean;
 }) {
   const trail = [{ name: "Macap", path: "/" }, ...items];

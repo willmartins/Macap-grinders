@@ -58,6 +58,36 @@ const seoFields = `
   "seoImage": seo.image${sanityImage}
 `;
 
+/** A grinder with its specifications. Used by a comparison, a spec table, or a featured grinder. */
+const detailGrinder = `{
+  _id,
+  name,
+  "slug": slug.current,
+  audience,
+  status,
+  shortDescription,
+  answerFirst,
+  "groupName": group->name,
+  "groupSlug": group->slug.current,
+  "burrDiameterMm": specs.burrDiameterMm,
+  "burrType": specs.burrType,
+  "grindType": specs.grindType,
+  "imageAlt": heroImage.alt,
+  "heroImage": heroImage${sanityImage},
+  specs${specs},
+  extraSpecs[]{ _key, label, value },
+  faqs[]{ _key, question, answer }
+}`;
+
+/**
+ * The full record is only resolved for the section that draws it.
+ * A hero, a grid or a text block does not pay for specifications and questions.
+ */
+const heavyGrinders = `
+  "detailGrinders": select(_type == "comparisonTable" => grinders[]->${detailGrinder}),
+  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->${detailGrinder}),
+`;
+
 export const SHELL_QUERY = defineQuery(`{
   "settings": *[_id == "siteSettings"][0]{
     siteName,
@@ -103,25 +133,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
     },
     faqs[]{ _key, question, answer },
     grinders[]->${card},
-    "detailGrinders": grinders[]->{
-      _id, name, "slug": slug.current, audience, status, shortDescription,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      answerFirst,
-      specs${specs},
-      extraSpecs[]{ _key, label, value },
-      faqs[]{ _key, question, answer }
-    },
-    "specGrinder": grinder->{
-      _id, name, "slug": slug.current, audience, status, shortDescription,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      answerFirst,
-      specs${specs},
-      extraSpecs[]{ _key, label, value }
-    },
+    ${heavyGrinders}
     collections[]->{ name, "slug": slug.current, summary, audience },
     posts[]->${articleCard}
   },
@@ -151,25 +163,7 @@ export const JOURNEY_QUERY = defineQuery(`*[_type == "journeyPage" && slug.curre
     },
     faqs[]{ _key, question, answer },
     grinders[]->${card},
-    "detailGrinders": grinders[]->{
-      _id, name, "slug": slug.current, audience, status, shortDescription,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      answerFirst,
-      specs${specs},
-      extraSpecs[]{ _key, label, value },
-      faqs[]{ _key, question, answer }
-    },
-    "specGrinder": grinder->{
-      _id, name, "slug": slug.current, audience, status, shortDescription,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      answerFirst,
-      specs${specs},
-      extraSpecs[]{ _key, label, value }
-    },
+    ${heavyGrinders}
     collections[]->{ name, "slug": slug.current, summary, audience },
     posts[]->${articleCard}
   },
@@ -190,24 +184,7 @@ export const SIMPLE_PAGE_QUERY = defineQuery(`*[_id == $id][0]{
     },
     faqs[]{ _key, question, answer },
     grinders[]->${card},
-    "detailGrinders": grinders[]->{
-      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      specs${specs},
-      extraSpecs[]{ _key, label, value },
-      faqs[]{ _key, question, answer }
-    },
-    "specGrinder": grinder->{
-      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      specs${specs},
-      extraSpecs[]{ _key, label, value },
-      faqs[]{ _key, question, answer }
-    },
+    ${heavyGrinders}
     collections[]->{ name, "slug": slug.current, summary, audience },
     posts[]->${articleCard}
   },
@@ -247,24 +224,7 @@ export const COLLECTION_QUERY = defineQuery(`*[_type == "grinderCollection" && s
     },
     faqs[]{ _key, question, answer },
     grinders[]->${card},
-    "detailGrinders": grinders[]->{
-      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      specs${specs},
-      extraSpecs[]{ _key, label, value },
-      faqs[]{ _key, question, answer }
-    },
-    "specGrinder": grinder->{
-      _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,
-      "groupName": group->name, "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
-      "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
-      specs${specs},
-      extraSpecs[]{ _key, label, value },
-      faqs[]{ _key, question, answer }
-    },
+    ${heavyGrinders}
     collections[]->{ name, "slug": slug.current, summary, audience },
     posts[]->${articleCard}
   },
