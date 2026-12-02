@@ -15,7 +15,25 @@ import type { StructureResolver } from "sanity/structure";
 
 import { singletonTypes } from "@/sanity/schemaTypes";
 
-const singletonIds: Set<string> = new Set(singletonTypes);
+/**
+ * Every document type placed by hand below, whether at the top level or inside a group.
+ * The catch-all at the end of the list adds what is left, so a new type still appears
+ * without being forgotten. A type listed here twice would break the whole structure.
+ */
+const placedTypes: Set<string> = new Set<string>([
+  ...singletonTypes,
+  "journeyPage",
+  "distributor",
+  "grinderGroup",
+  "grinder",
+  "grinderCollection",
+  "kbPost",
+  "kbTopic",
+  "author",
+  "legalPage",
+  "redirect",
+  "experiment",
+]);
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -108,8 +126,6 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       ...S.documentTypeListItems().filter((item) => {
         const id = item.getId();
-        return id
-          ? !singletonIds.has(id) && id !== "journeyPage" && id !== "distributor" && id !== "experiment"
-          : false;
+        return id ? !placedTypes.has(id) : false;
       }),
     ]);
