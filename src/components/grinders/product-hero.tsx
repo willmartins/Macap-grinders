@@ -127,7 +127,7 @@ export function ProductHero({
         the side-by-side column, with the same title in the frame above the divider.
       */}
       <div className="contents wide:relative wide:flex wide:h-full wide:w-full wide:flex-col wide:justify-between wide:pt-8 wide:pb-[calc(2rem+var(--consent-banner,0px))]">
-        <div className="relative z-30 col-start-1 row-start-1 flex items-center justify-between gap-3 px-[var(--frame-inset)] pt-4 wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:gap-4 wide:px-0 wide:pt-0">
+        <div className="relative z-30 col-start-1 row-start-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-[var(--frame-inset)] pt-4 wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:items-center wide:gap-4 wide:px-0 wide:pt-0 [&_nav]:min-w-0 [&_nav]:flex-1">
           {crumbs}
           {eyebrow ? (
             <span className="shrink-0 border border-white/20 bg-black/40 px-2.5 py-1 type-eyebrow text-white/90 backdrop-blur-sm wide:bg-white/5 wide:px-3.5 wide:py-1.5 wide:text-white/80 wide:backdrop-blur-none">
