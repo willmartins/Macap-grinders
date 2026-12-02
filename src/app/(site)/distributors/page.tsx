@@ -2,9 +2,8 @@ import { Suspense } from "react";
 
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { SectionHeader } from "@/components/site/section-header";
-import { TextLink } from "@/components/site/text-link";
 import { WorldDots } from "@/components/site/world-dots";
-import { countryName } from "@/lib/countries";
+import { countryFlag, countryName } from "@/lib/countries";
 import { buildMetadata } from "@/lib/metadata";
 import { listDistributors } from "@/server/distributors";
 
@@ -20,10 +19,17 @@ async function DistributorList() {
 
   if (partners.length === 0) {
     return (
-      <p className="type-body max-w-xl text-grey">
-        The distributor list is not published yet. Send an enquiry and Macap will put you in touch with the partner for
-        your country.
-      </p>
+      <div className="max-w-xl">
+        <p className="type-body text-grey">
+          The partner list is not online yet. Send an enquiry and Macap will put you in touch with the partner for your
+          country.
+        </p>
+        <p className="mt-6">
+          <a href="/contact" className="btn">
+            Send an enquiry
+          </a>
+        </p>
+      </div>
     );
   }
 
@@ -32,16 +38,32 @@ async function DistributorList() {
       {partners.map((partner) => (
         <li key={partner.name} className="flex flex-col gap-3 border border-silver bg-white p-6">
           <h2 className="type-h3 text-black">{partner.name}</h2>
-          <p className="type-body text-grey">
-            {partner.countries.map((code) => countryName(code)).join(", ")}
+          <p className="type-body flex flex-wrap gap-x-4 gap-y-1 text-grey">
+            {partner.countries.map((code) => (
+              <span key={code} className="whitespace-nowrap">
+                <span aria-hidden="true" className="mr-1.5">
+                  {countryFlag(code)}
+                </span>
+                {countryName(code)}
+              </span>
+            ))}
           </p>
-          {partner.website ? (
-            <p className="mt-auto pt-2">
-              <TextLink href={partner.website} className="type-body font-semibold text-black link-underline">
+          <div className="mt-auto flex flex-wrap gap-3 pt-4">
+            <a href="/contact" className="btn">
+              Contact
+            </a>
+            {partner.website ? (
+              <a
+                href={partner.website}
+                className="btn btn-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Visit website
-              </TextLink>
-            </p>
-          ) : null}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+          </div>
         </li>
       ))}
     </ul>
@@ -80,7 +102,7 @@ export default function DistributorsPage() {
             id="partners-heading"
             eyebrow="By country"
             title="Partners"
-            description="Macap adds each partner in Studio. The enquiry address stays private, so use the enquiry form to reach one."
+            description="Each partner sells and services Macap grinders in the countries listed. Send an enquiry and it reaches the right one."
             className="mb-8"
           />
           <Suspense fallback={<p className="type-body text-grey">Loading.</p>}>

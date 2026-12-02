@@ -63,3 +63,15 @@ export function filterCountries(query: string): Country[] {
   const rest = matched.filter((country) => country.code !== "GB");
   return [...pinned, ...rest];
 }
+
+/**
+ * The flag emoji for an ISO code, built from the two regional indicator letters.
+ * Returns an empty string for a code that is not in the list.
+ */
+export function countryFlag(code: string): string {
+  const upper = code.trim().toUpperCase();
+  if (!isCountryCode(upper)) return "";
+  return String.fromCodePoint(
+    ...Array.from(upper, (letter) => 0x1f1e6 + letter.charCodeAt(0) - 65),
+  );
+}
