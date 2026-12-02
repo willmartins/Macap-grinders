@@ -41,12 +41,9 @@ export function Header({ links: _links }: { links?: LinkItem[] }) {
     const resize = new ResizeObserver(apply);
     const header = document.querySelector(".site-header");
     if (header) resize.observe(header);
-    const mutations = new MutationObserver(apply);
-    mutations.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("resize", apply);
     return () => {
       resize.disconnect();
-      mutations.disconnect();
       window.removeEventListener("resize", apply);
     };
   }, [pathname]);

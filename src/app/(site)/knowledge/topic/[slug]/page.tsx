@@ -53,7 +53,7 @@ async function TopicContent({ params }: { params: Promise<{ slug: string }> }) {
       <div className="section">
         <div className="frame">
           {related.length ? (
-            <ArticleGrid posts={related} priorityFirst />
+            <ArticleGrid posts={related} preloadFirst />
           ) : (
             <p className="type-body text-grey">No articles in this topic yet.</p>
           )}

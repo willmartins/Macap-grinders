@@ -784,3 +784,48 @@ export function groupsFromCards(cards: GrinderCard[]): Group[] {
   }
   return [...groups.values()];
 }
+
+export type LlmsGrinder = Pick<
+  Grinder,
+  "name" | "slug" | "groupSlug" | "answerFirst" | "shortDescription" | "audience" | "status" | "specs"
+>;
+
+export type LlmsPost = Pick<Post, "title" | "slug" | "excerpt" | "answerFirst">;
+
+/** The answer-engine file. Specifications and the opening lines, nothing else. */
+export function mapLlmsFull(value: unknown): { grinders: LlmsGrinder[]; posts: LlmsPost[] } | null {
+  if (!isRecord(value)) return null;
+  const grinders = list(value.grinders).flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const slug = logic(item.slug);
+    const name = display(item.name).trim();
+    if (!slug || !name) return [];
+    return [
+      {
+        name,
+        slug,
+        groupSlug: logic(item.groupSlug) || null,
+        answerFirst: display(item.answerFirst),
+        shortDescription: display(item.shortDescription),
+        audience: audience(item.audience),
+        status: status(item.status),
+        specs: mapSpecs(item.specs, item.extraSpecs),
+      },
+    ];
+  });
+  const posts = list(value.posts).flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const slug = logic(item.slug);
+    const title = display(item.title).trim();
+    if (!slug || !title) return [];
+    return [
+      {
+        title,
+        slug,
+        excerpt: display(item.excerpt),
+        answerFirst: display(item.answerFirst),
+      },
+    ];
+  });
+  return { grinders, posts };
+}

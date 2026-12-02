@@ -9742,3 +9742,46 @@ export type SITEMAP_QUERY_RESULT = {
     _updatedAt: string;
   }>;
 };
+
+// Source: src/sanity/lib/queries.ts
+// Variable: LLMS_FULL_QUERY
+// Query: {  "grinders": *[_type == "grinder" && language == "en-GB"]|order(name asc){    name,    "slug": slug.current,    "groupSlug": group->slug.current,    shortDescription,    answerFirst,    audience,    status,    specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},    extraSpecs[]{ _key, label, value }  },  "posts": *[_type == "kbPost" && language == "en-GB"]|order(publishedAt desc){    title,    "slug": slug.current,    excerpt,    answerFirst  }}
+export type LLMS_FULL_QUERY_RESULT = {
+  grinders: Array<{
+    name: string;
+    slug: string;
+    groupSlug: string;
+    shortDescription: string;
+    answerFirst: string;
+    audience: "business" | "home";
+    status: "current" | "discontinued" | "new";
+    specs: {
+      burrType: "conical" | "flat" | null;
+      burrDiameterMm: number | null;
+      grindType: "both" | "espresso" | "filter" | null;
+      motorPowerW: number | null;
+      rpm: number | null;
+      hopperCapacityG: number | null;
+      outputGPerS: number | null;
+      adjustment: string | null;
+      widthMm: number | null;
+      depthMm: number | null;
+      heightMm: number | null;
+      weightKg: number | null;
+      voltage: string | null;
+      display: string | null;
+      features: Array<string> | null;
+    } | null;
+    extraSpecs: Array<{
+      _key: string;
+      label: string;
+      value: string;
+    }> | null;
+  }>;
+  posts: Array<{
+    title: string;
+    slug: string;
+    excerpt: string;
+    answerFirst: string;
+  }>;
+};

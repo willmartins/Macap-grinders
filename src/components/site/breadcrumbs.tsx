@@ -5,10 +5,13 @@ export function Breadcrumbs({
   items,
   overlay = false,
   bare = false,
+  jsonLd = true,
 }: {
   items: Array<{ name: string; path: string }>;
   overlay?: boolean;
   bare?: boolean;
+  /** The grinder hero draws the trail twice, once per layout. Only one emits the script. */
+  jsonLd?: boolean;
 }) {
   const trail = [{ name: "Macap", path: "/" }, ...items];
   return (
@@ -43,7 +46,7 @@ export function Breadcrumbs({
           })}
         </ol>
       </nav>
-      <JsonLd data={breadcrumbJsonLd(trail)} />
+      {jsonLd ? <JsonLd data={breadcrumbJsonLd(trail)} /> : null}
     </>
   );
 }

@@ -52,7 +52,7 @@ async function KnowledgeContent() {
             ))}
           </nav>
           <SectionHeader id="articles-heading" title="Articles" className="mb-8" />
-          <ArticleGrid posts={posts.posts} priorityFirst={!opensWithPhoto} />
+          <ArticleGrid posts={posts.posts} preloadFirst={!opensWithPhoto} />
         </div>
       </section>
       <JsonLd data={articleCardsJsonLd(posts.posts, "/knowledge")} />

@@ -386,3 +386,24 @@ export const SITEMAP_QUERY = defineQuery(`{
     "slug": slug.current, _updatedAt
   }
 }`);
+
+/** Full notes for answer engines. One request, specifications only, no photographs. */
+export const LLMS_FULL_QUERY = defineQuery(`{
+  "grinders": *[_type == "grinder" && language == "en-GB"]|order(name asc){
+    name,
+    "slug": slug.current,
+    "groupSlug": group->slug.current,
+    shortDescription,
+    answerFirst,
+    audience,
+    status,
+    specs${specs},
+    extraSpecs[]{ _key, label, value }
+  },
+  "posts": *[_type == "kbPost" && language == "en-GB"]|order(publishedAt desc){
+    title,
+    "slug": slug.current,
+    excerpt,
+    answerFirst
+  }
+}`);

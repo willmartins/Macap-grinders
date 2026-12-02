@@ -46,7 +46,10 @@ import {
   mapRange,
   mapRangeCards,
   mapShell,
+  mapLlmsFull,
   mapSitemap,
+  type LlmsGrinder,
+  type LlmsPost,
   mapTopic,
   type SitemapEntry,
   type SitemapPage,
@@ -65,6 +68,7 @@ import {
   RANGES_QUERY,
   SHELL_QUERY,
   SIMPLE_PAGE_QUERY,
+  LLMS_FULL_QUERY,
   SITEMAP_QUERY,
   TOPICS_QUERY,
 } from "@/sanity/lib/queries";
@@ -314,6 +318,30 @@ export async function loadPosts(
     console.error("Macap content: posts", error);
   }
   return { sample: true, posts: samplePosts };
+}
+
+export async function loadLlmsFull(perspective: Perspective): Promise<{
+  grinders: LlmsGrinder[];
+  posts: LlmsPost[];
+}> {
+  "use cache";
+  try {
+    const data = await read({
+      query: LLMS_FULL_QUERY,
+      perspective,
+      tags: ["grinder", "grinderGroup", "kbPost"],
+    });
+    const mapped = mapLlmsFull(data);
+    if (mapped) {
+      return {
+        grinders: mapped.grinders.length ? mapped.grinders : sampleGrinders,
+        posts: mapped.posts.length ? mapped.posts : samplePosts,
+      };
+    }
+  } catch (error) {
+    console.error("Macap content: llms", error);
+  }
+  return { grinders: sampleGrinders, posts: samplePosts };
 }
 
 export async function loadPost(

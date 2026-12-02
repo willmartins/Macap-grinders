@@ -87,7 +87,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
                 src={range.imageUrl}
                 alt={range.imageAlt}
                 fill
-                priority
+                preload
                 sizes="(min-width: 768px) 50vw, 100vw"
                 placeholder={range.imageLqip ? "blur" : "empty"}
                 blurDataURL={range.imageLqip || undefined}
