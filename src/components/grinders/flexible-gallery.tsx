@@ -41,8 +41,8 @@ export function FlexibleGallery({
         <SectionHeader
           id="gallery-heading"
           eyebrow="Gallery"
-          title="Workshop & detail photography"
-          description={`Craftsmanship and materials of the ${modelName}, photographed in Venice.`}
+          title="Photographs"
+          description={`Photographs of the ${modelName}.`}
         />
 
         {/* ========================================================================= */}

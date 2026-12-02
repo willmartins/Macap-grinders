@@ -1,10 +1,9 @@
 /**
  * A drawn world, as a grid of dots. It is a graphic, not a plotted list of partners,
- * so it claims no coverage Macap cannot back up.
+ * so it claims no coverage. No place is marked.
  *
  * The land comes from coarse outlines in degrees, not from a hand-typed picture, so a dot
- * sits where its longitude and latitude say it should and the marker can be placed by
- * coordinate. Dots take `currentColor`, the way the logo does.
+ * sits where its longitude and latitude say it should. Dots take `currentColor`, the way the logo does.
  */
 
 type Point = [number, number];
@@ -91,14 +90,6 @@ function isLand(point: Point): boolean {
   return LAND.some((ring) => inside(point, ring));
 }
 
-/** A column and row for real coordinates, so a marker lands where it belongs. */
-function cellFor([lon, lat]: Point): { x: number; y: number } {
-  return { x: (lon + 180) / LON_STEP + 0.5, y: (LAT_TOP - lat) / LAT_STEP + 0.5 };
-}
-
-/** The marked place. */
-const MARKER: Point = [-98, 39];
-
 const DOTS: Array<{ x: number; y: number }> = [];
 for (let row = 0; row < ROWS; row += 1) {
   for (let col = 0; col < COLS; col += 1) {
@@ -109,23 +100,17 @@ for (let row = 0; row < ROWS; row += 1) {
 }
 
 export function WorldDots({ className = "" }: { className?: string }) {
-  const marker = cellFor(MARKER);
-
   return (
     <svg
       viewBox={`0 0 ${COLS} ${ROWS}`}
       className={className}
       role="img"
-      aria-label="A drawn map of the world, with one place marked in the United States."
+      aria-label="A drawn map of the world. It does not show where Macap sells."
     >
       <g fill="currentColor" opacity="0.4">
         {DOTS.map((dot) => (
           <circle key={`${dot.x}-${dot.y}`} cx={dot.x} cy={dot.y} r="0.32" />
         ))}
-      </g>
-      <g>
-        <circle cx={marker.x} cy={marker.y} r="1.5" fill="none" stroke="var(--yellow)" strokeWidth="0.3" />
-        <circle cx={marker.x} cy={marker.y} r="0.6" fill="var(--yellow)" />
       </g>
     </svg>
   );

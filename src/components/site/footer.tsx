@@ -20,7 +20,7 @@ export function Footer({ shell }: { shell: Shell }) {
             <MacapLogo className="brand-logo" />
           </Link>
           <p className="mt-4 text-sm text-grey">
-            Coffee grinders engineered and built in Venice since 1930.
+            Macap has made coffee grinders in the Venice area since 1930.
           </p>
           <address className="mt-6 not-italic text-sm text-grey leading-relaxed">
             <p className="font-medium text-black">{settings.siteName} S.r.l.</p>

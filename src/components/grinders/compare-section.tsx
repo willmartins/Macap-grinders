@@ -418,10 +418,10 @@ export function CompareSection({
           id="compare-heading"
           eyebrow="Comparison"
           title="Compare with other models"
-          description="Evaluate key burr geometries and motor ratings across the Macap range."
+          description="Burr size, burr type and motor, for the models on this page."
           action={
             <a href={fullCompareHref} className="btn btn-secondary">
-              Open full comparison tool
+              Compare these models
             </a>
           }
         />
@@ -437,7 +437,7 @@ export function CompareSection({
             <div>
               <div className="flex items-center justify-between">
                 <span className="bg-yellow px-2.5 py-0.5 type-eyebrow text-black border border-yellow">
-                  This Model
+                  This model
                 </span>
                 <span className="type-eyebrow text-grey">{grinder.groupName || "Range"}</span>
               </div>
@@ -462,7 +462,7 @@ export function CompareSection({
                 <div>
                   <span className="type-eyebrow text-grey block">Burrs</span>
                   <span className="mt-0.5 type-mono text-black truncate block">
-                    {grinder.specs.burrDiameterMm ? `${grinder.specs.burrDiameterMm}mm ` : ""}
+                    {grinder.specs.burrDiameterMm ? `${grinder.specs.burrDiameterMm} mm ` : ""}
                     {grinder.specs.burrType || "-"}
                   </span>
                 </div>
@@ -481,7 +481,7 @@ export function CompareSection({
                 <div>
                   <span className="type-eyebrow text-grey block">Use</span>
                   <span className="mt-0.5 type-mono text-black capitalize block">
-                    {grinder.audience === "business" ? "Commercial Bar" : "Home Counter"}
+                    {grinder.audience === "business" ? "Professional" : "Home"}
                   </span>
                 </div>
               </div>
@@ -532,7 +532,7 @@ export function CompareSection({
                     <div>
                       <span className="type-eyebrow text-grey block">Burrs</span>
                       <span className="mt-0.5 type-mono text-black truncate block">
-                        {model.burrDiameterMm ? `${model.burrDiameterMm}mm ` : ""}
+                        {model.burrDiameterMm ? `${model.burrDiameterMm} mm ` : ""}
                         {model.burrType || "-"}
                       </span>
                     </div>
@@ -545,13 +545,13 @@ export function CompareSection({
                     <div>
                       <span className="type-eyebrow text-grey block">Grind</span>
                       <span className="mt-0.5 type-mono text-black capitalize block">
-                        {model.grindType || "Espresso"}
+                        {model.grindType || "-"}
                       </span>
                     </div>
                     <div>
                       <span className="type-eyebrow text-grey block">Use</span>
                       <span className="mt-0.5 type-mono text-black capitalize block">
-                        {model.audience === "business" ? "Commercial Bar" : "Home Counter"}
+                        {model.audience === "business" ? "Professional" : "Home"}
                       </span>
                     </div>
                   </div>
@@ -577,7 +577,7 @@ export function CompareSection({
             className="order-first border border-silver bg-white p-6 sm:order-none sm:p-8"
           >
             <h3 className="type-h3 text-black mb-4">
-              Key differences at a glance
+              The differences
             </h3>
 
             <ul className="grid gap-3 sm:grid-cols-2 text-grey">

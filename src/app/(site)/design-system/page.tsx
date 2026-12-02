@@ -59,7 +59,7 @@ const scaleSteps = [7, 6, 5, 4, 3, 2, 1, 0].map((step) => ({
 const labelStyles = [
   { name: "Navigation", code: "nav-link", size: "15px", weight: 600, tracking: "+0.04em, capitals", sample: "Professional", use: "Header links, the menu button and the header button." },
   { name: "Mono", code: "type-mono", size: "13 to 14px", weight: 400, tracking: "-0.01em", sample: "244 × 354 × 638 mm", use: "Specification values only. Space Mono." },
-  { name: "Eyebrow", code: "type-eyebrow", size: "12px", weight: 600, tracking: "+0.08em, capitals", sample: "Technical data", use: "Label above a title or a figure." },
+  { name: "Eyebrow", code: "type-eyebrow", size: "12px", weight: 600, tracking: "+0.08em, capitals", sample: "Since 1930", use: "Label above a title or a figure." },
 ];
 
 const spacing = [
