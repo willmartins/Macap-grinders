@@ -26,6 +26,8 @@ export function buildLlmsIndex(input: {
     `- [All grinders](${abs("/grinders")}): filter the range.`,
     `- [Compare](${abs("/compare")}): two or three grinders, side by side.`,
     `- [Knowledge](${abs("/knowledge")}): notes on choosing, dialling in and care.`,
+    `- [About](${abs("/about")}): Macap has made coffee grinders in the Venice area since 1930.`,
+    `- [Distributors](${abs("/distributors")}): partners by country.`,
     `- [Contact](${abs("/contact")})`,
     "",
     "## Grinders",

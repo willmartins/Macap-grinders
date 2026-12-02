@@ -17,8 +17,9 @@ export function imageUrl(
   height?: number,
 ): string | null {
   if (!image?.asset) return null;
-  // The URL builder accepts the Sanity image object, including crop and hotspot.
-  let request = urlFor(image as SanityImageSource).width(width).auto("format");
+  // The URL builder keeps crop and hotspot. fit=max refuses to enlarge a small file.
+  let request = urlFor(image as SanityImageSource).width(width).auto("format").quality(75);
   if (height) request = request.height(height).fit("crop");
+  else request = request.fit("max");
   return request.url();
 }

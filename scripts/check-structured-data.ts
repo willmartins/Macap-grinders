@@ -13,6 +13,7 @@ import {
 } from "../src/lib/jsonld";
 import type { Grinder, Shell } from "../src/lib/content/types";
 import { schemaTypes } from "../src/sanity/schemaTypes";
+import { responsiveSanityUrl } from "../src/sanity/lib/image-loader";
 
 let failed = 0;
 
@@ -191,6 +192,28 @@ for (const path of pages("src/app")) {
 
 const robots = readFileSync("src/app/robots.txt/route.ts", "utf8");
 check(robots.includes("isIndexingAllowed"), "robots keeps the indexing gate");
+check(robots.includes('"Disallow: /"'), "indexing off still disallows every agent");
+check(robots.includes("GPTBot") && robots.includes("PerplexityBot"), "named answer-engine crawlers are listed for launch");
+
+const original = "https://cdn.sanity.io/images/u5o31ts3/production/abc-1400x1050.jpg";
+const capped = new URL(responsiveSanityUrl(original, 2400, 75));
+check(capped.searchParams.get("w") === "1400", "image width stays within the file");
+check(capped.searchParams.get("auto") === "format", "image auto format");
+check(capped.searchParams.get("fit") === "max", "image fit max when no crop is set");
+check(capped.searchParams.get("q") === "75", "image quality");
+
+const cropped = new URL(
+  responsiveSanityUrl(
+    "https://cdn.sanity.io/images/u5o31ts3/production/abc-2000x1000.jpg?w=1000&h=500&fit=crop&rect=1,2,3,4",
+    500,
+    70,
+  ),
+);
+check(cropped.searchParams.get("w") === "500", "cropped width follows the request");
+check(cropped.searchParams.get("h") === "250", "cropped height keeps its ratio");
+check(cropped.searchParams.get("fit") === "crop", "crop fit is kept");
+check(cropped.searchParams.get("rect") === "1,2,3,4", "crop rect is kept");
+check(responsiveSanityUrl("/brand/macap-logo.svg", 200) === "/brand/macap-logo.svg", "local files skip the CDN loader");
 const load = readFileSync("src/sanity/lib/load.ts", "utf8");
 check(load.includes('stega: options.perspective === "drafts"'), "stega is off unless the request is a draft");
 const metadata = readFileSync("src/lib/metadata.ts", "utf8");

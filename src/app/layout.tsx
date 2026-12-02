@@ -48,6 +48,8 @@ const spaceMono = Space_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  // Specification figures sit below the first screen. Elza is the face that paints first.
+  preload: false,
 });
 
 export const metadata: Metadata = {

@@ -495,6 +495,7 @@ function VideoBlock({ url, heading, caption }: { url: string; heading?: string; 
             className="absolute inset-0 h-full w-full"
             src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`}
             title={heading || "Video"}
+            loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />

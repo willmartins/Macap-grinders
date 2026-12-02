@@ -63,7 +63,7 @@ export function ArticleGrid({ posts, priorityFirst = false }: { posts: ArticleCa
     <ul className="machine-grid">
       {posts.map((post, index) => (
         <li key={post.slug}>
-          <ArticleCardView post={post} priority={priorityFirst && index < 3} />
+          <ArticleCardView post={post} priority={priorityFirst && index === 0} />
         </li>
       ))}
     </ul>

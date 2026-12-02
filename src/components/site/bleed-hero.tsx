@@ -135,6 +135,9 @@ export function SplitHero({
   proFocus: string;
 }) {
   const Heading = headingLevel;
+  // The opening photograph fills the first screen. The two choices sit under it, so they
+  // must not compete for the preload. With no opening photograph, the choices are the first screen.
+  const cardsFirst = !heroImage;
   return (
     <header className="border-b border-silver">
       {/* The same full-bleed opening as a grinder page, so the front page sets the tone. */}
@@ -179,7 +182,7 @@ export function SplitHero({
               src={homeImage}
               alt={homeAlt}
               fill
-              priority
+              priority={cardsFirst}
               sizes="(min-width: 768px) 36rem, 100vw"
               className="object-cover"
               style={{ objectPosition: homeFocus }}
@@ -195,7 +198,7 @@ export function SplitHero({
               src={proImage}
               alt={proAlt}
               fill
-              priority
+              priority={cardsFirst}
               sizes="(min-width: 768px) 36rem, 100vw"
               className="object-cover"
               style={{ objectPosition: proFocus }}

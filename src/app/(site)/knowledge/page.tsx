@@ -30,6 +30,8 @@ async function KnowledgeContent() {
     loadTopics(perspective),
   ]);
   const count = (slug: string) => posts.posts.filter((post) => post.topicSlug === slug).length;
+  const opening = page.sections[0];
+  const opensWithPhoto = opening?._type === "heroBanner" && Boolean(opening.imageUrl);
   return (
     <>
       <ContentPage page={page} />
@@ -50,7 +52,7 @@ async function KnowledgeContent() {
             ))}
           </nav>
           <SectionHeader id="articles-heading" title="Articles" className="mb-8" />
-          <ArticleGrid posts={posts.posts} priorityFirst />
+          <ArticleGrid posts={posts.posts} priorityFirst={!opensWithPhoto} />
         </div>
       </section>
       <JsonLd data={articleCardsJsonLd(posts.posts, "/knowledge")} />

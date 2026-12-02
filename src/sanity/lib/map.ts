@@ -322,7 +322,9 @@ export function mapRangeCard(value: unknown): RangeCard | null {
   const name = display(value.name).trim();
   if (!slug || !name) return null;
   const own = picture(value.image, 1400);
-  const fallback = isRecord(value.fallback) ? picture(value.fallback.image, 1400) : { url: null, alt: "" };
+  const fallback = isRecord(value.fallback)
+    ? picture(value.fallback.image, 1400)
+    : { url: null, alt: "", lqip: null };
   const useOwn = Boolean(own.url);
   return {
     id: logic(value._id) || slug,
@@ -333,6 +335,7 @@ export function mapRangeCard(value: unknown): RangeCard | null {
     position: numberValue(value.position),
     imageUrl: useOwn ? own.url : fallback.url,
     imageAlt: (useOwn ? own.alt : fallback.alt) || name,
+    imageLqip: (useOwn ? own.lqip : fallback.lqip) || null,
     imageKind: useOwn ? "photo" : "cutout",
     modelCount: numberValue(value.modelCount) ?? 0,
   };
