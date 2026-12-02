@@ -15,6 +15,7 @@ import type {
   Range,
   RangeCard,
   RangeDetail,
+  RangeLifestyle,
   RichText,
   Shell,
   Specs,
@@ -880,6 +881,48 @@ const rangeDetails: Record<string, { title: string; paragraphs: string[]; shot: 
   },
 };
 
+/**
+ * Sample copy for the lifestyle band, so the section renders without Sanity.
+ * The page carries the sample note, and nothing here is a specification.
+ */
+const rangeLifestyles: Record<string, { title: string; paragraphs: string[]; shot: Shot }> = {
+  supra: {
+    title: "On the bar, all day",
+    paragraphs: [
+      "Supra is set once in the morning and left alone. The collar holds the setting through service, and the dose stays where the barista put it.",
+    ],
+    shot: pageShots.supraWide,
+  },
+  "supra-g-series": {
+    title: "The same dose, every time",
+    paragraphs: [
+      "The grinder weighs as it grinds and stops at the dose. The barista takes the basket and moves on.",
+    ],
+    shot: pageShots.dose,
+  },
+  pro: {
+    title: "Behind the counter",
+    paragraphs: [
+      "Pro sits in bars, roasteries and shops. The models share their parts, so one set of spares covers the counter.",
+    ],
+    shot: pageShots.knowledgeHero,
+  },
+  leo: {
+    title: "Where the counter is short",
+    paragraphs: [
+      "Leo takes the space of a till and grinds like a larger machine. It suits a small bar, a second station or a mobile set-up.",
+    ],
+    shot: pageShots.professionalJourney,
+  },
+  studio: {
+    title: "In the kitchen",
+    paragraphs: [
+      "Studio is made in the same works as the commercial grinders. At home it is quiet, compact and quick to adjust.",
+    ],
+    shot: pageShots.homeJourney,
+  },
+};
+
 function rangeModels(slug: string): GrinderCard[] {
   return sampleGrinderCards().filter((item) => item.groupSlug === slug);
 }
@@ -912,6 +955,17 @@ function detailFor(slug: string): RangeDetail | null {
   };
 }
 
+function lifestyleFor(slug: string): RangeLifestyle | null {
+  const entry = rangeLifestyles[slug];
+  if (!entry) return null;
+  return {
+    title: entry.title,
+    body: entry.paragraphs.map((value, index) => text(`${slug}-lifestyle-${index}`, "normal", value)),
+    imageUrl: entry.shot.src,
+    imageAlt: entry.shot.alt,
+  };
+}
+
 export function sampleRange(slug: string): Range | null {
   const card = sampleRanges.find((item) => item.slug === slug);
   if (!card) return null;
@@ -923,6 +977,7 @@ export function sampleRange(slug: string): Range | null {
     logoUrl: null,
     story: [],
     detail: detailFor(slug),
+    lifestyle: lifestyleFor(slug),
     features: [],
     grinders,
     collections: sampleCollections

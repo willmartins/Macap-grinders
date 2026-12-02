@@ -175,12 +175,22 @@ export type RangeDetail = {
   imageLqip?: string | null;
 };
 
+/** The lifestyle band on a range page: one wide photograph with a title and a short piece under it. */
+export type RangeLifestyle = {
+  title: string;
+  body: RichText;
+  imageUrl: string | null;
+  imageAlt: string;
+  imageLqip?: string | null;
+};
+
 export type Range = RangeCard & {
   answerFirst: string;
   /** The range's own wordmark, drawn in place of the typeset title. */
   logoUrl: string | null;
   story: RichText;
   detail: RangeDetail | null;
+  lifestyle: RangeLifestyle | null;
   features: FeatureCardItem[];
   grinders: GrinderCard[];
   /** Collections that hold at least one of this range's models. */

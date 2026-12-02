@@ -25,6 +25,7 @@ import type {
   Range,
   RangeCard,
   RangeDetail,
+  RangeLifestyle,
   RichText,
   Section,
   SeoFields,
@@ -405,6 +406,7 @@ export function mapRange(value: unknown): Range | null {
     logoUrl: logoUrl(value.logoUrl),
     story: richText(value.story),
     detail: mapRangeDetail(value.detail),
+    lifestyle: mapRangeLifestyle(value.lifestyle),
     features: mapRangeFeatures(value.features),
     grinders,
     // A collection with the range's own slug is shadowed by the range, so it is not offered as a link.
@@ -426,6 +428,22 @@ function mapRangeDetail(value: unknown): RangeDetail | null {
   return {
     title: display(value.title).trim() || "A closer look",
     body,
+    imageUrl: image.url,
+    imageAlt: image.alt,
+    imageLqip: image.lqip,
+  };
+}
+
+/** The lifestyle band. Without a picture there is no band, because the picture is the point. */
+function mapRangeLifestyle(value: unknown): RangeLifestyle | null {
+  if (!isRecord(value)) return null;
+  const image = picture(value.image, 2400);
+  if (!image.url) return null;
+  const title = display(value.title).trim();
+  if (!title) return null;
+  return {
+    title,
+    body: richText(value.body),
     imageUrl: image.url,
     imageAlt: image.alt,
     imageLqip: image.lqip,

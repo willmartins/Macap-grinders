@@ -426,6 +426,28 @@ export const grinderGroup = defineType({
       ],
     }),
     defineField({
+      name: "lifestyle",
+      title: "Lifestyle band",
+      type: "object",
+      description:
+        "A wide photograph of the range in use, with a title and a short piece under it. It sits before the enquiry and questions. Leave it empty to leave the band out.",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Title",
+          type: "string",
+          description: "The heading under the photograph.",
+        }),
+        defineField({
+          name: "body",
+          title: "Text",
+          type: "blockContent",
+          description: "A short piece under the title.",
+        }),
+        imageWithAlt("image", "Image", "The wide photograph. A landscape shot of the range in use works best."),
+      ],
+    }),
+    defineField({
       name: "features",
       title: "Feature cards",
       type: "array",

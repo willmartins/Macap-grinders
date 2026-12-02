@@ -199,6 +199,7 @@ export const GRINDER_QUERY = defineQuery(`*[_type == "grinder" && slug.current =
   "groupName": group->name, "groupSlug": group->slug.current,
   "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
   "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
+  "logoUrl": logo.asset->url,
   gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },
   colours[]{ _key, name, code, optional, swatch${sanityImage}, photo${sanityImage} },
   specs${specs},
@@ -266,6 +267,11 @@ export const RANGE_QUERY = defineQuery(`*[_type == "grinderGroup" && slug.curren
   "logoUrl": logo.asset->url,
   story,
   detail{
+    title,
+    body,
+    "imageAlt": image.alt, "image": image${sanityImage}
+  },
+  lifestyle{
     title,
     body,
     "imageAlt": image.alt, "image": image${sanityImage}

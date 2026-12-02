@@ -22,7 +22,7 @@ function audiencePage(range: RangeCard) {
 /**
  * The range page. A fixed layout, so every range reads the same way:
  * header, models, about the range, feature cards, collections, a closer look,
- * the enquiry and questions, other ranges.
+ * the lifestyle band, the enquiry and questions, other ranges.
  * Sections without content are left out.
  */
 export function RangePage({ range, otherRanges }: { range: Range; otherRanges: RangeCard[] }) {
@@ -42,6 +42,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
     range.features.length ? "features" : null,
     range.collections.length ? "collections" : null,
     range.detail ? "detail" : null,
+    range.lifestyle ? "lifestyle" : null,
     faqs.length ? "cta" : null,
     otherRanges.length ? "others" : null,
   ].filter(Boolean);
@@ -56,24 +57,20 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
           <div className="flex flex-col justify-between gap-10 px-[var(--frame-inset)] pt-6 pb-10 md:pr-10 md:pb-14 md:pl-[var(--frame-inset)]">
             <Breadcrumbs bare items={crumbs} />
             <div>
-              <p className="type-eyebrow text-grey">
-                {parent.path !== "/grinders" ? (
-                  <a href={parent.path} className="hover:text-black">
-                    {parent.label}
-                  </a>
-                ) : (
-                  "Range"
-                )}
-              </p>
-              <h1 className="type-h1 mt-3 max-w-xl text-black">
+              <h1 className="type-h1 max-w-xl text-black">
                 {range.logoUrl ? (
                   <>
                     {/*
                       The wordmark stands in for the typeset title. The name stays in the
                       heading as text, so search and a screen reader still read it.
                     */}
+                    {/*
+                      The mark is sized by its width, not by the type scale, so a short
+                      wordmark carries the same weight as a long one. The height cap
+                      keeps a tall mark in proportion with the heading it stands for.
+                    */}
                     {/* eslint-disable-next-line @next/next/no-img-element -- a wordmark is a vector. Sanity does not transform an SVG, so next/image would only build a srcset for a file that does not need one. */}
-                    <img src={range.logoUrl} alt="" className="block h-[0.82em] w-auto max-w-full" />
+                    <img src={range.logoUrl} alt="" className="block h-auto w-full max-w-[28rem] max-h-[1.6em]" />
                     <span className="sr-only">{range.name}</span>
                   </>
                 ) : (
@@ -229,6 +226,38 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
               />
               <RichTextBody value={range.detail.body} />
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {sections.includes("lifestyle") && range.lifestyle ? (
+        <section className="lifestyle-band" aria-labelledby="lifestyle-heading">
+          <div className="model-hero-media">
+            {range.lifestyle.imageUrl ? (
+              <Image
+                src={range.lifestyle.imageUrl}
+                alt={range.lifestyle.imageAlt}
+                fill
+                sizes="100vw"
+                placeholder={range.lifestyle.imageLqip ? "blur" : "empty"}
+                blurDataURL={range.lifestyle.imageLqip || undefined}
+                className="object-cover"
+              />
+            ) : null}
+          </div>
+          <div className="lifestyle-band-scrim" aria-hidden="true" />
+          {/* The words sit on the photograph, so the band reads as one picture. */}
+          <div className="lifestyle-band-copy frame">
+            <p className="type-eyebrow text-white/80">{range.name}</p>
+            <h2 id="lifestyle-heading" className="type-h2 mt-3 max-w-3xl text-white">
+              {range.lifestyle.title}
+            </h2>
+            {range.lifestyle.body.length ? (
+              /* The body is set white here. Its own step keeps the measure and the rhythm. */
+              <div className="mt-2 max-w-2xl [&_p]:text-white/90">
+                <RichTextBody value={range.lifestyle.body} />
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}
