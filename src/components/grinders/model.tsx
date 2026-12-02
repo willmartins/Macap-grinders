@@ -3,7 +3,6 @@ import { ColourVisualiser } from "@/components/grinders/colour-visualiser";
 import { CompareSection } from "@/components/grinders/compare-section";
 import { FeaturesSwipe } from "@/components/grinders/features-swipe";
 import { FinalCtaSection } from "@/components/grinders/final-cta";
-import { FlexibleGallery } from "@/components/grinders/flexible-gallery";
 import { ProductHero } from "@/components/grinders/product-hero";
 import { ProductOverview } from "@/components/grinders/product-overview";
 import { SpecSection } from "@/components/grinders/spec-section";
@@ -119,9 +118,6 @@ export function GrinderModel({
 
       {/* 4. COLOUR OPTION SELECTOR & VISUALISER */}
       <ColourVisualiser grinder={grinder} />
-
-      {/* 5. IMAGE GALLERY: Super flexible, single row on desktop, slow infinite auto-scroll on mobile */}
-      <FlexibleGallery gallery={grinder.gallery} modelName={grinder.name} />
 
       {/* 6. SPECIFICATIONS & FAQS: Integrated side-by-side section with spec table on left & FAQs on right */}
       <SpecSection grinder={grinder} faqs={faqs} />
