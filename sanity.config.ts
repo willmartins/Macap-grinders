@@ -1,6 +1,7 @@
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { defineLocations, presentationTool } from "sanity/presentation";
+import { media } from "sanity-plugin-media";
 import { structureTool } from "sanity/structure";
 
 import { dataset, projectId } from "./src/sanity/env";
@@ -107,6 +108,8 @@ export default defineConfig({
         },
       },
     }),
+    // The asset library: every uploaded image and file in one place, with tags.
+    media(),
     visionTool({ defaultApiVersion: "2026-02-01" }),
   ],
   schema: {

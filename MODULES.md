@@ -51,6 +51,12 @@ Old addresses redirect in `src/proxy.ts`: `/home-grinders`, `/professional`, `/c
 
 Primary navigation: Home grinders, Professional grinders, then Knowledge and About, then the Contact button. The logo links to `/`.
 
+## Studio
+
+The Studio is at `/studio`, configured in `sanity.config.ts`. Its left-hand list is built in `src/sanity/structure.ts`. Every document type is placed there by hand, and the catch-all at the end of the list adds anything that is not. A type named twice breaks the whole structure, so `placedTypes` holds the ones already placed.
+
+Assets are managed with `sanity-plugin-media`, under Media in the Studio navigation. It lists every image and file already uploaded to the project, with tags, search and replace, and it is offered as a source when an editor picks an image. It is not Sanity's own Media Library, which is a paid add-on on an Enterprise plan and is not enabled for this project.
+
 ## Design system
 
 `/design-system` is the internal reference for the agreed parts of the site: colour, type, spacing, surfaces, buttons and links, and voice. It is `noindex`, and it is not in the sitemap or the navigation. Its examples render the real styles, so it cannot drift from the site. Sample text on that page is labelled. A part is added once it is settled.
