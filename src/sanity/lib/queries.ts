@@ -118,7 +118,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
   sections[]{
     _key,
     _type,
-    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,
+    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,
     "imageAlt": image.alt,
     "imagePosition": imagePosition,
     "image": image${sanityImage},
@@ -148,7 +148,7 @@ export const JOURNEY_QUERY = defineQuery(`*[_type == "journeyPage" && slug.curre
   sections[]{
     _key,
     _type,
-    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,
+    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,
     "imageAlt": image.alt,
     imagePosition,
     "image": image${sanityImage},
@@ -174,7 +174,7 @@ export const SIMPLE_PAGE_QUERY = defineQuery(`*[_id == $id][0]{
   title,
   introduction,
   sections[]{
-    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,
+    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,
     "imageAlt": image.alt, imagePosition, "image": image${sanityImage},
     links[]${link}, link${link}, secondaryLink${link}, body,
     features[]{
@@ -214,7 +214,7 @@ export const COLLECTION_QUERY = defineQuery(`*[_type == "grinderCollection" && s
   _id, name, "slug": slug.current, summary, answerFirst, audience, "imageAlt": image.alt, "image": image${sanityImage},
   grinders[]->${card},
   sections[]{
-    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl,
+    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,
     "imageAlt": image.alt, imagePosition, "image": image${sanityImage},
     links[]${link}, link${link}, secondaryLink${link}, body,
     features[]{

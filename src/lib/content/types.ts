@@ -231,6 +231,7 @@ export type Section =
       eyebrow?: string;
       heading: string;
       text?: string;
+      layout?: "stage" | "full";
       links: LinkItem[];
       imageUrl?: string | null;
       imageAlt?: string;
@@ -265,6 +266,7 @@ export type Section =
   | {
       _key: string;
       _type: "featureList";
+      ground?: "light-grey" | "sand" | "off-black";
       heading: string;
       intro?: string;
       features: FeatureItem[];

@@ -264,6 +264,11 @@ function mapColours(value: unknown): GrinderColour[] {
   });
 }
 
+/** The grounds a feature list may take. Anything else means white. */
+function featureListGround(value: string | null): "light-grey" | "sand" | "off-black" | undefined {
+  return value === "light-grey" || value === "sand" || value === "off-black" ? value : undefined;
+}
+
 function mapGallery(value: unknown): GalleryImage[] {
   return list(value).flatMap((item) => {
     if (!isRecord(item)) return [];
@@ -417,6 +422,7 @@ function mapSection(value: unknown): Section | null {
       eyebrow: display(value.eyebrow) || undefined,
       heading,
       text: display(value.text) || undefined,
+      layout: logic(value.layout) === "full" ? "full" : "stage",
       links: mapLinks(value.links),
       imageUrl: image.url,
       imageAlt: image.alt,
@@ -462,6 +468,7 @@ function mapSection(value: unknown): Section | null {
     return {
       _key: key,
       _type: "featureList",
+      ground: featureListGround(logic(value.ground)),
       heading,
       intro: display(value.intro) || undefined,
       features: mapFeatures(value.features),

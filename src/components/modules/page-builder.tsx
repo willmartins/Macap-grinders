@@ -72,11 +72,33 @@ function ButtonLink({
 }
 
 /** A section opening. The journey step number, when there is one, sits in the eyebrow. */
-function SectionIntro({ heading, intro, step }: { heading?: string; intro?: string; step?: string | null }) {
+function SectionIntro({
+  heading,
+  intro,
+  step,
+  tone = "light",
+}: {
+  heading?: string;
+  intro?: string;
+  step?: string | null;
+  tone?: "light" | "dark";
+}) {
   if (heading) {
-    return <SectionHeader eyebrow={step || undefined} title={heading} description={intro} className="mb-8" />;
+    return (
+      <SectionHeader
+        eyebrow={step || undefined}
+        title={heading}
+        description={intro}
+        className="mb-8"
+        tone={tone}
+      />
+    );
   }
-  if (intro) return <p className="type-lead mb-8 max-w-2xl text-grey">{intro}</p>;
+  if (intro) {
+    return (
+      <p className={`type-lead mb-8 max-w-2xl ${tone === "dark" ? "text-white/75" : "text-grey"}`}>{intro}</p>
+    );
+  }
   return null;
 }
 
@@ -84,7 +106,15 @@ function SectionIntro({ heading, intro, step }: { heading?: string; intro?: stri
  * The ground a module sits on, from the design system: white by default,
  * light grey for reference content, off-black for the closing banner.
  */
+/** The named grounds a feature list may take, as the icon cards name them. */
+const featureGrounds = {
+  "light-grey": "bg-light-grey",
+  sand: "bg-sand",
+  "off-black": "bg-off-black text-white",
+} as const;
+
 function groundFor(section: Section, isLast: boolean, journey?: string): string {
+  if (section._type === "featureList" && section.ground) return featureGrounds[section.ground];
   if (section._type === "specTable" || section._type === "comparisonTable") return "bg-light-grey";
   if (section._type === "ctaBanner" && isLast) return "bg-off-black text-white";
   // An audience page opens on a white hero, so what follows takes a light ground to part from it.
@@ -157,6 +187,8 @@ export function PageBuilder({
                 title={section.heading}
                 text={section.text}
                 focus={focusFor(section.imageUrl)}
+                /* Words over the photograph, full height, as a grinder page opens. */
+                product={section.layout === "full"}
               >
                 {section.links.length ? links : null}
               </BleedHero>
@@ -243,7 +275,9 @@ export function PageBuilder({
         }
 
         const isLast = sectionIndex === sections.length - 1;
-        const dark = section._type === "ctaBanner" && isLast;
+        const dark =
+          (section._type === "ctaBanner" && isLast) ||
+          (section._type === "featureList" && section.ground === "off-black");
         return (
           <section
             key={section._key}
@@ -335,12 +369,17 @@ export function PageBuilder({
 
               {section._type === "featureList" ? (
                 <>
-                  <SectionIntro heading={section.heading} intro={section.intro} />
+                  <SectionIntro heading={section.heading} intro={section.intro} tone={dark ? "dark" : "light"} />
                   <ol className="module-grid">
                     {section.features.map((feature) => (
-                      <li key={feature._key} className="border-t border-silver pt-5">
-                        <h3 className="type-h3 text-black">{feature.title}</h3>
-                        <p className="type-body mt-3 max-w-sm text-grey">{feature.text}</p>
+                      <li
+                        key={feature._key}
+                        className={`border-t pt-5 ${dark ? "border-white/25" : "border-silver"}`}
+                      >
+                        <h3 className={`type-h3 ${dark ? "text-white" : "text-black"}`}>{feature.title}</h3>
+                        <p className={`type-body mt-3 max-w-sm ${dark ? "text-white/75" : "text-grey"}`}>
+                          {feature.text}
+                        </p>
                       </li>
                     ))}
                   </ol>
