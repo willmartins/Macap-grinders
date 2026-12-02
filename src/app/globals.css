@@ -2447,3 +2447,17 @@ video.immersive-card-image {
     transition: none;
   }
 }
+
+/* Feature card backgrounds that are gradients. Flat colours use the colour utilities. */
+.feature-bg-sand-gradient {
+  background: linear-gradient(155deg, var(--sand) 0%, var(--dark-sand) 100%);
+}
+.feature-bg-grey-gradient {
+  background: linear-gradient(155deg, var(--light-grey) 0%, var(--silver) 100%);
+}
+.feature-bg-yellow-gradient {
+  background: linear-gradient(155deg, var(--yellow) 0%, var(--sand) 100%);
+}
+.feature-bg-dark-gradient {
+  background: linear-gradient(155deg, #1a1a1a 0%, #090909 48%, #000000 100%);
+}

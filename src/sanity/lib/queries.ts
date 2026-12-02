@@ -205,6 +205,11 @@ export const GRINDER_QUERY = defineQuery(`*[_type == "grinder" && slug.current =
   "logoUrl": logo.asset->url,
   gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },
   colours[]{ _key, name, code, optional, swatch${sanityImage}, photo${sanityImage} },
+  features[]{
+    _key, kind, title, text, icon, background,
+    "imageAlt": image.alt, "image": image${sanityImage},
+    "linkLabel": link.label, "linkHref": link.href
+  },
   specs${specs},
   extraSpecs[]{ _key, label, value },
   faqs[]{ _key, question, answer },

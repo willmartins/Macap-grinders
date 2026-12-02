@@ -1,4 +1,5 @@
 import type { FeatureCardItem } from "@/components/site/feature-card";
+import type { FeatureTileItem } from "@/components/site/feature-tile";
 
 export type Audience = "home" | "business";
 export type AudienceFilter = Audience | "both";
@@ -122,6 +123,8 @@ export type Grinder = GrinderCard & {
   logoUrl: string | null;
   gallery: GalleryImage[];
   colours: GrinderColour[];
+  /** Curated in Studio. Not derived from the specifications. */
+  features: FeatureTileItem[];
   specs: Specs;
   faqs: FaqItem[];
   relatedGrinders: GrinderCard[];

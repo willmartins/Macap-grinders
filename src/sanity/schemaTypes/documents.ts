@@ -330,6 +330,218 @@ function TransferIconSafe() {
   return CaseIcon;
 }
 
+/**
+ * Curated feature cards, written by hand in Studio. A card with an image is an image card.
+ * A card with an icon and no image is an icon card. A card with neither is a text card.
+ */
+function featureCardsField(typeName: string, description: string, group?: string) {
+  return defineField({
+    ...(group ? { group } : {}),
+    name: "features",
+    title: "Feature cards",
+    type: "array",
+    description,
+    validation: (rule) => rule.max(6),
+    of: [
+      defineArrayMember({
+        type: "object",
+        name: typeName,
+        title: "Feature card",
+        fields: [
+          defineField({ name: "title", title: "Title", type: "string", validation: (rule) => rule.required() }),
+          defineField({
+            name: "text",
+            title: "Text",
+            type: "text",
+            rows: 3,
+            validation: (rule) => rule.required().max(240),
+          }),
+          imageWithAlt("image", "Image"),
+          defineField({
+            name: "icon",
+            title: "Icon",
+            type: "string",
+            description: "Used when there is no image.",
+            options: {
+              list: [
+                { title: "Burrs", value: "burrs" },
+                { title: "Motor", value: "motor" },
+                { title: "Dial", value: "dial" },
+                { title: "Screen", value: "screen" },
+                { title: "Scale", value: "scale" },
+                { title: "Cooling", value: "cooling" },
+              ],
+            },
+          }),
+          defineField({
+            name: "ground",
+            title: "Icon ground",
+            type: "string",
+            description: "The colour behind the icon. Light grey if empty.",
+            hidden: ({ parent }) => !(parent as { icon?: string } | undefined)?.icon,
+            options: {
+              list: [
+                { title: "Light grey", value: "light-grey" },
+                { title: "Sand", value: "sand" },
+                { title: "Dark sand", value: "dark-sand" },
+                { title: "Silver", value: "silver" },
+                { title: "Off-black", value: "off-black" },
+              ],
+            },
+          }),
+          defineField({ name: "link", title: "Link", type: "link", description: "Optional." }),
+        ],
+        preview: { select: { title: "title", subtitle: "text", media: "image" } },
+      }),
+    ],
+  });
+}
+
+type FeatureParent = { kind?: string } | undefined;
+const kindOf = (parent: unknown) => (parent as FeatureParent)?.kind;
+const hasImage = (kind?: string) => kind === "image" || kind === "image-text";
+const hasWords = (kind?: string) => kind !== "image";
+
+/**
+ * The Features row on a grinder page. Written by hand in Studio, never built from the
+ * specifications. Each card is one of four kinds.
+ */
+const grinderFeaturesField = defineField({
+  name: "features",
+  title: "Features",
+  type: "array",
+  group: "content",
+  description:
+    "The cards in the Features row on the model page. Up to eight. Mix the four kinds so the row has rhythm. Without any, the row is left out.",
+  validation: (rule) => rule.max(8),
+  of: [
+    defineArrayMember({
+      type: "object",
+      name: "grinderFeature",
+      title: "Feature card",
+      fields: [
+        defineField({
+          name: "kind",
+          title: "Kind of card",
+          type: "string",
+          initialValue: "image-text",
+          options: {
+            layout: "radio",
+            list: [
+              { title: "Image only", value: "image" },
+              { title: "Image with text", value: "image-text" },
+              { title: "Icon on colour or gradient, with text", value: "icon-text" },
+              { title: "Text on colour or gradient", value: "text" },
+            ],
+          },
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: "image",
+          title: "Image",
+          type: "image",
+          description: "A photograph fills the card.",
+          hidden: ({ parent }) => !hasImage(kindOf(parent)),
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: "alt",
+              title: "Alt text",
+              type: "string",
+              description: "Describe the image for someone who cannot see it.",
+              validation: (rule) =>
+                rule.custom((alt, context) => {
+                  const parent = context.parent as { asset?: unknown } | undefined;
+                  if (parent?.asset && !alt) return "Alt text is required.";
+                  return true;
+                }),
+            }),
+          ],
+          validation: (rule) =>
+            rule.custom((image, context) => {
+              if (!hasImage(kindOf(context.parent))) return true;
+              return (image as { asset?: unknown } | undefined)?.asset ? true : "Add an image.";
+            }),
+        }),
+        defineField({
+          name: "icon",
+          title: "Icon",
+          type: "string",
+          hidden: ({ parent }) => kindOf(parent) !== "icon-text",
+          options: {
+            list: [
+              { title: "Burrs", value: "burrs" },
+              { title: "Motor", value: "motor" },
+              { title: "Dial", value: "dial" },
+              { title: "Screen", value: "screen" },
+              { title: "Scale", value: "scale" },
+              { title: "Cooling", value: "cooling" },
+            ],
+          },
+          validation: (rule) =>
+            rule.custom((icon, context) => (kindOf(context.parent) !== "icon-text" || icon ? true : "Choose an icon.")),
+        }),
+        defineField({
+          name: "background",
+          title: "Background",
+          type: "string",
+          description: "A flat colour or a gradient behind the card. Light grey if empty.",
+          hidden: ({ parent }) => hasImage(kindOf(parent)),
+          options: {
+            list: [
+              { title: "Light grey", value: "light-grey" },
+              { title: "Sand", value: "sand" },
+              { title: "Dark sand", value: "dark-sand" },
+              { title: "Silver", value: "silver" },
+              { title: "Yellow", value: "yellow" },
+              { title: "Off-black", value: "off-black" },
+              { title: "Gradient: sand to dark sand", value: "sand-gradient" },
+              { title: "Gradient: light grey to silver", value: "grey-gradient" },
+              { title: "Gradient: yellow to sand", value: "yellow-gradient" },
+              { title: "Gradient: off-black to black", value: "dark-gradient" },
+            ],
+          },
+        }),
+        defineField({
+          name: "title",
+          title: "Title",
+          type: "string",
+          hidden: ({ parent }) => !hasWords(kindOf(parent)),
+          validation: (rule) =>
+            rule.custom((title, context) => (!hasWords(kindOf(context.parent)) || title ? true : "Add a title.")),
+        }),
+        defineField({
+          name: "text",
+          title: "Text",
+          type: "text",
+          rows: 3,
+          description: "A short piece under the title. Up to 240 characters.",
+          hidden: ({ parent }) => !hasWords(kindOf(parent)),
+          validation: (rule) => rule.max(240),
+        }),
+        defineField({
+          name: "link",
+          title: "Link",
+          type: "link",
+          description: "Optional.",
+          hidden: ({ parent }) => !hasWords(kindOf(parent)),
+        }),
+      ],
+      preview: {
+        select: { title: "title", kind: "kind", media: "image" },
+        prepare: ({ title, kind, media }) => ({
+          title: title || "Image only",
+          subtitle:
+            { image: "Image only", "image-text": "Image with text", "icon-text": "Icon with text", text: "Text" }[
+              kind as string
+            ] || "",
+          media,
+        }),
+      },
+    }),
+  ],
+});
+
 export const grinderGroup = defineType({
   name: "grinderGroup",
   title: "Range",
@@ -447,66 +659,10 @@ export const grinderGroup = defineType({
         imageWithAlt("image", "Image", "The wide photograph. A landscape shot of the range in use works best."),
       ],
     }),
-    defineField({
-      name: "features",
-      title: "Feature cards",
-      type: "array",
-      description:
-        "Optional. Up to six cards. A card with an image is an image card. A card with an icon and no image is an icon card. A card with neither is a text card.",
-      validation: (rule) => rule.max(6),
-      of: [
-        defineArrayMember({
-          type: "object",
-          name: "rangeFeature",
-          title: "Feature card",
-          fields: [
-            defineField({ name: "title", title: "Title", type: "string", validation: (rule) => rule.required() }),
-            defineField({
-              name: "text",
-              title: "Text",
-              type: "text",
-              rows: 3,
-              validation: (rule) => rule.required().max(240),
-            }),
-            imageWithAlt("image", "Image"),
-            defineField({
-              name: "icon",
-              title: "Icon",
-              type: "string",
-              description: "Used when there is no image.",
-              options: {
-                list: [
-                  { title: "Burrs", value: "burrs" },
-                  { title: "Motor", value: "motor" },
-                  { title: "Dial", value: "dial" },
-                  { title: "Screen", value: "screen" },
-                  { title: "Scale", value: "scale" },
-                  { title: "Cooling", value: "cooling" },
-                ],
-              },
-            }),
-            defineField({
-              name: "ground",
-              title: "Icon ground",
-              type: "string",
-              description: "The colour behind the icon. Light grey if empty.",
-              hidden: ({ parent }) => !(parent as { icon?: string } | undefined)?.icon,
-              options: {
-                list: [
-                  { title: "Light grey", value: "light-grey" },
-                  { title: "Sand", value: "sand" },
-                  { title: "Dark sand", value: "dark-sand" },
-                  { title: "Silver", value: "silver" },
-                  { title: "Off-black", value: "off-black" },
-                ],
-              },
-            }),
-            defineField({ name: "link", title: "Link", type: "link", description: "Optional." }),
-          ],
-          preview: { select: { title: "title", subtitle: "text", media: "image" } },
-        }),
-      ],
-    }),
+    featureCardsField(
+      "rangeFeature",
+      "Optional. Up to six cards. A card with an image is an image card. A card with an icon and no image is an icon card. A card with neither is a text card.",
+    ),
     seoField,
   ],
   orderings: [
@@ -680,6 +836,7 @@ export const grinder = defineType({
         }),
       ],
     }),
+    grinderFeaturesField,
     defineField({
       name: "specs",
       title: "Specifications",

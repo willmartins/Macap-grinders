@@ -2,131 +2,31 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { FeatureGround } from "@/components/site/feature-card";
 import { FeatureTile, type FeatureTileItem } from "@/components/site/feature-tile";
 import { SectionHeader } from "@/components/site/section-header";
 import type { Grinder } from "@/lib/content/types";
-import { formatNumber } from "@/lib/format";
-
-/** Kept for callers that used the old name. */
-export type ProductFeatureItem = FeatureTileItem;
-
-const burrName = { flat: "Flat", conical: "Conical" } as const;
-const grindName = { espresso: "Espresso", filter: "Filter", both: "Espresso and filter" } as const;
-
-/** The grounds an icon tile runs through, so no two neighbours share a colour. */
-const grounds: FeatureGround[] = ["sand", "white", "dark-sand", "light-grey", "silver"];
-
-/**
- * Tiles from this grinder's own fields. A missing figure is left out.
- * Nothing is added that the document does not say.
- */
-export function buildGrinderFeatures(grinder: Grinder): ProductFeatureItem[] {
-  const specs = grinder.specs;
-  const items: ProductFeatureItem[] = [];
-
-  if (specs.burrType || specs.burrDiameterMm != null) {
-    const parts = [
-      specs.burrType ? `${burrName[specs.burrType]} burrs` : null,
-      specs.burrDiameterMm != null ? `${formatNumber(specs.burrDiameterMm)} mm` : null,
-      specs.grindType ? grindName[specs.grindType] : null,
-    ].filter((part): part is string => Boolean(part));
-    items.push({ _key: "burrs", title: "Burrs", text: `${parts.join(". ")}.`, icon: "burrs" });
-  }
-
-  if (specs.motorPowerW != null || specs.rpm != null) {
-    const parts = [
-      specs.motorPowerW != null ? `${formatNumber(specs.motorPowerW)} W` : null,
-      specs.rpm != null ? `${formatNumber(specs.rpm)} rpm` : null,
-    ].filter((part): part is string => Boolean(part));
-    items.push({ _key: "motor", title: "Motor", text: `${parts.join(". ")}.`, icon: "motor" });
-  }
-
-  if (specs.adjustment) {
-    items.push({ _key: "adjustment", title: "Adjustment", text: specs.adjustment, icon: "dial" });
-  }
-
-  if (specs.hopperCapacityG != null) {
-    items.push({
-      _key: "hopper",
-      title: "Hopper",
-      text: `${formatNumber(specs.hopperCapacityG)} g.`,
-      icon: "scale",
-    });
-  }
-
-  if (specs.outputGPerS != null) {
-    items.push({
-      _key: "output",
-      title: "Output",
-      text: `${formatNumber(specs.outputGPerS)} g/s.`,
-      icon: "scale",
-    });
-  }
-
-  if (specs.display) {
-    items.push({ _key: "display", title: "Display", text: specs.display, icon: "screen" });
-  }
-
-  for (const extra of specs.extra) {
-    items.push({ _key: extra._key || extra.label, title: extra.label, text: extra.value, icon: "dial" });
-  }
-
-  for (const [index, feature] of specs.features.entries()) {
-    items.push({ _key: `feature-${index}`, title: feature, text: "" });
-  }
-
-  return items;
-}
 
 /** A column of the mosaic: one tile two rows deep, or two tiles stacked. */
 type Column = { key: string; tiles: FeatureTileItem[]; tall: boolean };
 
 /**
- * Lay the tiles out in columns two rows deep.
+ * Lay the curated cards out in columns two rows deep.
  *
- * A tall tile takes a column of its own, wider on a desktop. The row opens on a
- * photograph where the grinder has one, since a picture carries the model better
- * than an icon does; the first spec is tall instead where it has none. Everything
- * else is short and stacks in pairs. Tall and paired columns then alternate, which
- * is what gives the row its rhythm.
+ * An image card is tall and takes a column of its own, wider on a desktop. Icon and
+ * text cards are short and stack in pairs. Where there is no image card the first
+ * card is tall instead. Tall and paired columns alternate, which gives the row its
+ * rhythm.
  */
-function buildColumns(items: FeatureTileItem[], grinder: Grinder): Column[] {
-  const photos = (grinder.gallery || []).filter((image) => Boolean(image.url)).slice(0, 2);
-
-  // The first photograph carries the model name. The second is the picture alone.
-  const pictures: FeatureTileItem[] = photos.map((image, index) => ({
-    _key: `photo-${image._key}`,
-    title: index === 0 ? grinder.name : "",
-    text: "",
-    imageUrl: image.url,
-    imageAlt: image.alt,
-    span: "tall",
-  }));
-
+function buildColumns(items: FeatureTileItem[]): Column[] {
   const tall: FeatureTileItem[] = [];
   const short: FeatureTileItem[] = [];
-  let groundIndex = 0;
+  const hasImage = items.some((item) => Boolean(item.imageUrl));
 
   for (const [index, item] of items.entries()) {
     const tile: FeatureTileItem = { ...item };
-    if (tile.icon) {
-      tile.containerBg = grounds[groundIndex % grounds.length];
-      groundIndex += 1;
-    }
-    // The opening tall tile is the photograph's where there is one, so the first
-    // spec only takes it when the grinder has no picture to lead on.
-    tile.span = index === 0 && !pictures.length ? "tall" : "short";
-    (tile.span === "tall" ? tall : short).push(tile);
-  }
-
-  if (pictures.length) {
-    // Picture, then the headline spec, then the second picture, so the tall tiles
-    // alternate between a photograph and a colour block down the row.
-    tall.push(pictures[0]);
-    const headline = short.shift();
-    if (headline) tall.push({ ...headline, span: "tall" });
-    if (pictures[1]) tall.push(pictures[1]);
+    const isTall = tile.imageUrl ? true : index === 0 && !hasImage;
+    tile.span = isTall ? "tall" : "short";
+    (isTall ? tall : short).push(tile);
   }
 
   const columns: Column[] = [];
@@ -152,7 +52,7 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
 
-  const columns = buildColumns(buildGrinderFeatures(grinder), grinder);
+  const columns = buildColumns(grinder.features);
 
   const measure = useCallback(() => {
     const el = scrollRef.current;

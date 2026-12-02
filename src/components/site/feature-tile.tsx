@@ -1,28 +1,59 @@
 import Image from "next/image";
 
-import { FeatureIcon, type FeatureCardItem, type FeatureGround } from "@/components/site/feature-card";
+import { FeatureIcon, type FeatureIconName } from "@/components/site/feature-card";
 import { TextLink } from "@/components/site/text-link";
 
+/** The four kinds of card an editor can choose. */
+export type FeatureKind = "image" | "image-text" | "icon-text" | "text";
+
+/** A flat colour or a gradient behind an icon or text card. Gradients are drawn in globals.css. */
+export type FeatureBackground =
+  | "light-grey"
+  | "sand"
+  | "dark-sand"
+  | "silver"
+  | "yellow"
+  | "off-black"
+  | "sand-gradient"
+  | "grey-gradient"
+  | "yellow-gradient"
+  | "dark-gradient";
+
 /**
- * A tile in the feature mosaic. The mosaic runs two rows deep and scrolls sideways,
- * so a tile is either one row tall or two.
- *
- * - "tall" fills both rows. A photograph tile is always tall, and on a wide screen
- *   it is two columns across, so the picture has room.
- * - "short" fills one row, and two shorts stack into a column.
+ * A card in the Features row. The row runs two rows deep and scrolls sideways, so a
+ * card is either one row tall or two ("tall" fills both, "short" fills one).
  */
-export type FeatureTileItem = FeatureCardItem & {
+export type FeatureTileItem = {
+  _key: string;
+  kind: FeatureKind;
+  title?: string;
+  text?: string;
+  imageUrl?: string | null;
+  imageAlt?: string;
+  icon?: FeatureIconName | null;
+  background?: FeatureBackground | null;
+  buttonLabel?: string | null;
+  buttonHref?: string | null;
   span?: "tall" | "short";
 };
 
-/** Ground colours, and the ink that reads on each. */
-const ground: Record<FeatureGround, { fill: string; title: string; body: string; rule: string }> = {
-  white: { fill: "bg-white", title: "text-black", body: "text-grey", rule: "border-silver" },
-  "light-grey": { fill: "bg-light-grey", title: "text-black", body: "text-grey", rule: "border-silver" },
-  sand: { fill: "bg-sand", title: "text-black", body: "text-grey", rule: "border-dark-sand" },
-  "dark-sand": { fill: "bg-dark-sand", title: "text-black", body: "text-grey", rule: "border-black/15" },
-  silver: { fill: "bg-silver", title: "text-black", body: "text-grey", rule: "border-black/15" },
-  "off-black": { fill: "bg-off-black", title: "text-white", body: "text-white/75", rule: "border-white/15" },
+type Ink = { fill: string; title: string; body: string; rule: string; dark: boolean };
+
+const light = { title: "text-black", body: "text-grey", dark: false };
+const dark = { title: "text-white", body: "text-white/75", dark: true };
+
+/** Backgrounds, and the ink that reads on each. */
+const backgrounds: Record<FeatureBackground, Ink> = {
+  "light-grey": { fill: "bg-light-grey", rule: "border-silver", ...light },
+  sand: { fill: "bg-sand", rule: "border-dark-sand", ...light },
+  "dark-sand": { fill: "bg-dark-sand", rule: "border-black/15", ...light },
+  silver: { fill: "bg-silver", rule: "border-black/15", ...light },
+  yellow: { fill: "bg-yellow", rule: "border-black/15", ...light, body: "text-black/75" },
+  "off-black": { fill: "bg-off-black", rule: "border-white/15", ...dark },
+  "sand-gradient": { fill: "feature-bg-sand-gradient", rule: "border-black/15", ...light },
+  "grey-gradient": { fill: "feature-bg-grey-gradient", rule: "border-black/15", ...light },
+  "yellow-gradient": { fill: "feature-bg-yellow-gradient", rule: "border-black/15", ...light, body: "text-black/75" },
+  "dark-gradient": { fill: "feature-bg-dark-gradient", rule: "border-white/15", ...dark },
 };
 
 const shell =
@@ -42,70 +73,72 @@ function Link({ item, className }: { item: FeatureTileItem; className: string })
 export function FeatureTile({ item }: { item: FeatureTileItem }) {
   const tall = item.span === "tall";
 
-  /* A photograph fills the tile. The title sits on it, over a scrim that keeps it readable. */
-  if (item.imageUrl) {
+  /* Image only: the photograph and nothing else. */
+  if (item.kind === "image" && item.imageUrl) {
     return (
       <article className="relative h-full overflow-hidden border border-silver bg-silver">
         <Image
           src={item.imageUrl}
-          alt={item.imageAlt || item.title}
+          alt={item.imageAlt || ""}
           fill
           sizes="(min-width: 768px) 46rem, 82vw"
           className="object-cover"
         />
-        {item.title || item.text ? (
-          <>
-            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
-            <div className="relative flex h-full flex-col p-6 sm:p-7 md:p-8">
-              {item.title ? <h3 className="type-h3 max-w-md text-white">{item.title}</h3> : null}
-              {item.text ? <p className="mt-3 max-w-md type-body text-white/80">{item.text}</p> : null}
-              <Link item={item} className="text-white" />
-            </div>
-          </>
-        ) : null}
       </article>
     );
   }
 
-  /* No picture and no icon: a typographic tile on the dark ground. */
-  if (!item.icon) {
-    const ink = ground["off-black"];
+  /* Image with text: the title sits on the photograph, over a scrim that keeps it readable. */
+  if (item.kind === "image-text" && item.imageUrl) {
     return (
-      <article className={`${shell} ${ink.fill} transition-colors hover:border-yellow`}>
-        <div className="absolute top-0 left-0 right-0 h-1 bg-yellow" />
+      <article className="relative h-full overflow-hidden border border-silver bg-silver">
+        <Image
+          src={item.imageUrl}
+          alt={item.imageAlt || item.title || ""}
+          fill
+          sizes="(min-width: 768px) 46rem, 82vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
+        <div className="relative flex h-full flex-col p-6 sm:p-7 md:p-8">
+          {item.title ? <h3 className="type-h3 max-w-md text-white">{item.title}</h3> : null}
+          {item.text ? <p className="mt-3 max-w-md type-body text-white/80">{item.text}</p> : null}
+          <Link item={item} className="text-white" />
+        </div>
+      </article>
+    );
+  }
+
+  const ink = backgrounds[item.background || "light-grey"];
+  const linkInk = ink.dark ? "text-white" : "text-black";
+
+  /* Text on a colour or gradient. */
+  if (item.kind === "text" || !item.icon) {
+    return (
+      <article className={`${shell} ${ink.fill} transition-colors hover:border-black`}>
         <div>
-          <span className="inline-block border border-white/15 bg-white/5 px-2.5 py-1 type-eyebrow text-yellow">
-            Feature
-          </span>
-          <h3 className={`mt-6 type-h3 ${ink.title}`}>{item.title}</h3>
+          <h3 className={`type-h3 ${ink.title}`}>{item.title}</h3>
           {item.text ? <p className={`mt-3 type-body ${ink.body}`}>{item.text}</p> : null}
         </div>
-        <Link item={item} className="text-white" />
+        <Link item={item} className={linkInk} />
       </article>
     );
   }
 
-  /* An icon tile. The ground colour fills the whole tile. */
-  const ink = ground[item.containerBg || "light-grey"];
-  const dark = item.containerBg === "off-black";
+  /* Icon on a colour or gradient, with text. A short card leads with the icon; a tall one sets it at the foot. */
   const icon = (
     <span
-      className={`inline-flex items-center justify-center border ${ink.rule} ${dark ? "bg-white/10" : "bg-white/70"} ${
+      className={`inline-flex items-center justify-center border ${ink.rule} ${ink.dark ? "bg-white/10" : "bg-white/70"} ${
         tall ? "p-4" : "p-2.5"
       }`}
     >
       <FeatureIcon
         type={item.icon}
-        className={`${tall ? "h-10 w-10" : "h-7 w-7"} ${dark ? "text-yellow" : "text-black"}`}
+        className={`${tall ? "h-10 w-10" : "h-7 w-7"} ${ink.dark ? "text-yellow" : "text-black"}`}
       />
     </span>
   );
 
-  /*
-    A short tile leads with the icon, then the title. A tall tile has room to lead
-    with the words and set the icon at the foot, which keeps the height from reading
-    as empty space.
-  */
   return (
     <article className={`${shell} ${ink.fill} transition-colors hover:border-black`}>
       <div>
@@ -115,7 +148,7 @@ export function FeatureTile({ item }: { item: FeatureTileItem }) {
       </div>
       <div>
         {tall ? icon : null}
-        <Link item={item} className={dark ? "text-white" : "text-black"} />
+        <Link item={item} className={linkInk} />
       </div>
     </article>
   );

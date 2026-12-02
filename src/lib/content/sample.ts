@@ -1,3 +1,4 @@
+import type { FeatureTileItem } from "@/components/site/feature-tile";
 import type { Shot } from "@/lib/imagery";
 import { articleShots, collectionShot, grinderColours, grinderMedia, pageShots } from "@/lib/imagery";
 import type {
@@ -116,8 +117,39 @@ export const sampleGroups: Group[] = [
   },
 ];
 
+/**
+ * SAMPLE feature cards, so a model page renders without Sanity. Real cards are written
+ * per grinder in Studio. These show all three variants: image, icon and text only.
+ */
+const sampleFeatures: FeatureTileItem[] = [
+  { _key: "sample-image", kind: "image", imageUrl: pageShots.homeHero.src, imageAlt: pageShots.homeHero.alt },
+  {
+    _key: "sample-image-text",
+    kind: "image-text",
+    title: "Sample image with text",
+    text: "SAMPLE. A photograph with a title and a short piece over it.",
+    imageUrl: pageShots.homeHero.src,
+    imageAlt: pageShots.homeHero.alt,
+  },
+  {
+    _key: "sample-icon",
+    kind: "icon-text",
+    title: "Sample icon card",
+    text: "SAMPLE. An icon on a colour, with a title and a short piece.",
+    icon: "burrs",
+    background: "sand",
+  },
+  {
+    _key: "sample-text",
+    kind: "text",
+    title: "Sample text card",
+    text: "SAMPLE. A title and a short piece on a gradient.",
+    background: "dark-gradient",
+  },
+];
+
 function makeGrinder(
-  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "gallery" | "colours" | "motorPowerW" | "logoUrl"> & {
+  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "gallery" | "colours" | "features" | "motorPowerW" | "logoUrl"> & {
     logoUrl?: string | null;
   },
 ): Grinder {
@@ -127,6 +159,7 @@ function makeGrinder(
     motorPowerW: input.specs.motorPowerW,
     gallery: [],
     colours: [],
+    features: sampleFeatures,
     relatedGrinders: [],
     relatedArticles: [],
   };

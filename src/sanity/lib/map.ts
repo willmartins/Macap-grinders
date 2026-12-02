@@ -35,6 +35,7 @@ import type {
   Topic,
 } from "@/lib/content/types";
 import type { FeatureCardItem, FeatureGround, FeatureIconName } from "@/components/site/feature-card";
+import type { FeatureBackground, FeatureKind, FeatureTileItem } from "@/components/site/feature-tile";
 import { safeHref } from "@/lib/security";
 import { imageUrl } from "@/sanity/lib/image";
 
@@ -240,6 +241,7 @@ function mapDetail(value: unknown): Grinder | null {
     logoUrl: logoUrl(value.logoUrl),
     gallery: mapGallery(value.gallery),
     colours: mapColours(value.colours),
+    features: mapGrinderFeatures(value.features),
     specs: mapSpecs(value.specs, value.extraSpecs),
     faqs: mapFaqs(value.faqs),
     relatedGrinders: mapCards(value.relatedGrinders),
@@ -387,6 +389,54 @@ function mapRangeFeatures(value: unknown): FeatureCardItem[] {
         containerBg: featureGrounds.has(ground) ? ground : null,
         buttonLabel: href && label ? label : null,
         buttonHref: href && label ? href : null,
+      },
+    ];
+  });
+}
+
+const featureKinds = new Set<FeatureKind>(["image", "image-text", "icon-text", "text"]);
+const featureBackgrounds = new Set<FeatureBackground>([
+  "light-grey",
+  "sand",
+  "dark-sand",
+  "silver",
+  "yellow",
+  "off-black",
+  "sand-gradient",
+  "grey-gradient",
+  "yellow-gradient",
+  "dark-gradient",
+]);
+
+/** Curated cards for the Features row. A card missing what its kind needs is left out. */
+function mapGrinderFeatures(value: unknown): FeatureTileItem[] {
+  return list(value).flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const kind = logic(item.kind) as FeatureKind;
+    if (!featureKinds.has(kind)) return [];
+    const title = display(item.title).trim();
+    const text = display(item.text).trim();
+    const image = picture(item.image, 1200);
+    const icon = logic(item.icon) as FeatureIconName;
+    const background = logic(item.background) as FeatureBackground;
+    const href = safeHref(logic(item.linkHref));
+    const label = display(item.linkLabel).trim();
+    const withImage = kind === "image" || kind === "image-text";
+    if (withImage && !image.url) return [];
+    if (!withImage && !title) return [];
+    if (kind === "icon-text" && !featureIcons.has(icon)) return [];
+    return [
+      {
+        _key: logic(item._key) || title || image.url || kind,
+        kind,
+        title: kind === "image" ? "" : title,
+        text: kind === "image" ? "" : text,
+        imageUrl: withImage ? image.url : null,
+        imageAlt: withImage ? image.alt || title : "",
+        icon: kind === "icon-text" ? icon : null,
+        background: withImage ? null : featureBackgrounds.has(background) ? background : "light-grey",
+        buttonLabel: kind !== "image" && href && label ? label : null,
+        buttonHref: kind !== "image" && href && label ? href : null,
       },
     ];
   });
