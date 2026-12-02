@@ -71,6 +71,7 @@ export function GrinderModel({
           alt={grinder.imageAlt || grinder.name}
           eyebrow={eyebrow}
           title={grinder.name}
+          logoUrl={grinder.logoUrl}
           text={positionLine(grinder.answerFirst, grinder.name)}
           figures={figures}
           crumbs={crumbs}

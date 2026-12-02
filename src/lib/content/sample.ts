@@ -116,9 +116,12 @@ export const sampleGroups: Group[] = [
 ];
 
 function makeGrinder(
-  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "gallery" | "colours" | "motorPowerW">,
+  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "gallery" | "colours" | "motorPowerW" | "logoUrl"> & {
+    logoUrl?: string | null;
+  },
 ): Grinder {
   return {
+    logoUrl: null,
     ...input,
     motorPowerW: input.specs.motorPowerW,
     gallery: [],
@@ -917,6 +920,7 @@ export function sampleRange(slug: string): Range | null {
   return {
     ...card,
     answerFirst: rangeIntros[slug] || card.summary,
+    logoUrl: null,
     story: [],
     detail: detailFor(slug),
     features: [],

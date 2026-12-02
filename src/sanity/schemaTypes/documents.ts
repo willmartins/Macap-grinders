@@ -390,6 +390,14 @@ export const grinderGroup = defineType({
       "The picture at the top of the range page and on its card. If empty, the first model's photograph is used.",
     ),
     defineField({
+      name: "logo",
+      title: "Logo",
+      type: "image",
+      description:
+        "The range's own wordmark, as an SVG. It is drawn in place of the typeset title at the top of the page. The name stays in the heading for search and for a screen reader, so this image needs no alt text. Leave it empty to keep the typeset title.",
+      options: { hotspot: false },
+    }),
+    defineField({
       name: "story",
       title: "About the range",
       type: "blockContent",
@@ -575,6 +583,15 @@ export const grinder = defineType({
       validation: (rule) => rule.required(),
     }),
     imageWithAlt("heroImage", "Main image", "The photograph at the top of the model page.", "media"),
+    defineField({
+      name: "logo",
+      title: "Logo",
+      type: "image",
+      description:
+        "The model's own wordmark, as an SVG. It is drawn in place of the typeset title at the top of the page. The name stays in the heading for search and for a screen reader, so this image needs no alt text. Leave it empty to keep the typeset title.",
+      options: { hotspot: false },
+      group: "media",
+    }),
     defineField({
       name: "gallery",
       title: "Gallery",

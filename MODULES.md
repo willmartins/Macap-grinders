@@ -51,6 +51,12 @@ Old addresses redirect in `src/proxy.ts`: `/home-grinders`, `/professional`, `/c
 
 Primary navigation: Home grinders, Professional grinders, then Knowledge and About, then the Contact button. The logo links to `/`.
 
+## Model and range logos
+
+A range or a model can carry its own wordmark in a `logo` field. When it is set, the hero draws the wordmark in place of the typeset title. The heading stays one `h1` with the name as its text, so search and a screen reader still read the name, and the image is decorative with an empty `alt`. Without a logo the typeset title is drawn as before.
+
+The wordmarks are SVG. Sanity does not transform an SVG, so they are served straight from the asset URL with a plain `img`, not `next/image`. They are one near-black colour, so on the model hero's dark ground the mark is drawn white with `brightness-0 invert`. The range header is white, and the mark is drawn as it is.
+
 ## Studio
 
 The Studio is at `/studio`, configured in `sanity.config.ts`. Its left-hand list is built in `src/sanity/structure.ts`. Every document type is placed there by hand, and the catch-all at the end of the list adds anything that is not. A type named twice breaks the whole structure, so `placedTypes` holds the ones already placed.

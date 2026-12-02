@@ -74,6 +74,7 @@ const detailGrinder = `{
   "grindType": specs.grindType,
   "imageAlt": heroImage.alt,
   "heroImage": heroImage${sanityImage},
+  "logoUrl": logo.asset->url,
   specs${specs},
   extraSpecs[]{ _key, label, value },
   faqs[]{ _key, question, answer }
@@ -262,6 +263,7 @@ export const RANGE_QUERY = defineQuery(`*[_type == "grinderGroup" && slug.curren
   "fallback": *[_type == "grinder" && language == "en-GB" && group._ref == ^._id && status != "discontinued" && defined(heroImage.asset)]|order(name asc)[0]{
     "imageAlt": heroImage.alt, "image": heroImage${sanityImage}
   },
+  "logoUrl": logo.asset->url,
   story,
   detail{
     title,

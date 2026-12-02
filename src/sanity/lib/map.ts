@@ -186,6 +186,12 @@ function picture(value: unknown, width: number): { url: string | null; alt: stri
   };
 }
 
+/** A wordmark served straight from the asset URL. Sanity does not transform an SVG. */
+function logoUrl(value: unknown): string | null {
+  const url = logic(value);
+  return url.startsWith("https://cdn.sanity.io/") ? url : null;
+}
+
 export function mapCard(value: unknown): GrinderCard | null {
   if (!isRecord(value)) return null;
   const slug = logic(value.slug);
@@ -230,6 +236,7 @@ function mapDetail(value: unknown): Grinder | null {
     imageAlt: image.alt || card.imageAlt,
     imageLqip: image.lqip || card.imageLqip,
     answerFirst: display(value.answerFirst),
+    logoUrl: logoUrl(value.logoUrl),
     gallery: mapGallery(value.gallery),
     colours: mapColours(value.colours),
     specs: mapSpecs(value.specs, value.extraSpecs),
@@ -395,6 +402,7 @@ export function mapRange(value: unknown): Range | null {
   return {
     ...card,
     answerFirst: display(value.answerFirst),
+    logoUrl: logoUrl(value.logoUrl),
     story: richText(value.story),
     detail: mapRangeDetail(value.detail),
     features: mapRangeFeatures(value.features),

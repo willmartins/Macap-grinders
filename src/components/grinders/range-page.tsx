@@ -65,7 +65,21 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
                   "Range"
                 )}
               </p>
-              <h1 className="type-h1 mt-3 max-w-xl text-black">{range.name}</h1>
+              <h1 className="type-h1 mt-3 max-w-xl text-black">
+                {range.logoUrl ? (
+                  <>
+                    {/*
+                      The wordmark stands in for the typeset title. The name stays in the
+                      heading as text, so search and a screen reader still read it.
+                    */}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a wordmark is a vector. Sanity does not transform an SVG, so next/image would only build a srcset for a file that does not need one. */}
+                    <img src={range.logoUrl} alt="" className="block h-[0.82em] w-auto max-w-full" />
+                    <span className="sr-only">{range.name}</span>
+                  </>
+                ) : (
+                  range.name
+                )}
+              </h1>
               {range.answerFirst || range.summary ? (
                 <p className="type-lead mt-5 max-w-xl text-grey">{range.answerFirst || range.summary}</p>
               ) : null}

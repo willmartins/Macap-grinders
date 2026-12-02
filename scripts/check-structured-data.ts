@@ -81,6 +81,7 @@ const grinder = {
   relatedArticles: [],
   catalogueUrl: null,
   catalogueLabel: null,
+  logoUrl: null,
   seo: { title: "", description: "", noIndex: false, canonical: null, imageUrl: null },
 } satisfies Grinder;
 

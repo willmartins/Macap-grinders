@@ -8,6 +8,7 @@ export function ProductHero({
   alt,
   eyebrow,
   title,
+  logoUrl = null,
   text,
   children,
   preload = true,
@@ -19,6 +20,8 @@ export function ProductHero({
   alt: string;
   eyebrow?: string;
   title: string;
+  /** The model's own wordmark. It stands in for the typeset title, and the name stays in the heading. */
+  logoUrl?: string | null;
   text?: string;
   children?: ReactNode;
   preload?: boolean;
@@ -139,7 +142,29 @@ export function ProductHero({
         <div className="contents wide:relative wide:z-10 wide:mt-auto wide:flex wide:w-full wide:flex-col wide:justify-end">
           <div className="relative z-20 col-start-1 row-start-3 px-[var(--frame-inset)] pb-3 wide:z-auto wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:px-0 wide:pb-0">
             <h1 className="type-display text-white drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80 wide:drop-shadow-none">
-              {title}
+              {logoUrl ? (
+                <>
+                  {/*
+                    The wordmark stands in for the typeset title. The name stays in the
+                    heading as text, so search and a screen reader still read it, and the
+                    image is decorative.
+                  */}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a wordmark is a vector. Sanity does not transform an SVG, so next/image would only build a srcset for a file that does not need one. */}
+                  <img
+                    src={logoUrl}
+                    alt=""
+                    /*
+                      The wordmarks are one near-black colour, and this ground is dark,
+                      so the mark is drawn white. brightness(0) flattens it to black
+                      first, so any tone in the file ends up the same white.
+                    */
+                    className="block h-[0.82em] w-auto max-w-full brightness-0 invert drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80 wide:drop-shadow-none"
+                  />
+                  <span className="sr-only">{title}</span>
+                </>
+              ) : (
+                title
+              )}
             </h1>
             {text ? (
               <p className="mt-2 type-body text-white/85 line-clamp-2 drop-shadow-[0_1px_8px_var(--tw-drop-shadow-color)] drop-shadow-black/70 wide:hidden">

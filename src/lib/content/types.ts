@@ -118,6 +118,8 @@ export type GrinderColour = {
 
 export type Grinder = GrinderCard & {
   answerFirst: string;
+  /** The model's own wordmark, drawn in place of the typeset title. */
+  logoUrl: string | null;
   gallery: GalleryImage[];
   colours: GrinderColour[];
   specs: Specs;
@@ -175,6 +177,8 @@ export type RangeDetail = {
 
 export type Range = RangeCard & {
   answerFirst: string;
+  /** The range's own wordmark, drawn in place of the typeset title. */
+  logoUrl: string | null;
   story: RichText;
   detail: RangeDetail | null;
   features: FeatureCardItem[];
