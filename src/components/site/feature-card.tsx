@@ -5,9 +5,10 @@ import { TextLink } from "@/components/site/text-link";
 export type FeatureIconName = "burrs" | "motor" | "dial" | "screen" | "scale" | "cooling";
 
 /** Named grounds for the icon card. See /design-system. */
-export type FeatureGround = "light-grey" | "sand" | "dark-sand" | "silver" | "off-black";
+export type FeatureGround = "white" | "light-grey" | "sand" | "dark-sand" | "silver" | "off-black";
 
 const groundClass: Record<FeatureGround, string> = {
+  white: "bg-white",
   "light-grey": "bg-light-grey",
   sand: "bg-sand",
   "dark-sand": "bg-dark-sand",
@@ -28,11 +29,17 @@ export type FeatureCardItem = {
   buttonHref?: string | null;
 };
 
-export function FeatureIcon({ type }: { type: FeatureIconName }) {
+export function FeatureIcon({
+  type,
+  className = "h-10 w-10 text-black",
+}: {
+  type: FeatureIconName;
+  className?: string;
+}) {
   switch (type) {
     case "burrs":
       return (
-        <svg className="h-10 w-10 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <circle cx="12" cy="12" r="9" />
           <circle cx="12" cy="12" r="4" />
           <path d="M12 3v5M12 16v5M3 12h5M16 12h5" />
@@ -40,33 +47,33 @@ export function FeatureIcon({ type }: { type: FeatureIconName }) {
       );
     case "motor":
       return (
-        <svg className="h-10 w-10 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path d="M13 10V3L4 14h7v7l9-11h-7z" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "dial":
       return (
-        <svg className="h-10 w-10 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7v5l3 3M8 12a4 4 0 018 0" strokeLinecap="round" />
         </svg>
       );
     case "screen":
       return (
-        <svg className="h-10 w-10 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <rect x="2" y="3" width="20" height="14" rx="2" />
           <path d="M8 21h8M12 17v4" strokeLinecap="round" />
         </svg>
       );
     case "scale":
       return (
-        <svg className="h-10 w-10 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path d="M12 3v18M6 8l6-3 6 3M6 8l-3 6h6L6 8zM18 8l-3 6h6l-3-6z" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "cooling":
       return (
-        <svg className="h-10 w-10 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" strokeLinecap="round" />
         </svg>
       );
