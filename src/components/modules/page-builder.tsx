@@ -8,6 +8,7 @@ import { FeaturedGrinder } from "@/components/grinders/featured-grinder";
 import { CompareTable, SpecTable } from "@/components/grinders/spec-table";
 import { ArticleGrid } from "@/components/knowledge/article-card";
 import { BleedHero, SplitHero } from "@/components/site/bleed-hero";
+import { ImmersiveBand } from "@/components/site/immersive-band";
 import { PhotoSlot } from "@/components/site/photo-slot";
 import { RichTextBody } from "@/components/site/rich-text";
 import { SectionHeader } from "@/components/site/section-header";
@@ -17,7 +18,7 @@ import { explainDifferences } from "@/lib/compare";
 import type { CollectionCard, GrinderCard, RangeCard, Section } from "@/lib/content/types";
 import { collectionShot, focusFor, pageShots } from "@/lib/imagery";
 import { audiencePages, collectionPath } from "@/lib/paths";
-import { safeHref } from "@/lib/security";
+import { safeHref, telHref } from "@/lib/security";
 
 /**
  * Data a section takes from its page rather than from its own fields:
@@ -27,6 +28,8 @@ export type PageBuilderContext = {
   ranges?: RangeCard[];
   collections?: CollectionCard[];
   grinders?: GrinderCard[];
+  /** Company details for the contact block. */
+  contact?: { email: string; phone: string; address: string };
 };
 
 export function youtubeId(url: string): string | null {
@@ -220,6 +223,10 @@ export function PageBuilder({
               />
             </section>
           );
+        }
+
+        if (section._type === "immersiveBand") {
+          return <ImmersiveBand key={section._key} id={section._key} band={section} />;
         }
 
         if (section._type === "imageText") {
@@ -498,12 +505,43 @@ export function PageBuilder({
               ) : null}
 
               {section._type === "contactBlock" ? (
-                <div className="grid gap-12 md:grid-cols-2">
-                  <div>
-                    <h2 className="type-h2 text-black">{section.heading}</h2>
-                    {section.text ? <p className="type-lead mt-5 max-w-md text-grey">{section.text}</p> : null}
+                <div className="contact-layout">
+                  <aside className="contact-aside">
+                    <p className="type-eyebrow text-yellow">Get in touch</p>
+                    <h2 className="type-h2 mt-3 text-white">{section.heading}</h2>
+                    {section.text ? <p className="type-lead mt-4 max-w-md text-white/75">{section.text}</p> : null}
+                    {context?.contact ? (
+                      <address className="contact-details">
+                        <dl>
+                          <dt className="type-eyebrow">Email</dt>
+                          <dd>
+                            <TextLink href={`mailto:${context.contact.email}`} className="link-underline">
+                              {context.contact.email}
+                            </TextLink>
+                          </dd>
+                          <dt className="type-eyebrow">Phone</dt>
+                          <dd>
+                            <TextLink href={telHref(context.contact.phone)} className="link-underline">
+                              {context.contact.phone}
+                            </TextLink>
+                          </dd>
+                          <dt className="type-eyebrow">Address</dt>
+                          <dd>{context.contact.address}</dd>
+                        </dl>
+                      </address>
+                    ) : null}
+                    <div className="contact-steps">
+                      <h3 className="type-eyebrow">What happens next</h3>
+                      <ol>
+                        <li>You send the form. It takes a minute.</li>
+                        <li>You get a confirmation by email.</li>
+                        <li>Macap replies by email. If we have a partner in your country, they see your message too, unless you ask us not to share it.</li>
+                      </ol>
+                    </div>
+                  </aside>
+                  <div className="contact-panel">
+                    <ContactForm />
                   </div>
-                  <ContactForm />
                 </div>
               ) : null}
             </div>

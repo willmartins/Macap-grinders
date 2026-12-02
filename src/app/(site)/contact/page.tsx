@@ -3,9 +3,10 @@ import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { EnquiryGrinderProvider } from "@/components/contact/enquiry-context";
 import { ContentPage } from "@/components/site/content-page";
+import type { PageDocument } from "@/lib/content/types";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
-import { loadContact, loadGrinder } from "@/sanity/lib/load";
+import { loadContact, loadGrinder, loadShell } from "@/sanity/lib/load";
 
 export async function generateMetadata() {
   const page = await loadContact("published");
@@ -18,6 +19,11 @@ export async function generateMetadata() {
   });
 }
 
+/** The title stands alone. The intro stays in the metadata description. */
+function titleOnly(page: PageDocument): PageDocument {
+  return { ...page, introduction: "" };
+}
+
 async function ContactContent({
   searchParams,
 }: {
@@ -26,8 +32,9 @@ async function ContactContent({
   const search = await searchParams;
   const slug = typeof search.grinder === "string" ? search.grinder : "";
   const perspective = await draftPerspective();
-  const [page, loaded] = await Promise.all([
+  const [page, shell, loaded] = await Promise.all([
     loadContact(perspective),
+    loadShell(perspective),
     slug ? loadGrinder(slug, perspective) : Promise.resolve(null),
   ]);
   const hasForm = page.sections.some((section) => section._type === "contactBlock");
@@ -41,7 +48,12 @@ async function ContactContent({
     : null;
   return (
     <EnquiryGrinderProvider grinder={grinder}>
-      <ContentPage page={page} />
+      <ContentPage
+        page={titleOnly(page)}
+        context={{
+          contact: { email: shell.settings.email, phone: shell.settings.phone, address: shell.settings.address },
+        }}
+      />
       {hasForm ? null : (
         <div className="section">
           <div className="frame">

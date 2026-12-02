@@ -75,9 +75,6 @@ export default function DistributorsPage() {
     <article>
       <header className="section-tight border-b border-silver">
         <div className="frame">
-          <div className="mb-6">
-            <Breadcrumbs bare items={[{ name: "Distributors", path: "/distributors" }]} />
-          </div>
           <div className="grid items-center gap-[var(--gap-block)] md:grid-cols-2">
             <div>
               <p className="type-eyebrow text-grey">Distributors</p>
@@ -110,6 +107,7 @@ export default function DistributorsPage() {
           </Suspense>
         </div>
       </section>
+      <Breadcrumbs items={[{ name: "Distributors", path: "/distributors" }]} />
     </article>
   );
 }

@@ -42,7 +42,6 @@ async function LegalContent({ params }: { params: Promise<{ slug: string }> }) {
   const placeholder = sample || bodyText(page).includes("PLACEHOLDER");
   return (
     <article>
-      <Breadcrumbs items={[{ name: page.title, path: `/legal/${page.slug}` }]} />
       <header className="section-tight border-b border-silver">
         <div className="frame">
           <h1 className="type-h1 max-w-4xl text-black">{page.title}</h1>
@@ -66,6 +65,7 @@ async function LegalContent({ params }: { params: Promise<{ slug: string }> }) {
           </p>
         </div>
       </div>
+      <Breadcrumbs items={[{ name: page.title, path: `/legal/${page.slug}` }]} />
     </article>
   );
 }

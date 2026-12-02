@@ -559,6 +559,96 @@ export const featuredGrinder = defineType({
 });
 
 /**
+ * A full-width photograph that darkens into black, a centred statement, then a swipeable
+ * row of photo cards over the black.
+ */
+export const immersiveBand = defineType({
+  name: "immersiveBand",
+  title: "Photo band",
+  type: "object",
+  icon: ImageIcon,
+  description: "A wide photograph that fades to black, a short statement, then a row of photo cards.",
+  fields: [
+    defineField({ name: "eyebrow", title: "Eyebrow", type: "string" }),
+    defineField({ name: "heading", title: "Heading", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "text", title: "Text", type: "text", rows: 3, description: "One or two short sentences." }),
+    defineField({
+      name: "image",
+      title: "Photograph",
+      type: "image",
+      options: { hotspot: true },
+      description: "Wide and landscape. The lower part fades to black, so keep the subject in the top two thirds.",
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alt text",
+          type: "string",
+          validation: (rule) =>
+            rule.custom((alt, context) => {
+              const parent = context.parent as { asset?: unknown } | undefined;
+              return parent?.asset && !alt ? "Alt text is required." : true;
+            }),
+        }),
+      ],
+      validation: (rule) => rule.required(),
+    }),
+    defineField({ name: "link", title: "Button", type: "link", description: "Optional." }),
+    defineField({
+      name: "cards",
+      title: "Cards",
+      type: "array",
+      description: "Two to eight cards. Each is a photograph with a title and one line.",
+      validation: (rule) => rule.min(2).max(8),
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "bandCard",
+          title: "Card",
+          fields: [
+            defineField({ name: "title", title: "Title", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "text", title: "Text", type: "string", description: "One line. Optional." }),
+            defineField({
+              name: "image",
+              title: "Photograph",
+              type: "image",
+              options: { hotspot: true },
+              description: "Shown on its own, or as the first frame and fallback when there is a video.",
+              fields: [
+                defineField({
+                  name: "alt",
+                  title: "Alt text",
+                  type: "string",
+                  validation: (rule) => rule.required(),
+                }),
+              ],
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "video",
+              title: "Video",
+              type: "file",
+              options: { accept: "video/mp4,video/webm" },
+              description:
+                "Optional. A short silent loop, MP4 or WebM. It plays muted in the card. The photograph above shows first, and stays for visitors who prefer reduced motion.",
+            }),
+            defineField({
+              name: "href",
+              title: "Link",
+              type: "string",
+              description: "Optional. A page on the site, such as /grinders. Leave empty for a card that does not link.",
+            }),
+          ],
+          preview: {
+            select: { title: "title", subtitle: "text", media: "image" },
+          },
+        }),
+      ],
+    }),
+  ],
+  preview: previewText("Photo band"),
+});
+
+/**
  * Two columns: a drawn map of where Macap sells, and the way to a distributor.
  * The map is a graphic, not a plotted list, so it shows no coverage Macap cannot back up.
  */
@@ -584,6 +674,7 @@ export const pageBuilderMembers = [
   defineArrayMember({ type: "collectionCarousel" }),
   defineArrayMember({ type: "featureList" }),
   defineArrayMember({ type: "featuredGrinder" }),
+  defineArrayMember({ type: "immersiveBand" }),
   defineArrayMember({ type: "distributorLocator" }),
   defineArrayMember({ type: "specTable" }),
   defineArrayMember({ type: "comparisonTable" }),
@@ -643,6 +734,7 @@ export const blockTypes = [
   collectionCarousel,
   featureList,
   featuredGrinder,
+  immersiveBand,
   distributorLocator,
   specTable,
   comparisonTable,

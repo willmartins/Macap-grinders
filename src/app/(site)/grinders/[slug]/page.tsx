@@ -130,11 +130,9 @@ async function CollectionContent({ slug }: { slug: string }) {
           title={collection.name}
           text={collection.answerFirst || collection.summary}
           short
-          crumbs={<Breadcrumbs bare items={crumbs} />}
         />
       ) : (
         <>
-          <Breadcrumbs items={crumbs} />
           <header className="section-tight border-b border-silver">
             <div className="frame">
               <h1 className="type-h1 text-black">{collection.name}</h1>
@@ -145,6 +143,7 @@ async function CollectionContent({ slug }: { slug: string }) {
       )}
       {sample ? <SampleNote className="section-tight" /> : null}
       <PageBuilder sections={sections} context={{ grinders: collection.grinders }} />
+      <Breadcrumbs items={crumbs} />
       <JsonLd
         data={collectionJsonLd({
           name: collection.name,

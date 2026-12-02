@@ -593,6 +593,10 @@ section[id],
   background: var(--white);
   color: inherit;
   text-decoration: none;
+  transition:
+    border-color 220ms ease,
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 280ms ease;
 }
 
 .machine-plinth {
@@ -600,7 +604,7 @@ section[id],
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  margin: 0.7rem 0.7rem 0;
+  margin: 1.1rem 1.1rem 0;
   overflow: hidden;
   background: var(--silver);
 }
@@ -608,7 +612,8 @@ section[id],
 .machine-shot {
   position: absolute;
   inset: 9%;
-  transition: transform 220ms ease;
+  /* Slow, so the zoom drifts for as long as the pointer stays on the card. */
+  transition: transform 900ms cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
 
@@ -617,7 +622,7 @@ section[id],
   flex: 1 1 auto;
   flex-direction: column;
   gap: 0.45rem;
-  padding: 0.95rem 1rem 1rem;
+  padding: 1.25rem 1.25rem 1.4rem;
 }
 
 /* Heading 3 on the type scale. */
@@ -756,6 +761,111 @@ section[id],
 .form-error {
   color: var(--black);
   font-size: var(--type-0);
+}
+
+.contact-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0;
+    align-items: stretch;
+  }
+}
+
+.contact-aside {
+  background: var(--off-black);
+  color: var(--white);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-top: 3px solid var(--yellow);
+}
+
+.contact-panel {
+  background: var(--white);
+  border: 1px solid var(--silver);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+  .contact-panel {
+    border-left: 0;
+    border-top: 3px solid var(--black);
+  }
+}
+
+.contact-details {
+  font-style: normal;
+}
+
+.contact-details dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 2.5rem 0 0;
+}
+
+.contact-details dt {
+  margin-top: 1.1rem;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.contact-details dt:first-child {
+  margin-top: 0;
+}
+
+.contact-details dd {
+  margin: 0;
+  font-size: var(--type-1);
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.contact-steps {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.contact-steps h3 {
+  color: rgb(255 255 255 / 0.55);
+}
+
+.contact-steps ol {
+  display: grid;
+  gap: 1rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.contact-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.contact-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--black);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.enquiry-sent {
+  display: grid;
+  gap: 0.75rem;
+  border-left: 2px solid var(--yellow);
+  padding: 0.5rem 0 0.5rem 1.25rem;
 }
 
 .partner-note {
@@ -991,23 +1101,18 @@ details:not([open]) > :not(summary) {
 
 /*
   The lifestyle band on a range page. Words over the photograph, as a grinder page opens,
-  but at a band's height rather than a full screen. It borrows the hero's media and scrim.
+  but at the full height of the screen. It borrows the hero's media and scrim.
 */
 .lifestyle-band {
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: end;
-  min-height: 30rem;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   background: #111111;
   color: #ffffff;
-}
-
-@media (min-width: 768px) {
-  .lifestyle-band {
-    min-height: min(42rem, 78svh);
-  }
 }
 
 /*
@@ -1126,6 +1231,11 @@ details:not([open]) > :not(summary) {
 
 .hero-actions {
   margin-top: 2rem;
+}
+
+.crumb-bar {
+  background: var(--light-grey);
+  padding-block: 0.75rem;
 }
 
 .hero-crumbs {
@@ -1256,6 +1366,20 @@ details:not([open]) > :not(summary) {
   border-bottom-color: transparent;
   background: transparent;
   color: #ffffff;
+}
+
+/* The divider between the audience pages and Knowledge. Grey on a solid header, light over the hero. */
+.nav-divider {
+  display: block;
+  width: 1px;
+  height: 1.25rem;
+  background: var(--grey);
+  opacity: 0.4;
+}
+
+.site-header[data-over-hero="true"][data-solid="false"] .nav-divider {
+  background: #ffffff;
+  opacity: 0.6;
 }
 
 .site-header[data-over-hero="true"][data-solid="false"] a:not(.btn),
@@ -1564,9 +1688,14 @@ body:has(.site-header[data-over-hero="true"]) main {
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .machine-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28);
+  }
+
   .machine-card:hover .machine-shot,
   .machine-card:focus-visible .machine-shot {
-    transform: scale(1.06);
+    transform: scale(1.03);
   }
 }
 
@@ -1842,4 +1971,341 @@ body:has(.site-header[data-over-hero="true"]) main {
   .machine-card:focus-visible .machine-shot {
     transform: none;
   }
+
+  .machine-card {
+    transition: border-color 220ms ease;
+  }
+
+  .machine-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* Model photographs. Each one is a button that opens the viewer. */
+.gallery-tile {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--silver);
+  background: var(--silver);
+  transition: border-color 220ms ease;
+}
+
+.gallery-tile-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: zoom-in;
+  background: transparent;
+}
+
+.gallery-tile-badge {
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gallery-tile:hover {
+  border-color: var(--black);
+}
+
+.gallery-tile-badge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--white);
+  color: var(--black);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.gallery-tile:hover .gallery-tile-badge,
+.gallery-tile:focus-visible .gallery-tile-badge {
+  opacity: 1;
+}
+
+.gallery-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+
+.gallery-arrow:hover:not(:disabled) {
+  background: var(--black);
+  color: var(--white);
+}
+
+.gallery-arrow:disabled {
+  border-color: var(--silver);
+  color: var(--silver);
+  cursor: default;
+}
+
+/* The viewer. The photograph is shown whole, never cropped. */
+.lightbox {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--off-black);
+  color: var(--white);
+}
+
+.lightbox::backdrop {
+  background: var(--off-black);
+}
+
+.lightbox-body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: 0.75rem var(--frame-inset) 1rem;
+  gap: 0.75rem;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lightbox-close {
+  min-height: 2.75rem;
+  padding: 0 0.15rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+.lightbox-stage {
+  position: relative;
+  min-height: 0;
+}
+
+.lightbox-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.lightbox .gallery-arrow {
+  border-color: var(--white);
+  background: transparent;
+  color: var(--white);
+}
+
+.lightbox .gallery-arrow:hover:not(:disabled) {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------------------------------------------------------------------------
+   Immersive band: a full-width photograph that darkens into black, a centred
+   statement, then a row of cards over the black.
+   --------------------------------------------------------------------------- */
+.immersive-band {
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  color: var(--white);
+  padding-bottom: var(--space-standard);
+}
+
+.immersive-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 85svh;
+}
+
+@media (min-width: 768px) {
+  .immersive-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The picture melts into the black ground. It is fully black by its lower edge. */
+.immersive-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0%,
+    rgb(0 0 0 / 0) 42%,
+    rgb(0 0 0 / 0.55) 68%,
+    rgb(0 0 0 / 0.92) 90%,
+    #000000 100%
+  );
+}
+
+.immersive-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: -3rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .immersive-copy {
+    margin-top: -6rem;
+  }
+}
+
+.immersive-controls {
+  display: none;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .immersive-controls {
+    display: flex;
+  }
+}
+
+.immersive-track {
+  margin-top: 3rem;
+}
+
+.immersive-row {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 var(--frame-inset);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.immersive-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .immersive-row {
+    gap: 1.25rem;
+  }
+}
+
+.immersive-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(80vw, 26rem);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+  scroll-margin-inline: var(--frame-inset);
+  overflow: hidden;
+  background: var(--off-black);
+}
+
+@media (min-width: 768px) {
+  .immersive-card {
+    width: min(44vw, 40rem);
+    aspect-ratio: 5 / 4;
+  }
+}
+
+.immersive-card-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: inherit;
+}
+
+.immersive-card-image {
+  object-fit: cover;
+}
+
+video.immersive-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.immersive-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0) 55%);
+}
+
+.immersive-card-copy {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .immersive-card-image {
+    transition: transform 900ms ease;
+  }
+
+  .immersive-card:hover .immersive-card-image {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .immersive-row {
+    scroll-behavior: auto;
+  }
+}
+
+.immersive-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.immersive-dots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.35);
+  transition: width 250ms ease, background-color 250ms ease;
+}
+
+.immersive-dots span[data-active="true"] {
+  width: 1.75rem;
+  background: var(--white);
+}
+
+.band-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  background: transparent;
+  color: var(--white);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.band-arrow:hover:not(:disabled) {
+  background: var(--white);
+  color: var(--black);
+}
+
+.band-arrow:disabled {
+  border-color: rgb(255 255 255 / 0.25);
+  color: rgb(255 255 255 / 0.3);
+  cursor: default;
 }

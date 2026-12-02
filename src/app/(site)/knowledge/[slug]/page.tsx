@@ -61,30 +61,9 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
           eyebrow={post.topicTitle || undefined}
           title={post.title}
           short
-          crumbs={
-            <Breadcrumbs
-              bare
-              items={[
-                { name: "Knowledge", path: "/knowledge" },
-                ...(post.topicSlug && post.topicTitle
-                  ? [{ name: post.topicTitle, path: `/knowledge/topic/${post.topicSlug}` }]
-                  : []),
-                { name: post.title, path: `/knowledge/${post.slug}` },
-              ]}
-            />
-          }
         />
       ) : (
         <>
-          <Breadcrumbs
-            items={[
-              { name: "Knowledge", path: "/knowledge" },
-              ...(post.topicSlug && post.topicTitle
-                ? [{ name: post.topicTitle, path: `/knowledge/topic/${post.topicSlug}` }]
-                : []),
-              { name: post.title, path: `/knowledge/${post.slug}` },
-            ]}
-          />
           <header className="pt-[var(--space-tight)]">
             <div className="frame">
               {post.topicTitle ? <p className="type-eyebrow mb-3 text-grey">{post.topicTitle}</p> : null}
@@ -189,6 +168,15 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
           }),
           faqJsonLd(post.faqs),
         ])}
+      />
+      <Breadcrumbs
+        items={[
+          { name: "Knowledge", path: "/knowledge" },
+          ...(post.topicSlug && post.topicTitle
+            ? [{ name: post.topicTitle, path: `/knowledge/topic/${post.topicSlug}` }]
+            : []),
+          { name: post.title, path: `/knowledge/${post.slug}` },
+        ]}
       />
     </article>
   );

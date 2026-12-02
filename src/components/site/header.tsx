@@ -122,9 +122,7 @@ export function Header({ links: _links }: { links?: LinkItem[] }) {
             ))}
           </div>
 
-          <span className="text-grey/40 font-light select-none text-base" aria-hidden="true">
-            |
-          </span>
+          <span className="nav-divider" aria-hidden="true" />
 
           <div className="flex items-center gap-6 xl:gap-8">
             {secondary.map((item) => (

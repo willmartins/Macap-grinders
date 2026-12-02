@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { ContentPage } from "@/components/site/content-page";
+import { homeBand } from "@/lib/content/home-band";
 import { buildMetadata } from "@/lib/metadata";
 import { defaultDescription } from "@/lib/site";
 import { draftPerspective } from "@/sanity/lib/draft";
@@ -20,7 +21,10 @@ export async function generateMetadata() {
 
 async function HomeContent() {
   const page = await loadHome(await draftPerspective());
-  return <ContentPage page={page} />;
+  // Sample band under the opening hero, until the page has a photo band of its own in Studio.
+  const sections = [...page.sections];
+  if (!sections.some((section) => section._type === "immersiveBand")) sections.splice(1, 0, homeBand);
+  return <ContentPage page={{ ...page, sections }} />;
 }
 
 export default function HomePage() {

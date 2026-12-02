@@ -38,12 +38,6 @@ async function TopicContent({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <article>
       {topics.sample || posts.sample ? <SampleNote className="section-tight" /> : null}
-      <Breadcrumbs
-        items={[
-          { name: "Knowledge", path: "/knowledge" },
-          { name: topic.title, path: `/knowledge/topic/${topic.slug}` },
-        ]}
-      />
       <header className="section-tight border-b border-silver">
         <div className="frame">
           <h1 className="type-h1 max-w-4xl text-black">{topic.title}</h1>
@@ -64,6 +58,12 @@ async function TopicContent({ params }: { params: Promise<{ slug: string }> }) {
           </p>
         </div>
       </div>
+      <Breadcrumbs
+        items={[
+          { name: "Knowledge", path: "/knowledge" },
+          { name: topic.title, path: `/knowledge/topic/${topic.slug}` },
+        ]}
+      />
     </article>
   );
 }

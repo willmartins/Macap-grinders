@@ -533,6 +533,40 @@ function mapSection(value: unknown): Section | null {
       link,
     };
   }
+  if (type === "immersiveBand") {
+    // The photograph is the point. Without it, or without cards, there is no band.
+    if (!image.url || !heading.trim()) return null;
+    const cards = list(value.cards).flatMap((item) => {
+      if (!isRecord(item)) return [];
+      const title = display(item.title).trim();
+      const card = picture(item.image, 1200);
+      if (!title || !card.url) return [];
+      const href = safeHref(logic(item.href));
+      return [
+        {
+          _key: logic(item._key) || title,
+          title,
+          text: display(item.text).trim() || undefined,
+          imageUrl: card.url,
+          imageAlt: card.alt,
+          videoUrl: logoUrl(item.videoUrl) || undefined,
+          href: href || undefined,
+        },
+      ];
+    });
+    if (cards.length < 2) return null;
+    return {
+      _key: key,
+      _type: "immersiveBand",
+      eyebrow: display(value.eyebrow) || undefined,
+      heading,
+      text: display(value.text) || undefined,
+      imageUrl: image.url,
+      imageAlt: image.alt,
+      link: mapLink(value.link) || undefined,
+      cards,
+    };
+  }
   if (type === "distributorLocator") {
     const link = mapLink(value.link);
     // Without a way through, the band is only a picture, so it is left out.

@@ -1218,18 +1218,6 @@ export const sampleHomePage: PageDocument = {
       ],
     },
     {
-      _key: "home-grinder",
-      _type: "featuredGrinder",
-      eyebrow: "Supra G Series",
-      heading: "The Supra 68 G Series.",
-      text:
-        "A commercial espresso grinder that doses to a set weight instead of a set time. The burr set of the Supra 68, with grind-by-weight dosing on top. Sample figures.",
-      grinder: supra68g,
-      // No Macap film yet. An editor adds the address in Studio and it appears here.
-      videoUrl: null,
-      link: { _key: "grinder-go", label: "See the Supra G Series", href: "/grinders/supra-g-series" },
-    },
-    {
       _key: "home-distributors",
       _type: "distributorLocator",
       heading: "Find your local distributor.",

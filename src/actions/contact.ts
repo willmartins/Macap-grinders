@@ -94,6 +94,7 @@ export async function submitContact(_previous: ContactState, formData: FormData)
   const macapText = [
     mailing,
     "",
+    `Name: ${data.name}`,
     `Role: ${roleLabel(data.role)}`,
     `Country: ${countryName(data.country)} (${data.country})`,
     `Grinder: ${grinderLine}`,
@@ -134,6 +135,7 @@ export async function submitContact(_previous: ContactState, formData: FormData)
     const partnerText = [
       "A Macap website enquiry has been shared with you.",
       "",
+      `Name: ${data.name}`,
       `Role: ${roleLabel(data.role)}`,
       `Country: ${countryName(data.country)} (${data.country})`,
       `Grinder: ${grinderLine}`,

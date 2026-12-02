@@ -46,7 +46,6 @@ async function CompareContent({
   return (
     <article>
       <TrackCompare models={grinders.map((grinder) => grinder.slug).join(",")} />
-      <Breadcrumbs items={[{ name: "Compare", path: "/compare" }]} />
       {sample ? <SampleNote className="section-tight" /> : null}
       <header className="section-tight border-b border-silver">
         <div className="frame">
@@ -127,6 +126,7 @@ async function CompareContent({
           )}
         </div>
       </section>
+      <Breadcrumbs items={[{ name: "Compare", path: "/compare" }]} />
     </article>
   );
 }

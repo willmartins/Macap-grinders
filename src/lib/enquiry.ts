@@ -30,6 +30,7 @@ export const enquirySchema = z.object({
   }),
   country: z.string().refine((code) => isCountryCode(code), "Choose your country."),
   message: z.string().trim().min(1, "Write a message.").max(4000),
+  name: z.string().trim().min(1, "Enter your name.").max(100),
   email: z.string().trim().email("Enter a valid email address.").max(120),
   phone: z
     .string()
@@ -69,6 +70,7 @@ export function readEnquiry(formData: FormData) {
     role: formData.get("role"),
     country: formData.get("country"),
     message: formData.get("message"),
+    name: formData.get("name"),
     email: formData.get("email"),
     phone: formData.get("phone") || "",
     mailingList: formData.get("mailingList") === "yes",

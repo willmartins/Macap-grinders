@@ -57,7 +57,6 @@ async function GrindersContent({
 
       {/* Two doors: the audience pages. */}
       <SplitHero
-        crumbs={<Breadcrumbs bare items={[{ name: "Grinders", path: "/grinders" }]} />}
         eyebrow={page.title}
         title="For the home or for the bar."
         homeImage={pageShots.homeSplit.src}
@@ -114,6 +113,7 @@ async function GrindersContent({
           ) : null}
         </div>
       </section>
+      <Breadcrumbs items={[{ name: "Grinders", path: "/grinders" }]} />
     </article>
   );
 }

@@ -52,17 +52,11 @@ export function GrinderModel({
   // they stay.
   const status = grinder.status === "new" ? "New" : grinder.status === "discontinued" ? "Discontinued" : "";
 
-  const crumbs = (
-    <Breadcrumbs
-      overlay
-      bare
-      items={[
-        { name: "Grinders", path: "/grinders" },
-        ...(grinder.groupSlug ? [{ name: grinder.groupName || grinder.groupSlug, path: rangePath(grinder.groupSlug) }] : []),
-        { name: grinder.name, path: grinderPath(grinder) },
-      ]}
-    />
-  );
+  const crumbs = [
+    { name: "Grinders", path: "/grinders" },
+    ...(grinder.groupSlug ? [{ name: grinder.groupName || grinder.groupSlug, path: rangePath(grinder.groupSlug) }] : []),
+    { name: grinder.name, path: grinderPath(grinder) },
+  ];
 
   return (
     <>
@@ -76,7 +70,6 @@ export function GrinderModel({
           logoUrl={grinder.logoUrl}
           text={positionLine(grinder.answerFirst, grinder.name)}
           figures={figures}
-          crumbs={crumbs}
           blur={grinder.imageLqip}
         >
           <Enquire
@@ -95,13 +88,6 @@ export function GrinderModel({
         </ProductHero>
       ) : (
         <header className="frame section-tight">
-          <Breadcrumbs
-            items={[
-              { name: "Grinders", path: "/grinders" },
-              ...(grinder.groupSlug ? [{ name: grinder.groupName || grinder.groupSlug, path: rangePath(grinder.groupSlug) }] : []),
-              { name: grinder.name, path: grinderPath(grinder) },
-            ]}
-          />
           {status ? <p className="type-eyebrow text-grey mt-4">{status}</p> : null}
           <h1 className="type-display text-black mt-4">{grinder.name}</h1>
           <p className="mt-6 max-w-xl type-lead">{positionLine(grinder.answerFirst, grinder.name)}</p>
@@ -172,6 +158,8 @@ export function GrinderModel({
 
       {/* 8. FINAL CTA SECTION: High-impact banner before the footer */}
       <FinalCtaSection grinder={grinder} />
+
+      <Breadcrumbs items={crumbs} />
     </>
   );
 }

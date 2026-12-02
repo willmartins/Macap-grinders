@@ -307,6 +307,19 @@ export type Section =
     }
   | {
       _key: string;
+      _type: "immersiveBand";
+      eyebrow?: string;
+      heading: string;
+      text?: string;
+      /** The full-width photograph that darkens into black. */
+      imageUrl: string;
+      imageAlt: string;
+      imageFocus?: string;
+      link?: LinkItem;
+      cards: { _key: string; title: string; text?: string; imageUrl: string; imageAlt: string; videoUrl?: string; href?: string }[];
+    }
+  | {
+      _key: string;
       _type: "distributorLocator";
       eyebrow?: string;
       heading: string;

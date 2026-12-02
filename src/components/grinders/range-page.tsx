@@ -54,8 +54,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
       {/* Header: a split chapter. Text on the left, the range's picture running to the right edge. */}
       <header className="border-b border-silver bg-white">
         <div className="grid md:grid-cols-2">
-          <div className="flex flex-col justify-between gap-10 px-[var(--frame-inset)] pt-6 pb-10 md:pr-10 md:pb-14 md:pl-[var(--frame-inset)]">
-            <Breadcrumbs bare items={crumbs} />
+          <div className="flex flex-col justify-end gap-10 px-[var(--frame-inset)] pt-6 pb-10 md:pr-10 md:pb-14 md:pl-[var(--frame-inset)]">
             <div>
               <h1 className="type-h1 max-w-xl text-black">
                 {range.logoUrl ? (
@@ -80,18 +79,6 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
               {range.answerFirst || range.summary ? (
                 <p className="type-lead mt-5 max-w-xl text-grey">{range.answerFirst || range.summary}</p>
               ) : null}
-              <div className="mt-8 flex flex-wrap gap-3">
-                {current.length ? (
-                  <a href="#models" className="btn">
-                    See the models
-                  </a>
-                ) : null}
-                {compare ? (
-                  <a href={compare} className="btn btn-secondary">
-                    Compare
-                  </a>
-                ) : null}
-              </div>
             </div>
           </div>
           <div
@@ -282,6 +269,8 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
           </div>
         </section>
       ) : null}
+
+      <Breadcrumbs items={crumbs} />
     </>
   );
 }

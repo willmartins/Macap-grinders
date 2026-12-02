@@ -58,15 +58,19 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
 
   if (state.ok) {
     return (
-      <p role="status" className="type-lead text-black">
-        {state.message}
-      </p>
+      <div role="status" className="enquiry-sent">
+        <p className="type-h3 text-black">{state.message}</p>
+        <p className="type-body text-grey">
+          A confirmation is on its way to your inbox. If it does not arrive, check your spam folder.
+        </p>
+      </div>
     );
   }
 
   const roleError = errors.role;
   const countryError = errors.country;
   const messageError = errors.message;
+  const nameError = errors.name;
   const emailError = errors.email;
   const phoneError = errors.phone;
 
@@ -82,7 +86,7 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
           event.preventDefault();
           const fields = enquiryFieldErrors(parsed.error);
           setClientErrors(fields);
-          const order = ["role", "country", "message", "email", "phone"] as const;
+          const order = ["role", "country", "message", "name", "email", "phone"] as const;
           const first = order.find((key) => fields[key]);
           const target =
             first === "role"
@@ -191,6 +195,25 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
         ) : null}
       </label>
 
+      <label className="grid gap-2" htmlFor={`${base}-name`}>
+        <span className="type-eyebrow text-black">Your name</span>
+        <input
+          id={`${base}-name`}
+          name="name"
+          type="text"
+          className="field"
+          autoComplete="name"
+          required
+          aria-invalid={nameError ? true : undefined}
+          aria-describedby={nameError ? `${base}-name-error` : undefined}
+        />
+        {nameError ? (
+          <span id={`${base}-name-error`} className="form-error">
+            {nameError}
+          </span>
+        ) : null}
+      </label>
+
       <label className="grid gap-2" htmlFor={`${base}-email`}>
         <span className="type-eyebrow text-black">Email address</span>
         <input
@@ -223,7 +246,7 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
           aria-describedby={phoneError ? `${base}-phone-hint ${base}-phone-error` : `${base}-phone-hint`}
         />
         <span id={`${base}-phone-hint`} className="type-body text-grey">
-          Optional. Include the country code if you are outside Italy.
+          Optional. Include the country code.
         </span>
         {phoneError ? (
           <span id={`${base}-phone-error`} className="form-error">
