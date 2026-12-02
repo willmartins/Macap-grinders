@@ -10,14 +10,8 @@ import { collectionPath, rangePath } from "@/lib/paths";
  * so a range, a collection and a model read as one family. Each card is one link.
  */
 
-function modelCount(count: number): string {
-  return count === 1 ? "1 model" : `${count} models`;
-}
-
 export function RangeCardView({ range }: { range: RangeCard }) {
-  const accessible = [range.name, range.summary, range.modelCount ? modelCount(range.modelCount) : "", "View range"]
-    .filter(Boolean)
-    .join(", ");
+  const accessible = [range.name, range.summary, "View range"].filter(Boolean).join(", ");
   return (
     <a className="machine-card" href={rangePath(range.slug)} aria-label={accessible}>
       <div className="machine-plinth machine-plinth-wide">
@@ -40,7 +34,6 @@ export function RangeCardView({ range }: { range: RangeCard }) {
         <h3 className="machine-name">{range.name}</h3>
         {range.summary ? <p className="type-body text-grey">{range.summary}</p> : null}
         <div className="machine-end">
-          <p className="type-eyebrow text-grey">{range.modelCount ? modelCount(range.modelCount) : ""}</p>
           <p className="machine-go">
             <ArrowText>View range</ArrowText>
           </p>
