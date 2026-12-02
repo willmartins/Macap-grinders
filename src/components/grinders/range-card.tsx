@@ -30,7 +30,6 @@ export function RangeCardView({ range }: { range: RangeCard }) {
         )}
       </div>
       <div className="machine-foot">
-        <p className="type-eyebrow text-grey">Range</p>
         <h3 className="machine-name">{range.name}</h3>
         {range.summary ? <p className="type-body text-grey">{range.summary}</p> : null}
         <div className="machine-end">
@@ -66,7 +65,6 @@ export function CollectionCardView({ collection }: { collection: CollectionCard 
         )}
       </div>
       <div className="machine-foot">
-        <p className="type-eyebrow text-grey">Collection</p>
         <h3 className="machine-name">{collection.name}</h3>
         {collection.summary ? <p className="type-body text-grey">{collection.summary}</p> : null}
         <div className="machine-end">

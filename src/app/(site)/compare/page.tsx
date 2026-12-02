@@ -71,8 +71,7 @@ async function CompareContent({
                       ratio="16/9"
                       sizes="(min-width: 768px) 30rem, 100vw"
                     />
-                    <p className="type-eyebrow mt-4 text-grey">{grinder.groupName || "Macap"}</p>
-                    <h2 className="type-h3 mt-2 text-black">
+                    <h2 className="type-h3 mt-4 text-black">
                       <TextLink href={grinderPath(grinder)} className="tap link-underline">
                         {grinder.name}
                       </TextLink>

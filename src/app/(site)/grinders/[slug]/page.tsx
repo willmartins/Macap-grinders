@@ -127,7 +127,6 @@ async function CollectionContent({ slug }: { slug: string }) {
         <BleedHero
           imageUrl={shot.src}
           alt={shot.alt}
-          eyebrow="Collection"
           title={collection.name}
           text={collection.answerFirst || collection.summary}
           short
@@ -138,8 +137,7 @@ async function CollectionContent({ slug }: { slug: string }) {
           <Breadcrumbs items={crumbs} />
           <header className="section-tight border-b border-silver">
             <div className="frame">
-              <p className="type-eyebrow text-grey">Collection</p>
-              <h1 className="type-h1 mt-3 text-black">{collection.name}</h1>
+              <h1 className="type-h1 text-black">{collection.name}</h1>
               <p className="type-lead mt-5 max-w-2xl text-grey">{collection.answerFirst || collection.summary}</p>
             </div>
           </header>

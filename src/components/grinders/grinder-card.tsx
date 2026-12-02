@@ -51,10 +51,11 @@ export function GrinderCardView({ grinder }: { grinder: GrinderCard }) {
         )}
       </div>
       <div className="machine-foot">
-        <p className="type-eyebrow text-grey">
-          <span>{line}</span>
-          {status ? <span className="ml-3">{status}</span> : null}
-        </p>
+        {/*
+          The status alone. The range name sat here and only competed with the model name.
+          The line is held even when there is no status, so names stay level across a row.
+        */}
+        <p className="type-eyebrow text-grey">{status || "\u00a0"}</p>
         <h3 className="machine-name">{grinder.name}</h3>
         <div className="machine-end">
           {specs.length ? (

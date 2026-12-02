@@ -47,8 +47,10 @@ export function GrinderModel({
 }) {
   const figures = performanceFigures(grinder);
   const relatedCompare = compareHref([grinder.slug, ...siblings.map((item) => item.slug)]);
+  // The range name is not an eyebrow here. The trail and the wordmark carry it, and above
+  // the model name it only competes with the name. New and Discontinued are a status, so
+  // they stay.
   const status = grinder.status === "new" ? "New" : grinder.status === "discontinued" ? "Discontinued" : "";
-  const eyebrow = [grinder.groupName, status].filter(Boolean).join(" • ");
 
   const crumbs = (
     <Breadcrumbs
@@ -69,7 +71,7 @@ export function GrinderModel({
         <ProductHero
           imageUrl={grinder.imageUrl}
           alt={grinder.imageAlt || grinder.name}
-          eyebrow={eyebrow}
+          eyebrow={status || undefined}
           title={grinder.name}
           logoUrl={grinder.logoUrl}
           text={positionLine(grinder.answerFirst, grinder.name)}
@@ -100,7 +102,7 @@ export function GrinderModel({
               { name: grinder.name, path: grinderPath(grinder) },
             ]}
           />
-          {eyebrow ? <p className="type-eyebrow text-grey mt-4">{eyebrow}</p> : null}
+          {status ? <p className="type-eyebrow text-grey mt-4">{status}</p> : null}
           <h1 className="type-display text-black mt-4">{grinder.name}</h1>
           <p className="mt-6 max-w-xl type-lead">{positionLine(grinder.answerFirst, grinder.name)}</p>
           <div className="mt-8 flex flex-wrap gap-3">

@@ -158,7 +158,12 @@ export function ProductHero({
                       so the mark is drawn white. brightness(0) flattens it to black
                       first, so any tone in the file ends up the same white.
                     */
-                    className="block h-[0.82em] w-auto max-w-full brightness-0 invert drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80 wide:drop-shadow-none"
+                    /*
+                      The mark is sized by its width, not by the type scale, so a short
+                      wordmark carries the same weight as a long one. The height cap
+                      keeps a tall mark in proportion with the heading it stands for.
+                    */
+                    className="block h-auto w-full max-w-[34rem] max-h-[1em] brightness-0 invert drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80 wide:drop-shadow-none"
                   />
                   <span className="sr-only">{title}</span>
                 </>
