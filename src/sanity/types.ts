@@ -574,6 +574,47 @@ export type KnowledgeHubPage = {
   seo?: Seo;
 };
 
+export type DealersPage = {
+  _id: string;
+  _type: "dealersPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  introduction: string;
+  heroCtaLabel: string;
+  whyPartnerHeading: string;
+  whyPartnerPoints?: Array<{
+    title: string;
+    description: string;
+    _type: "whyPartnerPoint";
+    _key: string;
+  }>;
+  heroProductsHeading: string;
+  heroProductsIntro?: string;
+  heroProductGroups?: Array<{
+    title: string;
+    summary: string;
+    grinders?: Array<
+      {
+        _key: string;
+      } & GrinderReference
+    >;
+    _type: "heroProductGroup";
+    _key: string;
+  }>;
+  formHeading: string;
+  formIntroduction: string;
+  formSubmitLabel: string;
+  dealerPackPdf?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  dealerPackTitle?: string;
+  seo?: Seo;
+};
+
 export type ContactPage = {
   _id: string;
   _type: "contactPage";
@@ -1445,6 +1486,7 @@ export type AllSanitySchemaTypes =
   | JourneyPage
   | GrindersIndexPage
   | KnowledgeHubPage
+  | DealersPage
   | ContactPage
   | AboutPage
   | HomePage
@@ -2514,6 +2556,22 @@ export type HOME_QUERY_RESULT =
             posts: null;
           }
       > | null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | {
+      title: string;
+      introduction: string;
+      sections: null;
       seoTitle: string | null;
       seoDescription: string | null;
       noIndex: boolean | false;
@@ -6035,6 +6093,239 @@ export type JOURNEY_QUERY_RESULT = {
 } | null;
 
 // Source: src/sanity/lib/queries.ts
+// Variable: DEALERS_QUERY
+// Query: *[_id == "dealersPage"][0]{  title,  introduction,  heroCtaLabel,  whyPartnerHeading,  whyPartnerPoints[]{ _key, title, description },  heroProductsHeading,  heroProductsIntro,  heroProductGroups[]{    _key,    title,    summary,    grinders[]->{      _id,      name,      "slug": slug.current,      audience,      status,      shortDescription,      "groupName": group->name,      "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm,      "burrType": specs.burrType,      "grindType": specs.grindType,      "motorPowerW": specs.motorPowerW,      "imageAlt": heroImage.alt,      "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }    }  },  formHeading,  formIntroduction,  formSubmitLabel,  dealerPackTitle,  "dealerPackUrl": dealerPackPdf.asset->url,  "dealerPackFilename": dealerPackPdf.asset->originalFilename,    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+export type DEALERS_QUERY_RESULT =
+  | {
+      title: null;
+      introduction: null;
+      heroCtaLabel: null;
+      whyPartnerHeading: null;
+      whyPartnerPoints: null;
+      heroProductsHeading: null;
+      heroProductsIntro: null;
+      heroProductGroups: null;
+      formHeading: null;
+      formIntroduction: null;
+      formSubmitLabel: null;
+      dealerPackTitle: null;
+      dealerPackUrl: null;
+      dealerPackFilename: null;
+      seoTitle: null;
+      seoDescription: null;
+      noIndex: false;
+      canonical: null;
+      seoImage: null;
+    }
+  | {
+      title: string;
+      introduction: null;
+      heroCtaLabel: null;
+      whyPartnerHeading: null;
+      whyPartnerPoints: null;
+      heroProductsHeading: null;
+      heroProductsIntro: null;
+      heroProductGroups: null;
+      formHeading: null;
+      formIntroduction: null;
+      formSubmitLabel: null;
+      dealerPackTitle: null;
+      dealerPackUrl: null;
+      dealerPackFilename: null;
+      seoTitle: null;
+      seoDescription: null;
+      noIndex: false;
+      canonical: null;
+      seoImage: null;
+    }
+  | {
+      title: string | null;
+      introduction: null;
+      heroCtaLabel: null;
+      whyPartnerHeading: null;
+      whyPartnerPoints: null;
+      heroProductsHeading: null;
+      heroProductsIntro: null;
+      heroProductGroups: null;
+      formHeading: null;
+      formIntroduction: null;
+      formSubmitLabel: null;
+      dealerPackTitle: null;
+      dealerPackUrl: null;
+      dealerPackFilename: null;
+      seoTitle: null;
+      seoDescription: null;
+      noIndex: false;
+      canonical: null;
+      seoImage: null;
+    }
+  | {
+      title: null;
+      introduction: null;
+      heroCtaLabel: null;
+      whyPartnerHeading: null;
+      whyPartnerPoints: null;
+      heroProductsHeading: null;
+      heroProductsIntro: null;
+      heroProductGroups: null;
+      formHeading: null;
+      formIntroduction: null;
+      formSubmitLabel: null;
+      dealerPackTitle: null;
+      dealerPackUrl: null;
+      dealerPackFilename: null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | {
+      title: string;
+      introduction: null;
+      heroCtaLabel: null;
+      whyPartnerHeading: null;
+      whyPartnerPoints: null;
+      heroProductsHeading: null;
+      heroProductsIntro: null;
+      heroProductGroups: null;
+      formHeading: null;
+      formIntroduction: null;
+      formSubmitLabel: null;
+      dealerPackTitle: null;
+      dealerPackUrl: null;
+      dealerPackFilename: null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | {
+      title: string;
+      introduction: string | null;
+      heroCtaLabel: null;
+      whyPartnerHeading: null;
+      whyPartnerPoints: null;
+      heroProductsHeading: null;
+      heroProductsIntro: null;
+      heroProductGroups: null;
+      formHeading: null;
+      formIntroduction: null;
+      formSubmitLabel: null;
+      dealerPackTitle: null;
+      dealerPackUrl: null;
+      dealerPackFilename: null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | {
+      title: string;
+      introduction: string;
+      heroCtaLabel: string;
+      whyPartnerHeading: string;
+      whyPartnerPoints: Array<{
+        _key: string;
+        title: string;
+        description: string;
+      }> | null;
+      heroProductsHeading: string;
+      heroProductsIntro: string | null;
+      heroProductGroups: Array<{
+        _key: string;
+        title: string;
+        summary: string;
+        grinders: Array<{
+          _id: string;
+          name: string;
+          slug: string;
+          audience: "business" | "home";
+          status: "current" | "discontinued" | "new";
+          shortDescription: string;
+          groupName: string;
+          groupSlug: string;
+          burrDiameterMm: number | null;
+          burrType: "conical" | "flat" | null;
+          grindType: "both" | "espresso" | "filter" | null;
+          motorPowerW: number | null;
+          imageAlt: string | null;
+          heroImage: {
+            alt: string | null;
+            asset: SanityImageAssetReference | null;
+            crop: SanityImageCrop | null;
+            hotspot: SanityImageHotspot | null;
+            lqip: string | null;
+          } | null;
+        }> | null;
+      }> | null;
+      formHeading: string;
+      formIntroduction: string;
+      formSubmitLabel: string;
+      dealerPackTitle: string | null;
+      dealerPackUrl: string | null;
+      dealerPackFilename: string | null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: DEALER_GRINDERS_QUERY
+// Query: *[  _type == "grinder" &&  language == "en-GB" &&  slug.current in ["supra-68", "supra-83", "supra-68-g-series", "supra-83-g-series", "mi40-pro"]]{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+export type DEALER_GRINDERS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string;
+  slug: string;
+  audience: "business" | "home";
+  status: "current" | "discontinued" | "new";
+  shortDescription: string;
+  groupName: string;
+  groupSlug: string;
+  burrDiameterMm: number | null;
+  burrType: "conical" | "flat" | null;
+  grindType: "both" | "espresso" | "filter" | null;
+  motorPowerW: number | null;
+  imageAlt: string | null;
+  heroImage: {
+    alt: string | null;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    lqip: string | null;
+  } | null;
+}>;
+
+// Source: src/sanity/lib/queries.ts
 // Variable: SIMPLE_PAGE_QUERY
 // Query: *[_id == $id][0]{  title,  introduction,  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type SIMPLE_PAGE_QUERY_RESULT =
@@ -6971,6 +7262,22 @@ export type SIMPLE_PAGE_QUERY_RESULT =
             posts: null;
           }
       > | null;
+      seoTitle: string | null;
+      seoDescription: string | null;
+      noIndex: boolean | false;
+      canonical: string | null;
+      seoImage: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        lqip: string | null;
+      } | null;
+    }
+  | {
+      title: string;
+      introduction: string;
+      sections: null;
       seoTitle: string | null;
       seoDescription: string | null;
       noIndex: boolean | false;
@@ -11036,7 +11343,7 @@ export type COMPARE_KNOWLEDGE_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SITEMAP_QUERY
-// Query: {  "pages": *[    _id in ["homePage", "aboutPage", "contactPage", "knowledgeHubPage", "grindersIndexPage"]    || (_type == "journeyPage" && slug.current in ["home-grinders", "professional"] && language == "en-GB")  ]{    "path": select(      _id == "homePage" => "/",      _id == "aboutPage" => "/about",      _id == "contactPage" => "/contact",      _id == "knowledgeHubPage" => "/knowledge",      _id == "grindersIndexPage" => "/grinders",      _type == "journeyPage" && slug.current == "home-grinders" => "/grinders/home",      _type == "journeyPage" && slug.current == "professional" => "/grinders/professional"    ),    _updatedAt  },  "grinders": *[_type == "grinder" && language == "en-GB" && status != "discontinued" && seo.noIndex != true]{    "slug": slug.current,    "groupSlug": group->slug.current,    _updatedAt,    "image": coalesce(seo.image.asset->url, heroImage.asset->url)  },  "ranges": *[_type == "grinderGroup" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  },  "collections": *[_type == "grinderCollection" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  },  "posts": *[_type == "kbPost" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current,    _updatedAt,    "image": coalesce(seo.image.asset->url, image.asset->url)  },  "topics": *[_type == "kbTopic" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  },  "legal": *[_type == "legalPage" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  }}
+// Query: {  "pages": *[    _id in ["homePage", "aboutPage", "contactPage", "dealersPage", "knowledgeHubPage", "grindersIndexPage"]    || (_type == "journeyPage" && slug.current in ["home-grinders", "professional"] && language == "en-GB")  ]{    "path": select(      _id == "homePage" => "/",      _id == "aboutPage" => "/about",      _id == "contactPage" => "/contact",      _id == "dealersPage" => "/dealers",      _id == "knowledgeHubPage" => "/knowledge",      _id == "grindersIndexPage" => "/grinders",      _type == "journeyPage" && slug.current == "home-grinders" => "/grinders/home",      _type == "journeyPage" && slug.current == "professional" => "/grinders/professional"    ),    _updatedAt  },  "grinders": *[_type == "grinder" && language == "en-GB" && status != "discontinued" && seo.noIndex != true]{    "slug": slug.current,    "groupSlug": group->slug.current,    _updatedAt,    "image": coalesce(seo.image.asset->url, heroImage.asset->url)  },  "ranges": *[_type == "grinderGroup" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  },  "collections": *[_type == "grinderCollection" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  },  "posts": *[_type == "kbPost" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current,    _updatedAt,    "image": coalesce(seo.image.asset->url, image.asset->url)  },  "topics": *[_type == "kbTopic" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  },  "legal": *[_type == "legalPage" && language == "en-GB" && seo.noIndex != true]{    "slug": slug.current, _updatedAt  }}
 export type SITEMAP_QUERY_RESULT = {
   pages: Array<
     | {
@@ -11044,6 +11351,7 @@ export type SITEMAP_QUERY_RESULT = {
           | "/"
           | "/about"
           | "/contact"
+          | "/dealers"
           | "/grinders"
           | "/grinders/home"
           | "/grinders/professional"
@@ -11052,7 +11360,14 @@ export type SITEMAP_QUERY_RESULT = {
         _updatedAt: string;
       }
     | {
-        path: "/" | "/about" | "/contact" | "/grinders" | "/knowledge" | null;
+        path:
+          | "/"
+          | "/about"
+          | "/contact"
+          | "/dealers"
+          | "/grinders"
+          | "/knowledge"
+          | null;
         _updatedAt: string;
       }
   >;

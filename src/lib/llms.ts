@@ -2,7 +2,7 @@ import type { CollectionCard } from "@/lib/content/types";
 import type { LlmsGrinder, LlmsPost } from "@/sanity/lib/map";
 import { specEntries } from "@/lib/specs";
 import { getSiteUrl } from "@/lib/site";
-import { audiencePages, collectionPath, grinderPath } from "@/lib/paths";
+import { audiencePages, collectionPath, dealersPath, grinderPath } from "@/lib/paths";
 
 function abs(path: string): string {
   return new URL(path, getSiteUrl()).toString();
@@ -29,6 +29,7 @@ export function buildLlmsIndex(input: {
     `- [Knowledge](${abs("/knowledge")}): notes on choosing, dialling in and care.`,
     `- [About](${abs("/about")}): Macap has made coffee grinders in the Venice area since 1930.`,
     `- [Distributors](${abs("/distributors")}): partners by country.`,
+    `- [Become a dealer](${abs(dealersPath)}): request the dealer information pack.`,
     `- [Contact](${abs("/contact")})`,
     "",
     "## Grinders",

@@ -1493,6 +1493,7 @@ export const sampleShell: Shell = {
       { _key: "f-grinders", label: "All grinders", href: "/grinders" },
       { _key: "f-knowledge", label: "Knowledge", href: "/knowledge" },
       { _key: "f-about", label: "About", href: "/about" },
+      { _key: "f-dealers", label: "Become a dealer", href: "/dealers" },
       { _key: "f-compare", label: "Compare", href: "/compare" },
       { _key: "f-contact", label: "Contact us", href: "/contact" },
     ],

@@ -11,6 +11,7 @@ export const legacyRedirects: Record<string, string> = {
   '/at-home': '/grinders/home',
   '/compara': '/compare',
   '/contacts': '/contact',
+  '/become-a-dealer': '/dealers',
   '/contatti': '/contact',
   '/en': '/',
   '/en/about': '/about',

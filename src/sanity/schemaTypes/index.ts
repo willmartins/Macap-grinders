@@ -18,6 +18,7 @@ export const singletonTypes = [
   "homePage",
   "aboutPage",
   "contactPage",
+  "dealersPage",
   "knowledgeHubPage",
   "grindersIndexPage",
 ] as const;
