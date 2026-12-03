@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 
 import { MacapLogo } from "@/components/brand/marks";
+import { MobileNav } from "@/components/site/mobile-nav";
 import type { LinkItem } from "@/lib/content/types";
 import { audiencePages } from "@/lib/paths";
 
@@ -69,43 +70,7 @@ export function Header({ links: _links }: { links?: LinkItem[] }) {
         <Link href="/" className="brand-lockup shrink-0" aria-label="Macap">
           <MacapLogo className="brand-logo" />
         </Link>
-        <details className="site-menu lg:hidden">
-          <summary className="nav-link cursor-pointer border border-current px-3 py-2 text-sm font-semibold">
-            Menu
-          </summary>
-          <nav aria-label="Primary" className="menu-panel p-5">
-            <ul className="grid gap-1">
-              {primary.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={item.current(pathname) ? "page" : undefined}
-                    className="nav-link block py-2.5 aria-[current=page]:shadow-[inset_0_-2px_0_var(--yellow)]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="my-2 border-t border-silver" aria-hidden="true" />
-              {secondary.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={item.current(pathname) ? "page" : undefined}
-                    className="nav-link block py-2.5 aria-[current=page]:shadow-[inset_0_-2px_0_var(--yellow)]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="mt-4 pt-2">
-                <Link href="/contact" className="btn w-full justify-center">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </nav>
-        </details>
+        <MobileNav primary={primary} secondary={secondary} />
 
         {/* Desktop: the two audience pages, a divider, then Knowledge and About, then Contact. */}
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 xl:gap-8">

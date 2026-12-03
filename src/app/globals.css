@@ -60,6 +60,7 @@
   --chrome-h: var(--header-h);
   --z-cookie: 30;
   --z-header: 40;
+  --z-drawer: 50;
   --z-dialog: 60;
   --z-skip: 70;
   --space-tight: 2.75rem;
@@ -193,7 +194,13 @@ section[id],
   text-transform: uppercase;
 }
 
-.site-menu > summary {
+button.site-menu {
+  appearance: none;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -201,11 +208,6 @@ section[id],
   min-width: 44px;
   min-height: 44px;
   padding-inline: 0.85rem;
-}
-
-.menu-panel .nav-link {
-  display: flex;
-  width: 100%;
 }
 
 .site-footer a:not(.brand-lockup),
@@ -1412,24 +1414,9 @@ details:not([open]) > :not(summary) {
 }
 
 .site-header[data-over-hero="true"][data-solid="false"] a:not(.btn),
-.site-header[data-over-hero="true"][data-solid="false"] .site-menu > summary {
+.site-header[data-over-hero="true"][data-solid="false"] button.site-menu {
   color: #ffffff;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.65), 0 0 14px rgb(0 0 0 / 0.45);
-}
-
-/*
-  The open menu brings its own white panel, so its contents keep the ordinary colours
-  rather than inheriting the white the header draws in over the photograph.
-*/
-.site-header[data-over-hero="true"][data-solid="false"] .menu-panel a:not(.btn) {
-  color: var(--black);
-  text-shadow: none;
-}
-
-.site-header[data-over-hero="true"][data-solid="false"] .menu-panel .btn {
-  border-color: var(--black);
-  background: var(--black);
-  color: var(--white);
 }
 
 /* The same treatment the design system gives a button standing on a photograph. */
@@ -1473,20 +1460,224 @@ details:not([open]) > :not(summary) {
   }
 }
 
-.site-menu {
-  position: static;
+/*
+  Mobile navigation. A drawer from the right, over a dimmed page. It is portalled
+  outside the header, above the bar and the cookie banner, and below dialogs.
+  The page keeps its scrollbar gutter, so opening the drawer does not shift the bar.
+*/
+html:has(.menu-root[data-open="true"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.menu-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--z-drawer);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 340ms;
+}
+
+.menu-root[data-open="true"] {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(12 12 12 / 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.menu-root[data-open="true"] .menu-backdrop {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .menu-panel {
   position: absolute;
-  top: calc(100% + 0.4rem);
-  right: 1.25rem;
-  z-index: 2;
-  min-width: 14rem;
-  border: 1px solid var(--silver);
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(85vw, 24rem);
+  max-width: calc(100% - 3rem);
+  height: 100%;
+  border-left: 1px solid var(--silver);
   background: var(--white);
-  padding: 0.5rem 1rem;
   color: var(--black);
+  text-shadow: none;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-right: env(safe-area-inset-right);
+}
+
+.menu-panel,
+.menu-panel * {
+  text-shadow: none;
+}
+
+.menu-root[data-open="true"] .menu-panel {
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.menu-panel:focus {
+  outline: none;
+}
+
+.menu-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: calc(4.5rem + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 1rem 0 1.5rem;
+  border-bottom: 1px solid var(--silver);
+}
+
+.menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--silver);
+  border-radius: 0;
+  background: transparent;
+  color: var(--black);
+  font-family: inherit;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-close span {
+  display: block;
+  transform: translateY(-0.06em);
+}
+
+.menu-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-list {
+  margin: 0;
+  padding: 0.35rem 0 0;
+  list-style: none;
+}
+
+.menu-link {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  color: var(--black);
+  text-shadow: none;
+  transition: background-color 160ms ease;
+}
+
+.menu-link[aria-current="page"] {
+  background: var(--light-grey);
+  box-shadow: inset 3px 0 0 var(--yellow);
+}
+
+.menu-link:active {
+  background: var(--silver);
+}
+
+.menu-link[aria-current="page"]:active {
+  background: var(--dark-sand);
+}
+
+.menu-rule {
+  height: 1px;
+  margin: 0.85rem 1.5rem;
+  overflow: hidden;
+  background: var(--silver);
+}
+
+.menu-cta {
+  padding: 1.5rem 1.5rem 0.25rem;
+}
+
+.menu-cta .btn {
+  width: 100%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.menu-foot {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: auto;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-top: 1px solid var(--silver);
+}
+
+.menu-wordmark {
+  display: block;
+  width: auto;
+  height: 1.05rem;
+  color: var(--black);
+}
+
+.menu-panel a:focus-visible,
+.menu-panel button:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-link:hover {
+    background: var(--light-grey);
+  }
+
+  .menu-close:hover {
+    border-color: var(--black);
+  }
+}
+
+@media (min-width: 1024px) {
+  button.site-menu,
+  .menu-root {
+    display: none;
+  }
+
+  html:has(.menu-root[data-open="true"]) {
+    overflow-y: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-root,
+  .menu-backdrop,
+  .menu-panel,
+  .menu-link {
+    transition: none;
+  }
 }
 
 main {
