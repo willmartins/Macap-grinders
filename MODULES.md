@@ -24,7 +24,7 @@ Page sections share one name in code and in Sanity Studio. They are rendered by 
 | quote | src/components/modules/page-builder.tsx | quote | Any page section | A short quotation with an attribution. |
 | contactBlock | src/components/modules/page-builder.tsx | contactBlock | Contact | The enquiry form, inline. Offered on the contact page alone. Another page points here with a ctaBanner instead. |
 
-Document types that are not page sections: `siteSettings`, `homePage`, `aboutPage`, `contactPage`, `knowledgeHubPage`, `grindersIndexPage`, `journeyPage` (Audience page), `grinderGroup` (Range), `grinder`, `grinderCollection`, `author`, `kbTopic`, `kbPost`, `legalPage`, `redirect`, `distributor`. Shared objects: `seo`, `link`, `faq`, `blockContent`, `grinderSpecs`.
+Document types that are not page sections: `siteSettings`, `homePage`, `aboutPage`, `contactPage`, `knowledgeHubPage`, `grindersIndexPage`, `journeyPage` (Audience page), `grinderGroup` (Range), `grinder`, `grinderCollection`, `author`, `kbTopic`, `kbPost`, `legalPage`, `redirect`, `distributor`, `comparisonConcept`, `modelComparison`. Shared objects: `seo`, `link`, `faq`, `blockContent`, `grinderSpecs`, `comparisonProfile`.
 
 ## Site structure
 
@@ -117,6 +117,18 @@ Body headings: Heading 2 for a section, Heading 3 for a step or a sub-point. Do 
 ## Grinder questions
 
 `grinder.faqs` is an array of `faq` (question and answer), edited on the grinder document. Maximum six. The product page renders them in an accordion and adds FAQPage JSON-LD for the questions that are shown.
+
+## Compare
+
+The compare page and the compare block on a grinder page show at most three models. The block uses the same set as its compare link. Discontinued models are left out of the suggestions. A model with no siblings and no related grinders is compared with other current models for the same audience.
+
+Difference notes come from `src/lib/compare.ts`, in this order:
+
+1. A published `modelComparison` whose grinders are exactly the selected set.
+2. Each grinder's `comparisonProfile`, plus a `comparisonConcept` when the selected models differ on that topic.
+3. The specification differences, from each model's own figures.
+
+Empty fields and missing documents leave the notes on the specifications. The site does not fill in product advice.
 
 If the array is empty, the page builds up to three questions from that grinder's own fields: burr type and diameter, grind adjustment, and home or professional use with output or hopper when those figures exist. A question is left out when the figure is missing. Nothing is invented.
 

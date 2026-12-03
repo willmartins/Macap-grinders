@@ -5,8 +5,8 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
-import { compareHref, explainDifferences } from "@/lib/compare";
-import type { Grinder, GrinderCard } from "@/lib/content/types";
+import { compareHref } from "@/lib/compare";
+import type { Grinder } from "@/lib/content/types";
 import { formatNumber } from "@/lib/format";
 import { grinderPath } from "@/lib/paths";
 
@@ -193,10 +193,10 @@ type CompareColumn = {
   values: string[];
 };
 
-const phoneRowLabels = ["Burrs", "Motor", "Grind", "Use"];
+const previewLabels = ["Burrs", "Motor", "Grind", "Use"];
 
-/** The same four rows for every model. A missing figure says so. Nothing is filled in. */
-function phoneValues(model: {
+/** The same four figures on every card and in the phone table. A missing figure says so. */
+function previewFields(model: {
   burrDiameterMm?: number | null;
   burrType?: string | null;
   motorPowerW?: number | null;
@@ -206,13 +206,31 @@ function phoneValues(model: {
   const burrs = [model.burrDiameterMm != null ? `${formatNumber(model.burrDiameterMm)} mm` : "", model.burrType || ""]
     .filter(Boolean)
     .join(" ");
-  const grind = model.grindType === "both" ? "Espresso and filter" : model.grindType || "";
+  const grind =
+    model.grindType === "both"
+      ? "Espresso and filter"
+      : model.grindType
+        ? model.grindType.charAt(0).toUpperCase() + model.grindType.slice(1)
+        : "";
   return [
     burrs || "Not listed",
     model.motorPowerW != null ? `${formatNumber(model.motorPowerW)} W` : "Not listed",
-    grind ? grind.charAt(0).toUpperCase() + grind.slice(1) : "Not listed",
+    grind || "Not listed",
     model.audience === "business" ? "Professional" : "Home",
   ];
+}
+
+function PreviewSpecs({ values }: { values: string[] }) {
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-2.5 border-y border-silver py-3">
+      {previewLabels.map((label, index) => (
+        <div key={label}>
+          <span className="type-eyebrow block text-grey">{label}</span>
+          <span className="type-mono mt-0.5 block text-black">{values[index]}</span>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 /**
@@ -222,7 +240,7 @@ function phoneValues(model: {
  */
 function PhoneCompareTable({ columns, caption }: { columns: CompareColumn[]; caption: string }) {
   // A row that no model has a figure for is left out.
-  const rows = phoneRowLabels
+  const rows = previewLabels
     .map((label, index) => ({ label, index }))
     .filter(({ index }) => columns.some((column) => column.values[index] !== "Not listed"));
   return (
@@ -300,24 +318,19 @@ function PhoneCompareTable({ columns, caption }: { columns: CompareColumn[]; cap
 
 export function CompareSection({
   grinder,
-  siblings,
-  allGrinders,
+  compared,
+  notes,
 }: {
   grinder: Grinder;
-  siblings: GrinderCard[];
-  allGrinders?: GrinderCard[];
+  /** Up to two other models, with their own specifications. */
+  compared: Grinder[];
+  notes: string[];
 }) {
   const diffSectionRef = useRef<HTMLDivElement>(null);
   const [diffInView, setDiffInView] = useState(false);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
 
-  // Candidate models to compare against
-  const others = (siblings && siblings.length > 0 ? siblings : allGrinders || []).filter(
-    (g) => g.slug !== grinder.slug,
-  );
-
-  // Take up to 3 comparison models to make 4 cards in total on big monitors
-  const comparisonModels = others.slice(0, 3);
+  const comparisonModels = compared.filter((model) => model.slug !== grinder.slug).slice(0, 2);
 
   // Observe viewport entry for the key differences cards
   useEffect(() => {
@@ -350,44 +363,10 @@ export function CompareSection({
     modelThemeMap.set(model.name, theme);
   });
 
-  // Generate full comparison link with all models shown
-  const fullCompareHref = compareHref([
-    grinder.slug,
-    ...comparisonModels.map((m) => m.slug),
-  ]);
+  const fullCompareHref = compareHref([grinder.slug, ...comparisonModels.map((model) => model.slug)]);
+  const currentValues = previewFields({ ...grinder.specs, audience: grinder.audience });
 
-  // Synthetic comparison notes
-  const syntheticGrinders: Grinder[] = [
-    grinder,
-    ...comparisonModels.map((m) => ({
-      ...grinder,
-      id: m.id,
-      name: m.name,
-      slug: m.slug,
-      audience: m.audience,
-      status: m.status,
-      shortDescription: m.shortDescription,
-      groupName: m.groupName,
-      groupSlug: m.groupSlug,
-      burrDiameterMm: m.burrDiameterMm,
-      burrType: m.burrType,
-      grindType: m.grindType,
-      motorPowerW: m.motorPowerW,
-      imageUrl: m.imageUrl,
-      imageAlt: m.imageAlt,
-      specs: {
-        ...grinder.specs,
-        burrDiameterMm: m.burrDiameterMm,
-        burrType: m.burrType,
-        motorPowerW: m.motorPowerW,
-        grindType: m.grindType,
-      },
-    })),
-  ];
-
-  const notes = explainDifferences(syntheticGrinders);
-
-  // Phone table: this model and up to two others fit side by side at 375px.
+  // The same models as the link: this one and up to two others.
   const phoneColumns: CompareColumn[] = [
     {
       slug: grinder.slug,
@@ -397,9 +376,9 @@ export function CompareSection({
       imageAlt: grinder.imageAlt,
       current: true,
       theme: THEMES[0],
-      values: phoneValues({ ...grinder.specs, audience: grinder.audience }),
+      values: currentValues,
     },
-    ...comparisonModels.slice(0, 2).map((model, idx) => ({
+    ...comparisonModels.map((model, idx) => ({
       slug: model.slug,
       groupSlug: model.groupSlug,
       name: model.name,
@@ -407,7 +386,7 @@ export function CompareSection({
       imageAlt: model.imageAlt,
       current: false,
       theme: THEMES[(idx + 1) % THEMES.length],
-      values: phoneValues(model),
+      values: previewFields({ ...model.specs, audience: model.audience }),
     })),
   ];
 
@@ -418,7 +397,7 @@ export function CompareSection({
           id="compare-heading"
           eyebrow="Comparison"
           title="Compare with other models"
-          description="Burr size, burr type and motor, for the models on this page."
+          description="Burrs, motor, grind and use, for the models on this page."
           action={
             <a href={fullCompareHref} className="btn btn-secondary">
               Compare these models
@@ -430,8 +409,8 @@ export function CompareSection({
         <div className="mt-8 flex flex-col gap-8 sm:gap-10">
         <PhoneCompareTable columns={phoneColumns} caption={`${grinder.name} compared with other models`} />
 
-        {/* 3 to 4 cards in a grid from 640px. The phone uses the table above. */}
-        <div className="hidden sm:grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Up to three cards from 640px. The phone uses the table above. */}
+        <div className={`hidden gap-5 sm:grid sm:grid-cols-2 ${comparisonModels.length > 1 ? "lg:grid-cols-3" : ""}`}>
           {/* Card 1: Current / Active Model (Brand Yellow Label) */}
           <div className="flex flex-col justify-between border-2 border-yellow bg-white p-5 sm:p-6">
             <div>
@@ -457,34 +436,7 @@ export function CompareSection({
               <h3 className="mt-4 type-h3 text-black">{grinder.name}</h3>
               <p className="mt-1 type-body text-grey line-clamp-2">{grinder.shortDescription}</p>
 
-              {/* Compact 2-column Spec grid */}
-              <div className="mt-4 grid grid-cols-2 gap-2.5 border-y border-silver py-3">
-                <div>
-                  <span className="type-eyebrow text-grey block">Burrs</span>
-                  <span className="mt-0.5 type-mono text-black truncate block">
-                    {grinder.specs.burrDiameterMm ? `${grinder.specs.burrDiameterMm} mm ` : ""}
-                    {grinder.specs.burrType || "-"}
-                  </span>
-                </div>
-                <div>
-                  <span className="type-eyebrow text-grey block">Motor</span>
-                  <span className="mt-0.5 type-mono text-black block">
-                    {grinder.specs.motorPowerW ? `${formatNumber(grinder.specs.motorPowerW)} W` : "-"}
-                  </span>
-                </div>
-                <div>
-                  <span className="type-eyebrow text-grey block">Hopper</span>
-                  <span className="mt-0.5 type-mono text-black block">
-                    {grinder.specs.hopperCapacityG ? `${formatNumber(grinder.specs.hopperCapacityG)} g` : "-"}
-                  </span>
-                </div>
-                <div>
-                  <span className="type-eyebrow text-grey block">Use</span>
-                  <span className="mt-0.5 type-mono text-black capitalize block">
-                    {grinder.audience === "business" ? "Professional" : "Home"}
-                  </span>
-                </div>
-              </div>
+              <PreviewSpecs values={currentValues} />
             </div>
 
             <div className="mt-4 pt-3 border-t border-silver text-center">
@@ -527,34 +479,7 @@ export function CompareSection({
                   <h3 className="mt-4 type-h3 text-black">{model.name}</h3>
                   <p className="mt-1 type-body text-grey line-clamp-2">{model.shortDescription}</p>
 
-                  {/* Compact 2-column Spec grid */}
-                  <div className="mt-4 grid grid-cols-2 gap-2.5 border-y border-silver py-3">
-                    <div>
-                      <span className="type-eyebrow text-grey block">Burrs</span>
-                      <span className="mt-0.5 type-mono text-black truncate block">
-                        {model.burrDiameterMm ? `${model.burrDiameterMm} mm ` : ""}
-                        {model.burrType || "-"}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="type-eyebrow text-grey block">Motor</span>
-                      <span className="mt-0.5 type-mono text-black block">
-                        {model.motorPowerW ? `${formatNumber(model.motorPowerW)} W` : "-"}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="type-eyebrow text-grey block">Grind</span>
-                      <span className="mt-0.5 type-mono text-black capitalize block">
-                        {model.grindType || "-"}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="type-eyebrow text-grey block">Use</span>
-                      <span className="mt-0.5 type-mono text-black capitalize block">
-                        {model.audience === "business" ? "Professional" : "Home"}
-                      </span>
-                    </div>
-                  </div>
+                  <PreviewSpecs values={previewFields({ ...model.specs, audience: model.audience })} />
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-silver text-center">

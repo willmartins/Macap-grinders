@@ -5,12 +5,13 @@ import { GrinderModel } from "@/components/grinders/model";
 import { JsonLd } from "@/components/site/json-ld";
 import { ThemeLock } from "@/components/site/theme-frame";
 import { TrackGrinderView } from "@/components/site/trackers";
+import { compareAdvice, pickCompareModels } from "@/lib/compare";
 import { grinderFaqs } from "@/lib/faqs";
 import { faqJsonLd, jsonLdGraph, productJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
 import { grinderPath } from "@/lib/paths";
 import { draftPerspective } from "@/sanity/lib/draft";
-import { loadGrinder, loadGrinderCards } from "@/sanity/lib/load";
+import { loadCompareKnowledge, loadGrinder, loadGrinderCards } from "@/sanity/lib/load";
 
 type Params = Promise<{ slug: string; model: string }>;
 
@@ -43,22 +44,21 @@ async function GrinderContent({ params }: { params: Params }) {
   const { grinder, sample } = loaded;
   // The model moved range, or the address names the wrong one.
   if (grinder.groupSlug !== slug) permanentRedirect(grinderPath(grinder));
-  const siblings = catalogue.grinders.filter(
-    (item) => item.groupSlug && item.groupSlug === grinder.groupSlug && item.slug !== grinder.slug,
+  const picks = pickCompareModels(grinder, catalogue.grinders);
+  const [knowledge, loadedCompared] = await Promise.all([
+    loadCompareKnowledge(perspective),
+    Promise.all(picks.map((pick) => loadGrinder(pick.slug, perspective))),
+  ]);
+  const compared = loadedCompared.flatMap((item) =>
+    item && item.grinder.status !== "discontinued" ? [item.grinder] : [],
   );
-  const related = siblings.length ? siblings : grinder.relatedGrinders;
+  const notes = compareAdvice([grinder, ...compared], knowledge);
   const faqs = grinderFaqs(grinder);
   return (
     <article>
       <ThemeLock theme={grinder.audience === "business" ? "professional" : "home"} />
       <TrackGrinderView slug={grinder.slug} name={grinder.name} audience={grinder.audience} />
-      <GrinderModel
-        grinder={grinder}
-        sample={sample}
-        faqs={faqs}
-        siblings={related}
-        allGrinders={catalogue.grinders}
-      />
+      <GrinderModel grinder={grinder} sample={sample} faqs={faqs} compared={compared} notes={notes} />
       <JsonLd data={jsonLdGraph([productJsonLd(grinder), faqJsonLd(faqs)])} />
     </article>
   );

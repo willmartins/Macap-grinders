@@ -1,6 +1,6 @@
 import { blockTypes } from "@/sanity/schemaTypes/blocks";
 import { documentTypes } from "@/sanity/schemaTypes/documents";
-import { blockContent, faq, grinderSpecs, link, seo } from "@/sanity/schemaTypes/objects";
+import { blockContent, comparisonProfile, faq, grinderSpecs, link, seo } from "@/sanity/schemaTypes/objects";
 
 export const schemaTypes = [
   seo,
@@ -8,6 +8,7 @@ export const schemaTypes = [
   faq,
   blockContent,
   grinderSpecs,
+  comparisonProfile,
   ...blockTypes,
   ...documentTypes,
 ];

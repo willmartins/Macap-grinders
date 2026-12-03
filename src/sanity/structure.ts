@@ -5,10 +5,12 @@ import {
   ComposeIcon,
   DocumentIcon,
   EnvelopeIcon,
+  HelpCircleIcon,
   HomeIcon,
   LinkIcon,
   OlistIcon,
   PinIcon,
+  ThListIcon,
   TransferIcon,
 } from "@/sanity/icons";
 import type { StructureResolver } from "sanity/structure";
@@ -33,6 +35,8 @@ const placedTypes: Set<string> = new Set<string>([
   "legalPage",
   "redirect",
   "experiment",
+  "modelComparison",
+  "comparisonConcept",
 ]);
 
 export const structure: StructureResolver = (S) =>
@@ -96,6 +100,9 @@ export const structure: StructureResolver = (S) =>
               S.documentTypeListItem("grinderGroup").title("Ranges"),
               S.documentTypeListItem("grinder").title("All grinders"),
               S.documentTypeListItem("grinderCollection").title("Collections"),
+              S.divider(),
+              S.documentTypeListItem("modelComparison").title("Model comparisons").icon(ThListIcon),
+              S.documentTypeListItem("comparisonConcept").title("Comparison concepts").icon(HelpCircleIcon),
             ]),
         ),
       S.listItem()

@@ -1,4 +1,4 @@
-import { HelpCircleIcon, LinkIcon, SearchIcon } from "@/sanity/icons";
+import { HelpCircleIcon, LinkIcon, SearchIcon, TransferIcon } from "@/sanity/icons";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
 import { defaultLocale } from "@/i18n/locales";
@@ -297,6 +297,67 @@ export const grinderSpecs = defineType({
       type: "array",
       of: [{ type: "string" }],
       description: "Short feature names, one per row.",
+    }),
+  ],
+});
+
+const platformKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Advice for the compare tool. All fields are optional, and empty means the site stays with the specifications. */
+export const comparisonProfile = defineType({
+  name: "comparisonProfile",
+  title: "Comparison profile",
+  type: "object",
+  icon: TransferIcon,
+  fields: [
+    defineField({
+      name: "sharedPlatform",
+      title: "Shared platform",
+      type: "string",
+      description:
+        "A short key for the base grinder, such as supra-83, supra-68 or leo-55. Two grinders with the same key are the same base grinder. Use lower case letters, numbers and hyphens. Leave empty when this model does not share a base with another.",
+      validation: (rule) =>
+        rule.custom((value) => {
+          if (!value) return true;
+          return platformKey.test(value) || "Use lower case letters, numbers and hyphens.";
+        }),
+    }),
+    defineField({
+      name: "dosingMethod",
+      title: "Dosing method",
+      type: "string",
+      description: "How this model doses. Leave empty until it is confirmed.",
+      options: {
+        list: [
+          { title: "Timed", value: "timed" },
+          { title: "Grind by weight", value: "grind-by-weight" },
+          { title: "Doser", value: "doser" },
+          { title: "Manual", value: "manual" },
+          { title: "Single dose", value: "single-dose" },
+        ],
+        layout: "radio",
+      },
+    }),
+    defineField({
+      name: "standoutDifference",
+      title: "Standout difference",
+      type: "string",
+      description: "What separates this model from the others on the same platform. One short line.",
+      validation: (rule) => rule.max(140),
+    }),
+    defineField({
+      name: "bestFor",
+      title: "Best for",
+      type: "string",
+      description: "Who this exact model suits. One short line, such as a busy espresso bar that doses by time.",
+      validation: (rule) => rule.max(140),
+    }),
+    defineField({
+      name: "practicalTradeoff",
+      title: "Practical trade-off",
+      type: "string",
+      description: "Optional. An honest limit of this model against a sibling or an alternative. One short line.",
+      validation: (rule) => rule.max(180),
     }),
   ],
 });

@@ -8,6 +8,51 @@ export type BurrType = "flat" | "conical";
 export type GrindType = "espresso" | "filter" | "both";
 export type ThemeName = "home" | "professional" | "neutral";
 
+/** How a model doses. Empty in Sanity until an editor confirms it. */
+export const dosingMethods = ["timed", "grind-by-weight", "doser", "manual", "single-dose"] as const;
+export type DosingMethod = (typeof dosingMethods)[number];
+
+/**
+ * Practical compare notes for one grinder. Every field is optional.
+ * The site does not invent them when Studio leaves them empty.
+ */
+export type ComparisonProfile = {
+  sharedPlatform: string | null;
+  dosingMethod: DosingMethod | null;
+  standoutDifference: string | null;
+  bestFor: string | null;
+  practicalTradeoff: string | null;
+};
+
+/** A reusable explanation of one difference, such as flat burrs against conical burrs. */
+export type ComparisonConcept = {
+  topic: string;
+  title: string;
+  summary: string;
+  guidance: string[];
+};
+
+/** One line in a curated comparison: who should choose this model. */
+export type ComparisonVerdict = {
+  grinderSlug: string;
+  grinderName: string;
+  chooseIf: string;
+};
+
+/** A written comparison for one exact set of two or three grinders. */
+export type ModelComparison = {
+  title: string;
+  headline: string;
+  summary: string;
+  grinderSlugs: string[];
+  verdicts: ComparisonVerdict[];
+};
+
+export type CompareKnowledge = {
+  concepts: ComparisonConcept[];
+  modelComparisons: ModelComparison[];
+};
+
 export type RichText = Array<{
   _type: string;
   _key: string;
@@ -131,6 +176,8 @@ export type Grinder = GrinderCard & {
   relatedArticles: ArticleCard[];
   catalogueUrl: string | null;
   catalogueLabel: string | null;
+  /** Absent until Studio has a comparison profile for this model. */
+  comparisonProfile?: ComparisonProfile | null;
   seo: SeoFields;
 };
 
