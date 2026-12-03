@@ -48,6 +48,14 @@ const specs = `{
   features
 }`;
 
+const comparisonProfile = `{
+  sharedPlatform,
+  dosingMethod,
+  standoutDifference,
+  bestFor,
+  practicalTradeoff
+}`;
+
 const link = `{ _key, label, href }`;
 
 const seoFields = `
@@ -77,6 +85,7 @@ const detailGrinder = `{
   "logoUrl": logo.asset->url,
   specs${specs},
   extraSpecs[]{ _key, label, value },
+  comparisonProfile${comparisonProfile},
   faqs[]{ _key, question, answer }
 }`;
 
@@ -212,6 +221,7 @@ export const GRINDER_QUERY = defineQuery(`*[_type == "grinder" && slug.current =
   },
   specs${specs},
   extraSpecs[]{ _key, label, value },
+  comparisonProfile${comparisonProfile},
   faqs[]{ _key, question, answer },
   relatedGrinders[]->${card},
   relatedArticles[]->${articleCard},
@@ -326,6 +336,28 @@ export const TOPICS_QUERY = defineQuery(`*[_type == "kbTopic" && language == "en
 export const LEGAL_QUERY = defineQuery(`*[_type == "legalPage" && slug.current == $slug && language == "en-GB"][0]{
   title, "slug": slug.current, effectiveDate, body,
   ${seoFields}
+}`);
+
+/** Concepts and curated comparisons for the compare notes. Empty until an editor publishes them. */
+export const COMPARE_KNOWLEDGE_QUERY = defineQuery(`{
+  "concepts": *[_type == "comparisonConcept" && language == "en-GB"]|order(title asc){
+    title,
+    "topic": topic.current,
+    summary,
+    guidance
+  },
+  "modelComparisons": *[_type == "modelComparison" && language == "en-GB"]|order(title asc){
+    title,
+    headline,
+    summary,
+    "grinderSlugs": grinders[]->slug.current,
+    verdicts[]{
+      _key,
+      "grinderSlug": grinder->slug.current,
+      "grinderName": grinder->name,
+      chooseIf
+    }
+  }
 }`);
 
 export const SITEMAP_QUERY = defineQuery(`{

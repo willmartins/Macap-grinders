@@ -7,6 +7,10 @@ import type {
   BurrType,
   Collection,
   CollectionCard,
+  CompareKnowledge,
+  ComparisonProfile,
+  ComparisonVerdict,
+  DosingMethod,
   ExtraSpec,
   FaqItem,
   FeatureItem,
@@ -20,6 +24,7 @@ import type {
   Journey,
   LegalPage,
   LinkItem,
+  ModelComparison,
   PageDocument,
   Post,
   Range,
@@ -34,6 +39,7 @@ import type {
   Specs,
   Topic,
 } from "@/lib/content/types";
+import { dosingMethods } from "@/lib/content/types";
 import type { FeatureCardItem, FeatureGround, FeatureIconName } from "@/components/site/feature-card";
 import type { FeatureBackground, FeatureKind, FeatureTileItem } from "@/components/site/feature-tile";
 import { safeHref } from "@/lib/security";
@@ -156,6 +162,88 @@ function mapStrings(value: unknown): string[] {
   });
 }
 
+const dosingMethodSet = new Set<string>(dosingMethods);
+
+function dosingMethod(value: unknown): DosingMethod | null {
+  const text = logic(value);
+  return dosingMethodSet.has(text) ? (text as DosingMethod) : null;
+}
+
+/** Null when Studio has not filled any compare field. */
+export function mapComparisonProfile(value: unknown): ComparisonProfile | null {
+  if (!isRecord(value)) return null;
+  const profile: ComparisonProfile = {
+    sharedPlatform: logic(value.sharedPlatform).toLowerCase() || null,
+    dosingMethod: dosingMethod(value.dosingMethod),
+    standoutDifference: display(value.standoutDifference).trim() || null,
+    bestFor: display(value.bestFor).trim() || null,
+    practicalTradeoff: display(value.practicalTradeoff).trim() || null,
+  };
+  if (
+    !profile.sharedPlatform &&
+    !profile.dosingMethod &&
+    !profile.standoutDifference &&
+    !profile.bestFor &&
+    !profile.practicalTradeoff
+  ) {
+    return null;
+  }
+  return profile;
+}
+
+function mapVerdicts(value: unknown): ComparisonVerdict[] {
+  return list(value).flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const grinderSlug = logic(item.grinderSlug);
+    const chooseIf = display(item.chooseIf).trim();
+    if (!grinderSlug || !chooseIf) return [];
+    return [
+      {
+        grinderSlug,
+        grinderName: display(item.grinderName).trim(),
+        chooseIf,
+      },
+    ];
+  });
+}
+
+function mapModelComparison(value: unknown): ModelComparison | null {
+  if (!isRecord(value)) return null;
+  const title = display(value.title).trim();
+  const headline = display(value.headline).trim();
+  const summary = display(value.summary).trim();
+  const grinderSlugs = list(value.grinderSlugs).flatMap((item) => {
+    const slug = logic(item);
+    return slug ? [slug] : [];
+  });
+  if (!title || !headline || !summary || grinderSlugs.length < 2) return null;
+  return {
+    title,
+    headline,
+    summary,
+    grinderSlugs,
+    verdicts: mapVerdicts(value.verdicts),
+  };
+}
+
+/** Published compare advice. An empty result is the normal state until editors write it. */
+export function mapCompareKnowledge(value: unknown): CompareKnowledge {
+  const record = isRecord(value) ? value : {};
+  const concepts = list(record.concepts).flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const topic = logic(item.topic);
+    const title = display(item.title).trim();
+    const summary = display(item.summary).trim();
+    if (!topic || !title || !summary) return [];
+    return [{ topic, title, summary, guidance: mapStrings(item.guidance) }];
+  });
+  const modelComparisons = list(record.modelComparisons).flatMap((item) => {
+    const comparison = mapModelComparison(item);
+    return comparison ? [comparison] : [];
+  });
+  return { concepts, modelComparisons };
+}
+
 export function mapSpecs(value: unknown, extra: unknown): Specs {
   const spec = isRecord(value) ? value : {};
   return {
@@ -248,6 +336,7 @@ function mapDetail(value: unknown): Grinder | null {
     relatedArticles: mapArticleCards(value.relatedArticles),
     catalogueUrl: safeHref(logic(value.catalogueUrl)),
     catalogueLabel: display(value.catalogueLabel).trim() || null,
+    comparisonProfile: mapComparisonProfile(value.comparisonProfile),
     seo: mapSeo(value),
   };
 }

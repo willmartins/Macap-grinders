@@ -50,6 +50,55 @@ export type Dimensions = {
   heightMm?: number;
 };
 
+export type GrinderReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "grinder";
+};
+
+export type ModelComparison = {
+  _id: string;
+  _type: "modelComparison";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  language: "en-GB";
+  title: string;
+  grinders: Array<
+    {
+      _key: string;
+    } & GrinderReference
+  >;
+  headline: string;
+  summary: string;
+  verdicts?: Array<{
+    grinder: GrinderReference;
+    chooseIf: string;
+    _type: "comparisonVerdict";
+    _key: string;
+  }>;
+};
+
+export type ComparisonConcept = {
+  _id: string;
+  _type: "comparisonConcept";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  language: "en-GB";
+  title: string;
+  topic: Slug;
+  summary: string;
+  guidance?: Array<string>;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
+};
+
 export type Experiment = {
   _id: string;
   _type: "experiment";
@@ -138,12 +187,6 @@ export type BlockContent = Array<
     }
 >;
 
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type AuthorReference = {
   _ref: string;
   _type: "reference";
@@ -156,13 +199,6 @@ export type KbTopicReference = {
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "kbTopic";
-};
-
-export type GrinderReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "grinder";
 };
 
 export type KbPost = {
@@ -1006,6 +1042,7 @@ export type Grinder = {
     value: string;
     _key: string;
   }>;
+  comparisonProfile?: ComparisonProfile;
   faqs?: Array<
     {
       _key: string;
@@ -1028,6 +1065,16 @@ export type Grinder = {
     _type: "file";
   };
   seo?: Seo;
+};
+
+export type ComparisonProfile = {
+  _type: "comparisonProfile";
+  sharedPlatform?: string;
+  dosingMethod?:
+    "timed" | "grind-by-weight" | "doser" | "manual" | "single-dose";
+  standoutDifference?: string;
+  bestFor?: string;
+  practicalTradeoff?: string;
 };
 
 export type GrinderSpecs = {
@@ -1377,15 +1424,17 @@ export type AllSanitySchemaTypes =
   | SanityFileAssetReference
   | Video
   | Dimensions
+  | GrinderReference
+  | ModelComparison
+  | ComparisonConcept
+  | Slug
   | Experiment
   | Distributor
   | Redirect
   | LegalPage
   | BlockContent
-  | Slug
   | AuthorReference
   | KbTopicReference
-  | GrinderReference
   | KbPost
   | Seo
   | SanityImageCrop
@@ -1417,6 +1466,7 @@ export type AllSanitySchemaTypes =
   | FeaturedGrinder
   | GrinderGroupReference
   | Grinder
+  | ComparisonProfile
   | GrinderSpecs
   | GrinderGroup
   | FeatureList
@@ -1529,10 +1579,20 @@ export type SHELL_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  title,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt,    "imagePosition": imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_id == "homePage"][0]{  title,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt,    "imagePosition": imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type HOME_QUERY_RESULT =
   | {
       title: null;
+      introduction: null;
+      sections: null;
+      seoTitle: null;
+      seoDescription: null;
+      noIndex: false;
+      canonical: null;
+      seoImage: null;
+    }
+  | {
+      title: string;
       introduction: null;
       sections: null;
       seoTitle: null;
@@ -1748,6 +1808,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -1946,6 +2019,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -2373,6 +2459,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -2560,6 +2659,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -2790,6 +2902,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -3217,6 +3342,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -3404,6 +3542,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -3602,6 +3753,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -4061,6 +4225,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -4248,6 +4425,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -4446,6 +4636,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -4873,6 +5076,19 @@ export type HOME_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -4931,7 +5147,7 @@ export type HOME_QUERY_RESULT =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: JOURNEY_QUERY
-// Query: *[_type == "journeyPage" && slug.current == $slug && language == "en-GB"][0]{  title,  "slug": slug.current,  audience,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt,    imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "journeyPage" && slug.current == $slug && language == "en-GB"][0]{  title,  "slug": slug.current,  audience,  introduction,  sections[]{    _key,    _type,    eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt,    imagePosition,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href },    link{ _key, label, href },    secondaryLink{ _key, label, href },    body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type JOURNEY_QUERY_RESULT = {
   title: string;
   slug: string;
@@ -5067,6 +5283,19 @@ export type JOURNEY_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
+          comparisonProfile: {
+            sharedPlatform: string | null;
+            dosingMethod:
+              | "doser"
+              | "grind-by-weight"
+              | "manual"
+              | "single-dose"
+              | "timed"
+              | null;
+            standoutDifference: string | null;
+            bestFor: string | null;
+            practicalTradeoff: string | null;
+          } | null;
           faqs: Array<{
             _key: string;
             question: string;
@@ -5265,6 +5494,19 @@ export type JOURNEY_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
+          comparisonProfile: {
+            sharedPlatform: string | null;
+            dosingMethod:
+              | "doser"
+              | "grind-by-weight"
+              | "manual"
+              | "single-dose"
+              | "timed"
+              | null;
+            standoutDifference: string | null;
+            bestFor: string | null;
+            practicalTradeoff: string | null;
+          } | null;
           faqs: Array<{
             _key: string;
             question: string;
@@ -5724,6 +5966,19 @@ export type JOURNEY_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
+          comparisonProfile: {
+            sharedPlatform: string | null;
+            dosingMethod:
+              | "doser"
+              | "grind-by-weight"
+              | "manual"
+              | "single-dose"
+              | "timed"
+              | null;
+            standoutDifference: string | null;
+            bestFor: string | null;
+            practicalTradeoff: string | null;
+          } | null;
           faqs: Array<{
             _key: string;
             question: string;
@@ -5781,10 +6036,20 @@ export type JOURNEY_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SIMPLE_PAGE_QUERY
-// Query: *[_id == $id][0]{  title,  introduction,  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_id == $id][0]{  title,  introduction,  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type SIMPLE_PAGE_QUERY_RESULT =
   | {
       title: null;
+      introduction: null;
+      sections: null;
+      seoTitle: null;
+      seoDescription: null;
+      noIndex: false;
+      canonical: null;
+      seoImage: null;
+    }
+  | {
+      title: string;
       introduction: null;
       sections: null;
       seoTitle: null;
@@ -6000,6 +6265,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -6198,6 +6476,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -6625,6 +6916,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -6812,6 +7116,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -7042,6 +7359,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -7469,6 +7799,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -7656,6 +7999,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -7854,6 +8210,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -8313,6 +8682,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -8500,6 +8882,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -8698,6 +9093,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -9125,6 +9533,19 @@ export type SIMPLE_PAGE_QUERY_RESULT =
                 label: string;
                 value: string;
               }> | null;
+              comparisonProfile: {
+                sharedPlatform: string | null;
+                dosingMethod:
+                  | "doser"
+                  | "grind-by-weight"
+                  | "manual"
+                  | "single-dose"
+                  | "timed"
+                  | null;
+                standoutDifference: string | null;
+                bestFor: string | null;
+                practicalTradeoff: string | null;
+              } | null;
               faqs: Array<{
                 _key: string;
                 question: string;
@@ -9209,7 +9630,7 @@ export type GRINDERS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: GRINDER_QUERY
-// Query: *[_type == "grinder" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,  "groupName": group->name, "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,  "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  colours[]{ _key, name, code, optional, swatch{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }, photo{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },  features[]{    _key, kind, title, text, icon, background,    "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "linkLabel": link.label, "linkHref": link.href  },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer },  relatedGrinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  relatedArticles[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  "catalogueUrl": catalogue.asset->url,  "catalogueLabel": catalogue.label,    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "grinder" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,  "groupName": group->name, "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,  "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  colours[]{ _key, name, code, optional, swatch{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }, photo{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },  features[]{    _key, kind, title, text, icon, background,    "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "linkLabel": link.label, "linkHref": link.href  },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer },  relatedGrinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  relatedArticles[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  "catalogueUrl": catalogue.asset->url,  "catalogueLabel": catalogue.label,    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type GRINDER_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -9311,6 +9732,14 @@ export type GRINDER_QUERY_RESULT = {
     label: string;
     value: string;
   }> | null;
+  comparisonProfile: {
+    sharedPlatform: string | null;
+    dosingMethod:
+      "doser" | "grind-by-weight" | "manual" | "single-dose" | "timed" | null;
+    standoutDifference: string | null;
+    bestFor: string | null;
+    practicalTradeoff: string | null;
+  } | null;
   faqs: Array<{
     _key: string;
     question: string;
@@ -9371,7 +9800,7 @@ export type GRINDER_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: COLLECTION_QUERY
-// Query: *[_type == "grinderCollection" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, summary, answerFirst, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "grinderCollection" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, summary, answerFirst, audience, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  sections[]{    _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,    "imageAlt": image.alt, imagePosition, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    links[]{ _key, label, href }, link{ _key, label, href }, secondaryLink{ _key, label, href }, body,    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },    features[]{      _key, title, text, icon, ground,      "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },      "linkLabel": link.label, "linkHref": link.href    },    faqs[]{ _key, question, answer },    grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},      "detailGrinders": select(_type == "comparisonTable" => grinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),  "specGrinder": select(_type in ["specTable", "featuredGrinder"] => grinder->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  answerFirst,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer }}),    collections[]->{ name, "slug": slug.current, summary, audience },    posts[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}  },    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type COLLECTION_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -9571,6 +10000,19 @@ export type COLLECTION_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
+          comparisonProfile: {
+            sharedPlatform: string | null;
+            dosingMethod:
+              | "doser"
+              | "grind-by-weight"
+              | "manual"
+              | "single-dose"
+              | "timed"
+              | null;
+            standoutDifference: string | null;
+            bestFor: string | null;
+            practicalTradeoff: string | null;
+          } | null;
           faqs: Array<{
             _key: string;
             question: string;
@@ -9769,6 +10211,19 @@ export type COLLECTION_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
+          comparisonProfile: {
+            sharedPlatform: string | null;
+            dosingMethod:
+              | "doser"
+              | "grind-by-weight"
+              | "manual"
+              | "single-dose"
+              | "timed"
+              | null;
+            standoutDifference: string | null;
+            bestFor: string | null;
+            practicalTradeoff: string | null;
+          } | null;
           faqs: Array<{
             _key: string;
             question: string;
@@ -10196,6 +10651,19 @@ export type COLLECTION_QUERY_RESULT = {
             label: string;
             value: string;
           }> | null;
+          comparisonProfile: {
+            sharedPlatform: string | null;
+            dosingMethod:
+              | "doser"
+              | "grind-by-weight"
+              | "manual"
+              | "single-dose"
+              | "timed"
+              | null;
+            standoutDifference: string | null;
+            bestFor: string | null;
+            practicalTradeoff: string | null;
+          } | null;
           faqs: Array<{
             _key: string;
             question: string;
@@ -10541,6 +11009,30 @@ export type LEGAL_QUERY_RESULT = {
     lqip: string | null;
   } | null;
 } | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: COMPARE_KNOWLEDGE_QUERY
+// Query: {  "concepts": *[_type == "comparisonConcept" && language == "en-GB"]|order(title asc){    title,    "topic": topic.current,    summary,    guidance  },  "modelComparisons": *[_type == "modelComparison" && language == "en-GB"]|order(title asc){    title,    headline,    summary,    "grinderSlugs": grinders[]->slug.current,    verdicts[]{      _key,      "grinderSlug": grinder->slug.current,      "grinderName": grinder->name,      chooseIf    }  }}
+export type COMPARE_KNOWLEDGE_QUERY_RESULT = {
+  concepts: Array<{
+    title: string;
+    topic: string;
+    summary: string;
+    guidance: Array<string> | null;
+  }>;
+  modelComparisons: Array<{
+    title: string;
+    headline: string;
+    summary: string;
+    grinderSlugs: Array<string>;
+    verdicts: Array<{
+      _key: string;
+      grinderSlug: string;
+      grinderName: string;
+      chooseIf: string;
+    }> | null;
+  }>;
+};
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SITEMAP_QUERY

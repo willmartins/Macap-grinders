@@ -11,7 +11,7 @@ import { SectionHeader } from "@/components/site/section-header";
 import { SampleNote } from "@/components/site/sample-note";
 import { TextLink } from "@/components/site/text-link";
 import { compareHref } from "@/lib/compare";
-import type { FaqItem, Grinder, GrinderCard } from "@/lib/content/types";
+import type { FaqItem, Grinder } from "@/lib/content/types";
 import { formatDate } from "@/lib/format";
 import { performanceFigures } from "@/lib/specs";
 import { grinderPath, rangePath } from "@/lib/paths";
@@ -35,17 +35,18 @@ export function GrinderModel({
   grinder,
   sample,
   faqs,
-  siblings,
-  allGrinders,
+  compared,
+  notes,
 }: {
   grinder: Grinder;
   sample?: boolean;
   faqs: FaqItem[];
-  siblings: GrinderCard[];
-  allGrinders?: GrinderCard[];
+  /** Up to two other models, with their own specifications. */
+  compared: Grinder[];
+  notes: string[];
 }) {
   const figures = performanceFigures(grinder);
-  const relatedCompare = compareHref([grinder.slug, ...siblings.map((item) => item.slug)]);
+  const relatedCompare = compareHref([grinder.slug, ...compared.map((item) => item.slug)]);
   // The range name is not an eyebrow here. The trail and the wordmark carry it, and above
   // the model name it only competes with the name. New and Discontinued are a status, so
   // they stay.
@@ -122,8 +123,8 @@ export function GrinderModel({
       {/* 6. SPECIFICATIONS & FAQS: Integrated side-by-side section with spec table on left & FAQs on right */}
       <SpecSection grinder={grinder} faqs={faqs} />
 
-      {/* 7. COMPARE TOOL SECTION: 3-4 cards across on big monitor */}
-      <CompareSection grinder={grinder} siblings={siblings} allGrinders={allGrinders} />
+      {/* 7. COMPARE: this model and up to two others, the same set as the compare link. */}
+      <CompareSection grinder={grinder} compared={compared} notes={notes} />
 
       {/* Optional: Related Reading */}
       {grinder.relatedArticles && grinder.relatedArticles.length > 0 ? (

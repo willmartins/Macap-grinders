@@ -1,17 +1,18 @@
 import { Suspense } from "react";
 
-import { CompareTable, modelColour } from "@/components/grinders/spec-table";
+import { CompareTable } from "@/components/grinders/compare-table";
+import { modelColour } from "@/components/grinders/spec-table";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { PhotoSlot } from "@/components/site/photo-slot";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import { SampleNote } from "@/components/site/sample-note";
 import { TrackCompare } from "@/components/site/trackers";
-import { compareHref, explainDifferences } from "@/lib/compare";
+import { compareAdvice, compareHref } from "@/lib/compare";
 import { readCompareSlugs } from "@/lib/filters";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
-import { loadGrinder, loadGrinderCards } from "@/sanity/lib/load";
+import { loadCompareKnowledge, loadGrinder, loadGrinderCards } from "@/sanity/lib/load";
 import { grinderPath } from "@/lib/paths";
 
 export async function generateMetadata() {
@@ -30,13 +31,17 @@ async function CompareContent({
   const search = await searchParams;
   const slugs = readCompareSlugs(search.m);
   const perspective = await draftPerspective();
-  const catalogue = await loadGrinderCards(perspective);
+  const [catalogue, knowledge] = await Promise.all([
+    loadGrinderCards(perspective),
+    loadCompareKnowledge(perspective),
+  ]);
   const loaded = [];
   for (const slug of slugs) {
     const item = await loadGrinder(slug, perspective);
     if (item) loaded.push(item);
   }
   const grinders = loaded.map((item) => item.grinder);
+  const notes = compareAdvice(grinders, knowledge);
   const sample = catalogue.sample || loaded.some((item) => item.sample);
   const selected = new Set(grinders.map((grinder) => grinder.slug));
   const choices = catalogue.grinders.filter(
@@ -61,17 +66,22 @@ async function CompareContent({
           {grinders.length >= 2 ? (
             <>
               {/* Each model keeps its colour, matching its column in the table below. */}
-              <ul className="mb-12 grid gap-[var(--gap-inner)] md:grid-cols-3">
+              <ul
+                className={`mb-10 grid gap-4 md:mb-12 md:gap-[var(--gap-inner)] ${
+                  grinders.length > 2 ? "grid-cols-3" : "grid-cols-2 md:grid-cols-3"
+                }`}
+              >
                 {grinders.map((grinder, index) => (
-                  <li key={grinder.id} className={`border-t-2 ${modelColour(index).border} pt-4`}>
+                  <li key={grinder.id} className={`border-t-2 ${modelColour(index).border} pt-3`}>
                     <PhotoSlot
                       imageUrl={grinder.imageUrl}
                       alt={grinder.imageAlt || grinder.name}
-                      ratio="16/9"
-                      sizes="(min-width: 768px) 30rem, 100vw"
+                      ratio="1/1"
+                      fit="contain"
+                      sizes="(min-width: 768px) 20rem, 30vw"
                     />
-                    <h2 className="type-h3 mt-4 text-black">
-                      <TextLink href={grinderPath(grinder)} className="tap link-underline">
+                    <h2 className="type-body mt-3 font-semibold text-black">
+                      <TextLink href={grinderPath(grinder)} className="tap link-underline break-words">
                         {grinder.name}
                       </TextLink>
                     </h2>
@@ -79,9 +89,9 @@ async function CompareContent({
                 ))}
               </ul>
               <CompareTable grinders={grinders} />
-              <SectionHeader title="What is different" className="mt-16" />
+              <SectionHeader title="What is different" className="mt-12 md:mt-16" />
               <ul className="mt-8 max-w-3xl border-t border-silver">
-                {explainDifferences(grinders).map((note) => (
+                {notes.map((note) => (
                   <li key={note} className="type-body border-b border-silver py-4 text-black">
                     {note}
                   </li>

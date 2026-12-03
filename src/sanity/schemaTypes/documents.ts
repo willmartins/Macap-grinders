@@ -6,11 +6,13 @@ import {
   DocumentIcon,
   DocumentTextIcon,
   EnvelopeIcon,
+  HelpCircleIcon,
   HomeIcon,
   LinkIcon,
   OlistIcon,
   PinIcon,
   TagIcon,
+  ThListIcon,
   UserIcon,
 } from "@/sanity/icons";
 import { defineArrayMember, defineField, defineType } from "sanity";
@@ -687,6 +689,7 @@ export const grinder = defineType({
     { name: "content", title: "Content", default: true },
     { name: "media", title: "Images" },
     { name: "specs", title: "Specifications" },
+    { name: "compare", title: "Compare" },
     { name: "related", title: "Related" },
     { name: "search", title: "Search" },
   ],
@@ -869,6 +872,14 @@ export const grinder = defineType({
           preview: { select: { title: "label", subtitle: "value" } },
         }),
       ],
+    }),
+    defineField({
+      name: "comparisonProfile",
+      title: "Comparison profile",
+      type: "comparisonProfile",
+      group: "compare",
+      description:
+        "Optional. Practical notes for the compare tool. Leave every field empty until the wording has been checked. Empty fields are left out of the page.",
     }),
     defineField({
       name: "faqs",
@@ -1394,6 +1405,152 @@ export const experiment = defineType({
   preview: { select: { title: "name", subtitle: "status" } },
 });
 
+const topicKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Why a difference matters in practice. The compare tool only shows a topic it knows how to match. */
+export const comparisonConcept = defineType({
+  name: "comparisonConcept",
+  title: "Comparison concept",
+  type: "document",
+  icon: HelpCircleIcon,
+  fields: [
+    languageField,
+    defineField({
+      name: "title",
+      title: "Title",
+      type: "string",
+      description: "The name of the difference, for example Timed dosing and grind-by-weight.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "topic",
+      title: "Topic",
+      type: "slug",
+      description:
+        "The key the compare tool matches. Use timed-vs-grind-by-weight, burr-size, flat-vs-conical, touchscreen-vs-dial or doser-vs-on-demand. Another key is kept, and is not shown until the site knows how to match it.",
+      options: { source: "title", maxLength: 96 },
+      validation: (rule) =>
+        rule.required().custom(async (topic, context) => {
+          const current = topic?.current;
+          if (!current) return true;
+          if (!topicKey.test(current)) return "Use lower case letters, numbers and hyphens.";
+          const id = (context.document?._id || "").replace(/^drafts\./, "");
+          const client = context.getClient({ apiVersion: "2026-02-01" });
+          const taken = await client.fetch<number>(
+            `count(*[_type == "comparisonConcept" && topic.current == $topic && !(_id in [$id, "drafts." + $id])])`,
+            { topic: current, id },
+          );
+          return taken === 0 || "Another concept already uses this topic.";
+        }),
+    }),
+    defineField({
+      name: "summary",
+      title: "Summary",
+      type: "text",
+      rows: 3,
+      description: "One or two plain sentences on why this difference matters in practice.",
+      validation: (rule) => rule.required().max(320),
+    }),
+    defineField({
+      name: "guidance",
+      title: "Guidance",
+      type: "array",
+      description: "Optional short points. One idea each. Shown under the summary when this topic applies.",
+      of: [
+        defineArrayMember({
+          type: "string",
+          validation: (rule) => rule.required().max(180),
+        }),
+      ],
+      validation: (rule) => rule.max(4),
+    }),
+  ],
+  preview: { select: { title: "title", subtitle: "topic.current" } },
+});
+
+/** A written comparison for one exact pair or trio. It replaces the automatic notes for that set. */
+export const modelComparison = defineType({
+  name: "modelComparison",
+  title: "Model comparison",
+  type: "document",
+  icon: ThListIcon,
+  fields: [
+    languageField,
+    defineField({
+      name: "title",
+      title: "Title",
+      type: "string",
+      description: "The name in Studio, for example Supra 83 and Supra 83 G Series.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "grinders",
+      title: "Grinders",
+      type: "array",
+      description: "The two or three models this comparison is about. The visitor has to have selected exactly this set.",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "grinder" }] })],
+      validation: (rule) => rule.required().min(2).max(3).unique(),
+    }),
+    defineField({
+      name: "headline",
+      title: "Headline",
+      type: "string",
+      description: "The line a visitor reads first. For example: Same grinder underneath. The G Series adds grind-by-weight.",
+      validation: (rule) => rule.required().max(160),
+    }),
+    defineField({
+      name: "summary",
+      title: "Summary",
+      type: "text",
+      rows: 4,
+      description: "A short explanation of the difference, in plain sentences.",
+      validation: (rule) => rule.required().max(400),
+    }),
+    defineField({
+      name: "verdicts",
+      title: "Who each suits",
+      type: "array",
+      description: "Optional. One short sentence for each grinder in this comparison, saying who should choose it.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "comparisonVerdict",
+          fields: [
+            defineField({
+              name: "grinder",
+              title: "Grinder",
+              type: "reference",
+              to: [{ type: "grinder" }],
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "chooseIf",
+              title: "Choose this if",
+              type: "string",
+              description: "A short sentence, for example you want grind-by-weight on a busy bar.",
+              validation: (rule) => rule.required().max(160),
+            }),
+          ],
+          preview: { select: { title: "grinder.name", subtitle: "chooseIf" } },
+        }),
+      ],
+      validation: (rule) =>
+        rule.max(3).custom((verdicts, context) => {
+          const items = (verdicts || []) as Array<{ grinder?: { _ref?: string } } | undefined>;
+          const refs = items.map((item) => item?.grinder?._ref).filter((ref): ref is string => Boolean(ref));
+          if (new Set(refs).size !== refs.length) return "Each grinder can only have one line.";
+          const parent = context.parent as { grinders?: Array<{ _ref?: string }> } | undefined;
+          const allowed = new Set((parent?.grinders || []).map((item) => item._ref).filter((ref): ref is string => Boolean(ref)));
+          if (allowed.size && refs.some((ref) => !allowed.has(ref))) {
+            return "Each line has to be one of the grinders in this comparison.";
+          }
+          return true;
+        }),
+    }),
+  ],
+  preview: { select: { title: "title", subtitle: "headline" } },
+});
+
 export const documentTypes = [
   siteSettings,
   homePage,
@@ -1412,4 +1569,6 @@ export const documentTypes = [
   redirect,
   distributor,
   experiment,
+  comparisonConcept,
+  modelComparison,
 ];

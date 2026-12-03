@@ -5,7 +5,8 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { GrinderGrid } from "@/components/grinders/grinder-card";
 import { CollectionGrid, RangeGrid } from "@/components/grinders/range-card";
 import { FeaturedGrinder } from "@/components/grinders/featured-grinder";
-import { CompareTable, SpecTable } from "@/components/grinders/spec-table";
+import { CompareTable } from "@/components/grinders/compare-table";
+import { SpecTable } from "@/components/grinders/spec-table";
 import { ArticleGrid } from "@/components/knowledge/article-card";
 import { BleedHero, SplitHero } from "@/components/site/bleed-hero";
 import { ImmersiveBand } from "@/components/site/immersive-band";
@@ -14,8 +15,10 @@ import { RichTextBody } from "@/components/site/rich-text";
 import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import { WorldDots } from "@/components/site/world-dots";
-import { explainDifferences } from "@/lib/compare";
-import type { CollectionCard, GrinderCard, RangeCard, Section } from "@/lib/content/types";
+import { compareAdvice } from "@/lib/compare";
+import type { CollectionCard, Grinder, GrinderCard, RangeCard, Section } from "@/lib/content/types";
+import { draftPerspective } from "@/sanity/lib/draft";
+import { loadCompareKnowledge } from "@/sanity/lib/load";
 import { collectionShot, focusFor, pageShots } from "@/lib/imagery";
 import { audiencePages, collectionPath } from "@/lib/paths";
 import { safeHref, telHref } from "@/lib/security";
@@ -126,6 +129,21 @@ function groundFor(section: Section, isLast: boolean, journey?: string): string 
   if (section._type === "ctaBanner" && isLast) return "bg-off-black text-white";
   // An audience page opens on a white hero, so what follows takes a light ground to part from it.
   return journey ? "bg-light-grey" : "bg-white";
+}
+
+async function ComparisonNotes({ grinders }: { grinders: Grinder[] }) {
+  if (grinders.length < 2) return null;
+  const perspective = await draftPerspective();
+  const knowledge = await loadCompareKnowledge(perspective);
+  const notes = compareAdvice(grinders, knowledge);
+  if (!notes.length) return null;
+  return (
+    <ul className="type-body mt-10 grid max-w-3xl gap-4 text-black">
+      {notes.map((note) => (
+        <li key={note}>{note}</li>
+      ))}
+    </ul>
+  );
 }
 
 export function PageBuilder({
@@ -437,11 +455,7 @@ export function PageBuilder({
                 <>
                   <SectionIntro heading={section.heading} intro={section.intro} />
                   <CompareTable grinders={section.grinders} />
-                  <ul className="type-body mt-10 grid max-w-3xl gap-4 text-black">
-                    {explainDifferences(section.grinders).map((note) => (
-                      <li key={note}>{note}</li>
-                    ))}
-                  </ul>
+                  <ComparisonNotes grinders={section.grinders} />
                 </>
               ) : null}
 

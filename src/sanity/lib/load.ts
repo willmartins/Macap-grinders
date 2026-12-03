@@ -19,6 +19,7 @@ import {
 import type {
   ArticleCard,
   Collection,
+  CompareKnowledge,
   Grinder,
   GrinderCard,
   Group,
@@ -38,6 +39,7 @@ import {
   mapArticleCard,
   mapCard,
   mapCollection,
+  mapCompareKnowledge,
   mapGrinder,
   mapJourney,
   mapLegal,
@@ -56,6 +58,7 @@ import {
 } from "@/sanity/lib/map";
 import {
   COLLECTION_QUERY,
+  COMPARE_KNOWLEDGE_QUERY,
   GRINDER_PATH_QUERY,
   GRINDER_QUERY,
   GRINDERS_QUERY,
@@ -213,6 +216,23 @@ export async function loadGrinder(
   }
   const sample = sampleGrinders.find((item) => item.slug === slug);
   return sample ? { sample: true, grinder: sample } : null;
+}
+
+/** Curated compare notes. Missing documents return an empty set, and the pages fall back to the specifications. */
+export async function loadCompareKnowledge(perspective: Perspective): Promise<CompareKnowledge> {
+  "use cache";
+  const empty: CompareKnowledge = { concepts: [], modelComparisons: [] };
+  try {
+    const data = await read({
+      query: COMPARE_KNOWLEDGE_QUERY,
+      perspective,
+      tags: ["comparisonConcept", "modelComparison", "grinder"],
+    });
+    return mapCompareKnowledge(data);
+  } catch (error) {
+    console.error("Macap content: compare knowledge", error);
+    return empty;
+  }
 }
 
 export async function loadCollection(

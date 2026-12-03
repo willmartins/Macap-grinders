@@ -1,4 +1,11 @@
-import type { Grinder } from "@/lib/content/types";
+import type {
+  CompareKnowledge,
+  ComparisonConcept,
+  DosingMethod,
+  Grinder,
+  GrinderCard,
+  ModelComparison,
+} from "@/lib/content/types";
 
 const burrLabel: Record<string, string> = {
   flat: "flat",
@@ -148,4 +155,182 @@ export function compareHref(slugs: string[]): string {
   const unique = [...new Set(slugs.filter(Boolean))].slice(0, 3);
   if (!unique.length) return "/compare";
   return `/compare?m=${unique.join(",")}`;
+}
+
+/** The compare page, the product block and the link all stop at three models. */
+export const compareLimit = 3;
+
+const dosingLabel: Record<DosingMethod, string> = {
+  timed: "timed dosing",
+  "grind-by-weight": "grind-by-weight",
+  doser: "a doser",
+  manual: "manual dosing",
+  "single-dose": "single dosing",
+};
+
+/**
+ * Models to show beside this one. Discontinued models are left out.
+ * Same-range models come first, then the editor's related list, then other
+ * current models for the same audience.
+ */
+export function pickCompareModels(grinder: Grinder, catalogue: GrinderCard[]): GrinderCard[] {
+  const room = compareLimit - 1;
+  const eligible = (item: GrinderCard) => item.slug !== grinder.slug && item.status !== "discontinued";
+  const siblings = catalogue.filter(
+    (item) => eligible(item) && item.groupSlug && item.groupSlug === grinder.groupSlug,
+  );
+  if (siblings.length) return siblings.slice(0, room);
+  const related = grinder.relatedGrinders.filter(eligible);
+  if (related.length) return related.slice(0, room);
+  return catalogue.filter((item) => eligible(item) && item.audience === grinder.audience).slice(0, room);
+}
+
+function joinNames(models: Grinder[]): string {
+  const names = models.map((model) => model.name);
+  if (names.length <= 1) return names[0] || "";
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+function sentence(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
+function sameSet(left: string[], right: string[]): boolean {
+  if (left.length !== right.length) return false;
+  const a = [...left].sort();
+  const b = [...right].sort();
+  return a.every((slug, index) => slug === b[index]);
+}
+
+function uniqueNotes(notes: string[]): string[] {
+  const seen = new Set<string>();
+  return notes.filter((note) => {
+    const key = note.trim();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function matchingComparison(grinders: Grinder[], comparisons: ModelComparison[]): ModelComparison | null {
+  const slugs = grinders.map((grinder) => grinder.slug);
+  return comparisons.find((item) => sameSet(item.grinderSlugs, slugs)) || null;
+}
+
+function modelComparisonNotes(item: ModelComparison, grinders: Grinder[]): string[] {
+  const notes = [sentence(item.headline), sentence(item.summary)];
+  for (const verdict of item.verdicts) {
+    const name = grinders.find((grinder) => grinder.slug === verdict.grinderSlug)?.name || verdict.grinderName;
+    if (!name || !verdict.chooseIf.trim()) continue;
+    notes.push(`${name}: ${sentence(verdict.chooseIf)}`);
+  }
+  return uniqueNotes(notes);
+}
+
+function profileNotes(grinders: Grinder[]): string[] {
+  const notes: string[] = [];
+  const platforms = new Map<string, Grinder[]>();
+  for (const grinder of grinders) {
+    const key = grinder.comparisonProfile?.sharedPlatform;
+    if (!key) continue;
+    const group = platforms.get(key) || [];
+    group.push(grinder);
+    platforms.set(key, group);
+  }
+  for (const group of platforms.values()) {
+    if (group.length < 2) continue;
+    notes.push(`${joinNames(group)} are the same base grinder.`);
+  }
+
+  const dosed = grinders.filter((grinder) => grinder.comparisonProfile?.dosingMethod);
+  const methods = new Set(dosed.map((grinder) => grinder.comparisonProfile?.dosingMethod));
+  if (methods.size > 1) {
+    const lines = dosed.map((grinder) => {
+      const method = grinder.comparisonProfile?.dosingMethod;
+      return `${grinder.name} uses ${method ? dosingLabel[method] : "another method"}`;
+    });
+    notes.push(`Dosing: ${lines.join(". ")}.`);
+  }
+
+  for (const grinder of grinders) {
+    const profile = grinder.comparisonProfile;
+    if (!profile) continue;
+    if (profile.standoutDifference) notes.push(`${grinder.name}: ${sentence(profile.standoutDifference)}`);
+    if (profile.bestFor) notes.push(`Best for: ${grinder.name} suits ${sentence(profile.bestFor)}`);
+    if (profile.practicalTradeoff) notes.push(`${grinder.name}: ${sentence(profile.practicalTradeoff)}`);
+  }
+  return notes;
+}
+
+function conceptTopics(grinders: Grinder[]): string[] {
+  const topics: string[] = [];
+  const diameters = grinders.flatMap((grinder) =>
+    grinder.specs.burrDiameterMm != null ? [grinder.specs.burrDiameterMm] : [],
+  );
+  if (new Set(diameters).size > 1) topics.push("burr-size");
+
+  const burrs = grinders.flatMap((grinder) => (grinder.specs.burrType ? [grinder.specs.burrType] : []));
+  if (burrs.includes("flat") && burrs.includes("conical")) topics.push("flat-vs-conical");
+
+  const doses = grinders.flatMap((grinder) =>
+    grinder.comparisonProfile?.dosingMethod ? [grinder.comparisonProfile.dosingMethod] : [],
+  );
+  if (doses.includes("timed") && doses.includes("grind-by-weight")) topics.push("timed-vs-grind-by-weight");
+  if (doses.includes("doser") && doses.some((method) => method !== "doser")) topics.push("doser-vs-on-demand");
+
+  const displays = grinders.map((grinder) => (grinder.specs.display || "").toLowerCase());
+  const screen = displays.some((value) => value.includes("touch") || value.includes("screen"));
+  const dial = displays.some((value) => value.includes("dial") || value.includes("knob"));
+  if (screen && dial) topics.push("touchscreen-vs-dial");
+  return topics;
+}
+
+function conceptNotes(grinders: Grinder[], concepts: ComparisonConcept[]): string[] {
+  const wanted = new Set(conceptTopics(grinders));
+  const notes: string[] = [];
+  for (const concept of concepts) {
+    if (!wanted.has(concept.topic)) continue;
+    notes.push(`${concept.title}: ${sentence(concept.summary)}`);
+    for (const point of concept.guidance) {
+      if (point.trim()) notes.push(sentence(point));
+    }
+  }
+  return notes;
+}
+
+function profileIsSet(grinders: Grinder[]): boolean {
+  return grinders.some((grinder) => {
+    const profile = grinder.comparisonProfile;
+    return Boolean(
+      profile?.sharedPlatform ||
+        profile?.dosingMethod ||
+        profile?.standoutDifference ||
+        profile?.bestFor ||
+        profile?.practicalTradeoff,
+    );
+  });
+}
+
+/**
+ * Notes for the compare tool, in priority order:
+ * a curated comparison for this exact set, then structured profiles and
+ * matching concepts, then the specification differences.
+ * With nothing published, the result is the specification notes alone.
+ */
+export function compareAdvice(grinders: Grinder[], knowledge?: CompareKnowledge | null): string[] {
+  if (grinders.length < 2) return [];
+  const curated = matchingComparison(grinders, knowledge?.modelComparisons || []);
+  if (curated) {
+    const notes = modelComparisonNotes(curated, grinders);
+    if (notes.length) return notes;
+  }
+  const facts = explainDifferences(grinders);
+  if (!profileIsSet(grinders)) return facts;
+  const editorial = uniqueNotes([...profileNotes(grinders), ...conceptNotes(grinders, knowledge?.concepts || [])]);
+  if (!editorial.length) return facts;
+  const overview = facts.length === 1 && facts[0]?.startsWith("Overview:");
+  return uniqueNotes(overview ? editorial : [...editorial, ...facts]);
 }
