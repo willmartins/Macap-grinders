@@ -49,6 +49,18 @@ export function websiteJsonLd(): JsonLdNode {
   };
 }
 
+export function webPageJsonLd(input: { name: string; description: string; path: string }): JsonLdNode {
+  return defined({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: input.name,
+    description: input.description || undefined,
+    url: new URL(input.path, getSiteUrl()).toString(),
+    inLanguage: "en-GB",
+    isPartOf: { "@type": "WebSite", name: siteName, url: getSiteUrl() },
+  });
+}
+
 export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>): JsonLdNode {
   return {
     "@context": "https://schema.org",

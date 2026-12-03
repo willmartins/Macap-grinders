@@ -10,6 +10,7 @@ import type {
   CompareKnowledge,
   ComparisonProfile,
   ComparisonVerdict,
+  DealersPage,
   DosingMethod,
   ExtraSpec,
   FaqItem,
@@ -42,7 +43,7 @@ import type {
 import { dosingMethods } from "@/lib/content/types";
 import type { FeatureCardItem, FeatureGround, FeatureIconName } from "@/components/site/feature-card";
 import type { FeatureBackground, FeatureKind, FeatureTileItem } from "@/components/site/feature-tile";
-import { safeHref } from "@/lib/security";
+import { safeHref, sanityFileUrl } from "@/lib/security";
 import { imageUrl } from "@/sanity/lib/image";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -795,6 +796,53 @@ export function mapSections(value: unknown): Section[] {
     const section = mapSection(item);
     return section ? [section] : [];
   });
+}
+
+export function mapDealers(value: unknown): DealersPage | null {
+  if (!isRecord(value)) return null;
+  const title = display(value.title).trim();
+  if (!title) return null;
+  const points = list(value.whyPartnerPoints).flatMap((item, index) => {
+    if (!isRecord(item)) return [];
+    const pointTitle = display(item.title).trim();
+    const description = display(item.description).trim();
+    if (!pointTitle || !description) return [];
+    return [{ _key: logic(item._key) || `point-${index}`, title: pointTitle, description }];
+  });
+  const groups = list(value.heroProductGroups).flatMap((item, index) => {
+    if (!isRecord(item)) return [];
+    const groupTitle = display(item.title).trim();
+    if (!groupTitle) return [];
+    return [
+      {
+        _key: logic(item._key) || `group-${index}`,
+        title: groupTitle,
+        summary: display(item.summary).trim(),
+        grinders: mapCards(item.grinders),
+      },
+    ];
+  });
+  const filename = display(value.dealerPackFilename).trim();
+  return {
+    sample: false,
+    title,
+    introduction: display(value.introduction).trim(),
+    heroCtaLabel: display(value.heroCtaLabel).trim() || "Request the dealer pack",
+    whyPartnerHeading: display(value.whyPartnerHeading).trim() || "Why partner with Macap",
+    whyPartnerPoints: points,
+    heroProductsHeading: display(value.heroProductsHeading).trim() || "Hero commercial grinders",
+    heroProductsIntro: display(value.heroProductsIntro).trim(),
+    heroProductGroups: groups,
+    formHeading: display(value.formHeading).trim() || "Request the dealer information pack",
+    formIntroduction: display(value.formIntroduction).trim(),
+    formSubmitLabel: display(value.formSubmitLabel).trim() || "Send me the dealer pack",
+    dealerPack: {
+      url: sanityFileUrl(logic(value.dealerPackUrl)),
+      filename: filename || null,
+      title: display(value.dealerPackTitle).trim() || "Dealer information pack",
+    },
+    seo: mapSeo(value),
+  };
 }
 
 export function mapPage(value: unknown): PageDocument | null {

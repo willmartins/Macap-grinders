@@ -461,3 +461,40 @@ export type Journey = PageDocument & {
   slug: string;
   audience: Audience;
 };
+
+export type DealerPoint = {
+  _key: string;
+  title: string;
+  description: string;
+};
+
+export type DealerProductGroup = {
+  _key: string;
+  title: string;
+  summary: string;
+  grinders: GrinderCard[];
+};
+
+export type DealerPack = {
+  url: string | null;
+  filename: string | null;
+  title: string;
+};
+
+/** The Become a dealer page. `sample` is true when dealersPage is not published. */
+export type DealersPage = {
+  sample: boolean;
+  title: string;
+  introduction: string;
+  heroCtaLabel: string;
+  whyPartnerHeading: string;
+  whyPartnerPoints: DealerPoint[];
+  heroProductsHeading: string;
+  heroProductsIntro: string;
+  heroProductGroups: DealerProductGroup[];
+  formHeading: string;
+  formIntroduction: string;
+  formSubmitLabel: string;
+  dealerPack: DealerPack;
+  seo: SeoFields;
+};

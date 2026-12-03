@@ -2,9 +2,10 @@ import { Suspense } from "react";
 
 import { JsonLd } from "@/components/site/json-ld";
 import { ContentPage } from "@/components/site/content-page";
+import { TextLink } from "@/components/site/text-link";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
-import { audiencePages } from "@/lib/paths";
+import { audiencePages, dealersPath } from "@/lib/paths";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadJourney, loadRanges, loadShell } from "@/sanity/lib/load";
 
@@ -43,6 +44,21 @@ async function AudienceContent() {
           ),
         }}
       />
+      <section className="section border-t border-silver" aria-labelledby="become-a-dealer">
+        <div className="frame flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl">
+            <h2 id="become-a-dealer" className="type-h3 text-black">
+              Sell Macap grinders
+            </h2>
+            <p className="type-body mt-2 text-grey">
+              Request the dealer information pack to explore partnering with Macap in your market.
+            </p>
+          </div>
+          <TextLink href={dealersPath} className="type-body font-semibold text-black link-underline">
+            Become a dealer
+          </TextLink>
+        </div>
+      </section>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Macap", path: "/" },

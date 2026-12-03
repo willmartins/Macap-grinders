@@ -182,6 +182,51 @@ export const JOURNEY_QUERY = defineQuery(`*[_type == "journeyPage" && slug.curre
   ${seoFields}
 }`);
 
+export const DEALERS_QUERY = defineQuery(`*[_id == "dealersPage"][0]{
+  title,
+  introduction,
+  heroCtaLabel,
+  whyPartnerHeading,
+  whyPartnerPoints[]{ _key, title, description },
+  heroProductsHeading,
+  heroProductsIntro,
+  heroProductGroups[]{
+    _key,
+    title,
+    summary,
+    grinders[]->{
+      _id,
+      name,
+      "slug": slug.current,
+      audience,
+      status,
+      shortDescription,
+      "groupName": group->name,
+      "groupSlug": group->slug.current,
+      "burrDiameterMm": specs.burrDiameterMm,
+      "burrType": specs.burrType,
+      "grindType": specs.grindType,
+      "motorPowerW": specs.motorPowerW,
+      "imageAlt": heroImage.alt,
+      "heroImage": heroImage${sanityImage}
+    }
+  },
+  formHeading,
+  formIntroduction,
+  formSubmitLabel,
+  dealerPackTitle,
+  "dealerPackUrl": dealerPackPdf.asset->url,
+  "dealerPackFilename": dealerPackPdf.asset->originalFilename,
+  ${seoFields}
+}`);
+
+/** Catalogue records for the fallback dealer groups, when dealersPage is not published. */
+export const DEALER_GRINDERS_QUERY = defineQuery(`*[
+  _type == "grinder" &&
+  language == "en-GB" &&
+  slug.current in ["supra-68", "supra-83", "supra-68-g-series", "supra-83-g-series", "mi40-pro"]
+]${card}`);
+
 export const SIMPLE_PAGE_QUERY = defineQuery(`*[_id == $id][0]{
   title,
   introduction,
@@ -362,13 +407,14 @@ export const COMPARE_KNOWLEDGE_QUERY = defineQuery(`{
 
 export const SITEMAP_QUERY = defineQuery(`{
   "pages": *[
-    _id in ["homePage", "aboutPage", "contactPage", "knowledgeHubPage", "grindersIndexPage"]
+    _id in ["homePage", "aboutPage", "contactPage", "dealersPage", "knowledgeHubPage", "grindersIndexPage"]
     || (_type == "journeyPage" && slug.current in ["home-grinders", "professional"] && language == "en-GB")
   ]{
     "path": select(
       _id == "homePage" => "/",
       _id == "aboutPage" => "/about",
       _id == "contactPage" => "/contact",
+      _id == "dealersPage" => "/dealers",
       _id == "knowledgeHubPage" => "/knowledge",
       _id == "grindersIndexPage" => "/grinders",
       _type == "journeyPage" && slug.current == "home-grinders" => "/grinders/home",

@@ -14,6 +14,9 @@ import type { Audience } from "@/lib/content/types";
 
 export const grindersPath = "/grinders";
 
+/** Dealer information and the dealer pack request. */
+export const dealersPath = "/dealers";
+
 export const audiencePages: Record<Audience, { path: string; label: string; slug: "home-grinders" | "professional" }> = {
   home: { path: "/grinders/home", label: "Home grinders", slug: "home-grinders" },
   business: { path: "/grinders/professional", label: "Professional grinders", slug: "professional" },

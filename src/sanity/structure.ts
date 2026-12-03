@@ -6,6 +6,7 @@ import {
   DocumentIcon,
   EnvelopeIcon,
   HelpCircleIcon,
+  UserIcon,
   HomeIcon,
   LinkIcon,
   OlistIcon,
@@ -60,6 +61,10 @@ export const structure: StructureResolver = (S) =>
         .title("Contact")
         .icon(EnvelopeIcon)
         .child(S.document().schemaType("contactPage").documentId("contactPage").title("Contact")),
+      S.listItem()
+        .title("Become a dealer")
+        .icon(UserIcon)
+        .child(S.document().schemaType("dealersPage").documentId("dealersPage").title("Become a dealer")),
       S.documentTypeListItem("distributor").title("Distributors").icon(PinIcon),
       S.divider(),
       S.listItem()
