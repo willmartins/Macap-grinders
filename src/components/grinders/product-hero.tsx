@@ -37,6 +37,9 @@ export function ProductHero({
         aria-hidden="true"
       />
 
+      {/* Dot texture, blended into the lighting above and strongest behind the grinder */}
+      <div className="hero-texture pointer-events-none absolute inset-0 z-0" aria-hidden="true" />
+
       {/*
         One photograph for both layouts, so the browser fetches it once.
 

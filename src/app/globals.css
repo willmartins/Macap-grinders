@@ -2652,3 +2652,22 @@ video.immersive-card-image {
 .feature-bg-dark-gradient {
   background: linear-gradient(155deg, #1a1a1a 0%, #090909 48%, #000000 100%);
 }
+
+/*
+  Dot texture for the dark grinder hero. Two offset grids of fine dots, drawn as faint
+  white. It is screen-blended so it only lifts the black, and the mask follows the
+  ambient light behind the grinder: strongest there, fading to almost nothing at the
+  left edge, so the texture reads as part of the glow and not as a layer on top.
+*/
+.hero-texture {
+  background:
+    radial-gradient(rgb(255 255 255 / 0.5) 15%, transparent 16%) 0 0,
+    radial-gradient(rgb(255 255 255 / 0.5) 15%, transparent 16%) 5px 5px,
+    radial-gradient(rgb(255 255 255 / 0.2) 15%, transparent 20%) 0 1px,
+    radial-gradient(rgb(255 255 255 / 0.2) 15%, transparent 20%) 5px 6px;
+  background-size: 10px 10px;
+  mix-blend-mode: screen;
+  opacity: 0.14;
+  -webkit-mask-image: radial-gradient(circle at 75% 50%, #000 0%, rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.08) 85%);
+  mask-image: radial-gradient(circle at 75% 50%, #000 0%, rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.08) 85%);
+}
