@@ -31,9 +31,13 @@ export function ProductHero({
 }) {
   return (
     <header className="relative isolate grid [--hero-photo-w:min(66vw,calc((max(calc(100dvh-var(--chrome-h)),36rem)-2rem)*0.82))] [--hero-photo-right:max(calc(var(--frame-inset)+(100vw-2*var(--frame-inset))/4-var(--hero-photo-w)/2),calc(var(--hero-photo-w)*-0.2))] h-[max(calc(100dvh-var(--chrome-h)),36rem)] w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] overflow-hidden bg-off-black text-white wide:flex">
-      {/* Background ambient lighting */}
+      {/*
+        Background ambient lighting. The radius is capped, so on a large screen the glow
+        stays a pool behind the grinder and the rest of the hero stays dark. On a phone it
+        is 75vw, close to what the old proportional size gave there.
+      */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 bg-radial-[circle_at_75%_50%] from-white/8 to-transparent to-65%"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_min(28rem,75vw)_at_75%_50%,rgb(255_255_255/0.08),transparent)]"
         aria-hidden="true"
       />
 
