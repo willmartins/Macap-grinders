@@ -201,7 +201,8 @@ export function PageBuilder({
               className={index === 0 ? "btn" : "btn btn-secondary"}
             />
           ));
-          if (section.imageUrl) {
+          // The home and professional pages open on words alone, so the models come sooner.
+          if (section.imageUrl && !journey) {
             return (
               <BleedHero
                 key={section._key}
