@@ -1,4 +1,5 @@
 import { dealersCopy } from "@/lib/content/dealers-copy";
+import { homeBand } from "@/lib/content/home-band";
 import { sampleGrinderCards } from "@/lib/content/sample";
 import type { DealersPage, GrinderCard } from "@/lib/content/types";
 
@@ -19,14 +20,11 @@ export function sampleDealersPage(): DealersPage {
     heroCtaLabel: dealersCopy.heroCtaLabel,
     whyPartnerHeading: dealersCopy.whyPartnerHeading,
     whyPartnerPoints: dealersCopy.whyPartnerPoints.map((point) => ({ ...point })),
+    photoBand: homeBand,
+    photoBandIsSample: true,
     heroProductsHeading: dealersCopy.heroProductsHeading,
     heroProductsIntro: dealersCopy.heroProductsIntro,
-    heroProductGroups: dealersCopy.heroProductGroups.map((group) => ({
-      _key: group._key,
-      title: group.title,
-      summary: group.summary,
-      grinders: cards(group.slugs),
-    })),
+    featuredGrinders: cards(dealersCopy.featuredSlugs),
     formHeading: dealersCopy.formHeading,
     formIntroduction: dealersCopy.formIntroduction,
     formSubmitLabel: dealersCopy.formSubmitLabel,

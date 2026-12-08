@@ -590,19 +590,14 @@ export type DealersPage = {
     _type: "whyPartnerPoint";
     _key: string;
   }>;
+  photoBand?: ImmersiveBand;
   heroProductsHeading: string;
   heroProductsIntro?: string;
-  heroProductGroups?: Array<{
-    title: string;
-    summary: string;
-    grinders?: Array<
-      {
-        _key: string;
-      } & GrinderReference
-    >;
-    _type: "heroProductGroup";
-    _key: string;
-  }>;
+  featuredGrinders?: Array<
+    {
+      _key: string;
+    } & GrinderReference
+  >;
   formHeading: string;
   formIntroduction: string;
   formSubmitLabel: string;
@@ -613,6 +608,31 @@ export type DealersPage = {
   };
   dealerPackTitle?: string;
   seo?: Seo;
+};
+
+export type ImmersiveBand = {
+  _type: "immersiveBand";
+  eyebrow?: string;
+  heading: string;
+  text?: string;
+  image: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  link?: Link;
+  cards?: Array<{
+    title: string;
+    text?: string;
+    image: BandCardImage;
+    video?: Video;
+    href?: string;
+    _type: "bandCard";
+    _key: string;
+  }>;
 };
 
 export type ContactPage = {
@@ -944,31 +964,6 @@ export type DistributorLocator = {
   heading: string;
   text?: string;
   link: Link;
-};
-
-export type ImmersiveBand = {
-  _type: "immersiveBand";
-  eyebrow?: string;
-  heading: string;
-  text?: string;
-  image: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  link?: Link;
-  cards?: Array<{
-    title: string;
-    text?: string;
-    image: BandCardImage;
-    video?: Video;
-    href?: string;
-    _type: "bandCard";
-    _key: string;
-  }>;
 };
 
 export type FeaturedGrinder = {
@@ -1487,6 +1482,7 @@ export type AllSanitySchemaTypes =
   | GrindersIndexPage
   | KnowledgeHubPage
   | DealersPage
+  | ImmersiveBand
   | ContactPage
   | AboutPage
   | HomePage
@@ -1504,7 +1500,6 @@ export type AllSanitySchemaTypes =
   | ComparisonTable
   | SpecTable
   | DistributorLocator
-  | ImmersiveBand
   | FeaturedGrinder
   | GrinderGroupReference
   | Grinder
@@ -6094,7 +6089,7 @@ export type JOURNEY_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: DEALERS_QUERY
-// Query: *[_id == "dealersPage"][0]{  title,  introduction,  heroCtaLabel,  whyPartnerHeading,  whyPartnerPoints[]{ _key, title, description },  heroProductsHeading,  heroProductsIntro,  heroProductGroups[]{    _key,    title,    summary,    grinders[]->{      _id,      name,      "slug": slug.current,      audience,      status,      shortDescription,      "groupName": group->name,      "groupSlug": group->slug.current,      "burrDiameterMm": specs.burrDiameterMm,      "burrType": specs.burrType,      "grindType": specs.grindType,      "motorPowerW": specs.motorPowerW,      "imageAlt": heroImage.alt,      "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }    }  },  formHeading,  formIntroduction,  formSubmitLabel,  dealerPackTitle,  "dealerPackUrl": dealerPackPdf.asset->url,  "dealerPackFilename": dealerPackPdf.asset->originalFilename,    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_id == "dealersPage"][0]{  title,  introduction,  heroCtaLabel,  whyPartnerHeading,  whyPartnerPoints[]{ _key, title, description },  heroProductsHeading,  heroProductsIntro,  featuredGrinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  photoBand{    eyebrow, heading, text,    "imageAlt": image.alt,    "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    link{ _key, label, href },    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } }  },  formHeading,  formIntroduction,  formSubmitLabel,  dealerPackTitle,  "dealerPackUrl": dealerPackPdf.asset->url,  "dealerPackFilename": dealerPackPdf.asset->originalFilename,    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type DEALERS_QUERY_RESULT =
   | {
       title: null;
@@ -6104,7 +6099,8 @@ export type DEALERS_QUERY_RESULT =
       whyPartnerPoints: null;
       heroProductsHeading: null;
       heroProductsIntro: null;
-      heroProductGroups: null;
+      featuredGrinders: null;
+      photoBand: null;
       formHeading: null;
       formIntroduction: null;
       formSubmitLabel: null;
@@ -6125,7 +6121,8 @@ export type DEALERS_QUERY_RESULT =
       whyPartnerPoints: null;
       heroProductsHeading: null;
       heroProductsIntro: null;
-      heroProductGroups: null;
+      featuredGrinders: null;
+      photoBand: null;
       formHeading: null;
       formIntroduction: null;
       formSubmitLabel: null;
@@ -6146,7 +6143,8 @@ export type DEALERS_QUERY_RESULT =
       whyPartnerPoints: null;
       heroProductsHeading: null;
       heroProductsIntro: null;
-      heroProductGroups: null;
+      featuredGrinders: null;
+      photoBand: null;
       formHeading: null;
       formIntroduction: null;
       formSubmitLabel: null;
@@ -6167,7 +6165,8 @@ export type DEALERS_QUERY_RESULT =
       whyPartnerPoints: null;
       heroProductsHeading: null;
       heroProductsIntro: null;
-      heroProductGroups: null;
+      featuredGrinders: null;
+      photoBand: null;
       formHeading: null;
       formIntroduction: null;
       formSubmitLabel: null;
@@ -6194,7 +6193,8 @@ export type DEALERS_QUERY_RESULT =
       whyPartnerPoints: null;
       heroProductsHeading: null;
       heroProductsIntro: null;
-      heroProductGroups: null;
+      featuredGrinders: null;
+      photoBand: null;
       formHeading: null;
       formIntroduction: null;
       formSubmitLabel: null;
@@ -6221,7 +6221,8 @@ export type DEALERS_QUERY_RESULT =
       whyPartnerPoints: null;
       heroProductsHeading: null;
       heroProductsIntro: null;
-      heroProductGroups: null;
+      featuredGrinders: null;
+      photoBand: null;
       formHeading: null;
       formIntroduction: null;
       formSubmitLabel: null;
@@ -6252,33 +6253,61 @@ export type DEALERS_QUERY_RESULT =
       }> | null;
       heroProductsHeading: string;
       heroProductsIntro: string | null;
-      heroProductGroups: Array<{
-        _key: string;
-        title: string;
-        summary: string;
-        grinders: Array<{
-          _id: string;
-          name: string;
-          slug: string;
-          audience: "business" | "home";
-          status: "current" | "discontinued" | "new";
-          shortDescription: string;
-          groupName: string;
-          groupSlug: string;
-          burrDiameterMm: number | null;
-          burrType: "conical" | "flat" | null;
-          grindType: "both" | "espresso" | "filter" | null;
-          motorPowerW: number | null;
-          imageAlt: string | null;
-          heroImage: {
-            alt: string | null;
+      featuredGrinders: Array<{
+        _id: string;
+        name: string;
+        slug: string;
+        audience: "business" | "home";
+        status: "current" | "discontinued" | "new";
+        shortDescription: string;
+        groupName: string;
+        groupSlug: string;
+        burrDiameterMm: number | null;
+        burrType: "conical" | "flat" | null;
+        grindType: "both" | "espresso" | "filter" | null;
+        motorPowerW: number | null;
+        imageAlt: string | null;
+        heroImage: {
+          alt: string | null;
+          asset: SanityImageAssetReference | null;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          lqip: string | null;
+        } | null;
+      }> | null;
+      photoBand: {
+        eyebrow: string | null;
+        heading: string;
+        text: string | null;
+        imageAlt: string | null;
+        image: {
+          alt: string | null;
+          asset: SanityImageAssetReference | null;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          lqip: string | null;
+        };
+        link: {
+          _key: null;
+          label: string;
+          href: string;
+        } | null;
+        cards: Array<{
+          _key: string;
+          title: string;
+          text: string | null;
+          href: string | null;
+          videoUrl: string | null;
+          imageAlt: string;
+          image: {
+            alt: string;
             asset: SanityImageAssetReference | null;
             crop: SanityImageCrop | null;
             hotspot: SanityImageHotspot | null;
             lqip: string | null;
-          } | null;
+          };
         }> | null;
-      }> | null;
+      } | null;
       formHeading: string;
       formIntroduction: string;
       formSubmitLabel: string;

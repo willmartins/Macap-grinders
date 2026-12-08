@@ -49,31 +49,14 @@ export const dealersCopy = {
   ],
   heroProductsHeading: "Hero commercial grinders",
   heroProductsIntro: "",
-  heroProductGroups: [
-    {
-      _key: "supra",
-      title: "Supra",
-      summary:
-        "Flagship commercial on-demand grinders with 68 mm (550 W, 3.8 to 4.5 g/s) or 83 mm (750 W, 5.5 to 6 g/s) flat burrs, a 3.5 inch touchscreen, Coffee Targeting System and Fast Opening System.",
-      slugs: ["supra-68", "supra-83"],
-      documents: ["grinder-supra-68", "grinder-supra-83"],
-    },
-    {
-      _key: "supra-g",
-      title: "Supra G Series",
-      summary:
-        "The Supra platform with Macap's grind-by-weight system, adding Instant Tare Technology and Smart Dose Recognition for accurate, fast dosing.",
-      slugs: ["supra-68-g-series", "supra-83-g-series"],
-      documents: ["grinder-supra-68-g-series", "grinder-supra-83-g-series"],
-    },
-    {
-      _key: "mi40",
-      title: "MI40 Pro",
-      summary:
-        "The fastest grinder in the MI Line, combining 65 mm flat burrs and a 600 W motor (3.5 to 4 g/s) with a 3.5 inch touchscreen, hands-free filter support, IP68 activation button and pull-out plate.",
-      slugs: ["mi40-pro"],
-      documents: ["grinder-mi40-pro"],
-    },
+  /** Catalogue order for the single row, until dealersPage names its own. */
+  featuredSlugs: ["supra-68", "supra-83", "supra-68-g-series", "supra-83-g-series", "mi40-pro"],
+  featuredDocuments: [
+    "grinder-supra-68",
+    "grinder-supra-83",
+    "grinder-supra-68-g-series",
+    "grinder-supra-83-g-series",
+    "grinder-mi40-pro",
   ],
   formHeading: "Request the dealer information pack",
   formIntroduction:
@@ -100,12 +83,7 @@ export const dealersPageInitialValue = {
   whyPartnerHeading: dealersCopy.whyPartnerHeading,
   whyPartnerPoints: dealersCopy.whyPartnerPoints.map((point) => ({ ...point })),
   heroProductsHeading: dealersCopy.heroProductsHeading,
-  heroProductGroups: dealersCopy.heroProductGroups.map((group) => ({
-    _key: group._key,
-    title: group.title,
-    summary: group.summary,
-    grinders: grinderRefs(group.documents),
-  })),
+  featuredGrinders: grinderRefs(dealersCopy.featuredDocuments),
   formHeading: dealersCopy.formHeading,
   formIntroduction: dealersCopy.formIntroduction,
   formSubmitLabel: dealersCopy.formSubmitLabel,

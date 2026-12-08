@@ -173,10 +173,7 @@ export function loadContact(perspective: Perspective) {
   return loadSimple("contactPage", perspective, sampleContact);
 }
 
-const dealerHeroSlugs = dealersCopy.heroProductGroups.map((group) => ({
-  key: group._key,
-  slugs: group.slugs,
-}));
+const dealerHeroSlugs = dealersCopy.featuredSlugs;
 
 async function attachLiveDealerGrinders(perspective: Perspective, page: DealersPage): Promise<DealersPage> {
   try {
@@ -191,19 +188,12 @@ async function attachLiveDealerGrinders(perspective: Perspective, page: DealersP
       if (card) live.set(card.slug, card);
     }
     if (!live.size) return page;
+    const sample = new Map(page.featuredGrinders.map((card) => [card.slug, card]));
     return {
       ...page,
-      heroProductGroups: page.heroProductGroups.map((group) => {
-        const spec = dealerHeroSlugs.find((item) => item.key === group._key);
-        if (!spec) return group;
-        const sample = new Map(group.grinders.map((card) => [card.slug, card]));
-        return {
-          ...group,
-          grinders: spec.slugs.flatMap((slug) => {
-            const card = live.get(slug) || sample.get(slug);
-            return card ? [card] : [];
-          }),
-        };
+      featuredGrinders: dealerHeroSlugs.flatMap((slug) => {
+        const card = live.get(slug) || sample.get(slug);
+        return card ? [card] : [];
       }),
     };
   } catch (error) {

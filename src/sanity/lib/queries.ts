@@ -190,26 +190,13 @@ export const DEALERS_QUERY = defineQuery(`*[_id == "dealersPage"][0]{
   whyPartnerPoints[]{ _key, title, description },
   heroProductsHeading,
   heroProductsIntro,
-  heroProductGroups[]{
-    _key,
-    title,
-    summary,
-    grinders[]->{
-      _id,
-      name,
-      "slug": slug.current,
-      audience,
-      status,
-      shortDescription,
-      "groupName": group->name,
-      "groupSlug": group->slug.current,
-      "burrDiameterMm": specs.burrDiameterMm,
-      "burrType": specs.burrType,
-      "grindType": specs.grindType,
-      "motorPowerW": specs.motorPowerW,
-      "imageAlt": heroImage.alt,
-      "heroImage": heroImage${sanityImage}
-    }
+  featuredGrinders[]->${card},
+  photoBand{
+    eyebrow, heading, text,
+    "imageAlt": image.alt,
+    "image": image${sanityImage},
+    link${link},
+    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} }
   },
   formHeading,
   formIntroduction,

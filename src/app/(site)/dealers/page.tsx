@@ -3,8 +3,9 @@ import { Suspense } from "react";
 
 import { DealerEnquiryForm } from "@/components/dealers/dealer-enquiry-form";
 import { DealerPackLink } from "@/components/dealers/dealer-pack-link";
-import { GrinderGrid } from "@/components/grinders/grinder-card";
+import { GrinderCardView } from "@/components/grinders/grinder-card";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { ImmersiveBand } from "@/components/site/immersive-band";
 import { JsonLd } from "@/components/site/json-ld";
 import { SampleNote } from "@/components/site/sample-note";
 import { SectionHeader } from "@/components/site/section-header";
@@ -66,6 +67,9 @@ async function DealersContent({
       </header>
 
       {page.sample ? <SampleNote /> : null}
+      {page.photoBandIsSample && !page.sample ? <SampleNote /> : null}
+
+      <ImmersiveBand id="dealer-band" band={page.photoBand} />
 
       {page.whyPartnerPoints.length ? (
         <section className="section border-b border-silver bg-white" aria-labelledby="why-partner">
@@ -91,38 +95,38 @@ async function DealersContent({
               title={page.heroProductsHeading}
               description={page.heroProductsIntro || undefined}
             />
-            <div className="mt-12 grid gap-14">
-              {page.heroProductGroups.map((group) => (
-                <section key={group._key} aria-labelledby={`group-${group._key}`} className="min-w-0">
-                  <h3 id={`group-${group._key}`} className="type-h3 text-black">
-                    {group.title}
-                  </h3>
-                  {group.summary ? <p className="type-body mt-3 max-w-3xl text-grey">{group.summary}</p> : null}
-                  {group.grinders.length ? (
-                    <div className="mt-8">
-                      <GrinderGrid grinders={group.grinders} />
-                    </div>
-                  ) : null}
-                </section>
-              ))}
-            </div>
+            {page.featuredGrinders.length ? (
+              <ul className="machine-grid machine-grid-swipe dealer-grinder-row mt-10" aria-label={page.heroProductsHeading}>
+                {page.featuredGrinders.map((grinder) => (
+                  <li key={grinder.id}>
+                    <GrinderCardView grinder={grinder} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </section>
       ) : null}
 
       <section id="dealer-pack-form" className="section" aria-labelledby="dealer-form-heading">
-        <div className="frame">
-          <SectionHeader
-            id="dealer-form-heading"
-            title={page.formHeading}
-            description={page.formIntroduction || undefined}
-            className="mb-10"
-          />
-          <DealerEnquiryForm
-            submitLabel={page.formSubmitLabel}
-            initialSent={enquiry === "sent"}
-            initialNotice={enquiry === "error" ? "Check the form and try again." : ""}
-          />
+        <div className="frame dealer-form-layout">
+          <div className="min-w-0">
+            <h2 id="dealer-form-heading" className="type-h2 text-black">
+              {page.formHeading}
+            </h2>
+            {page.formIntroduction ? <p className="type-lead mt-4 text-grey">{page.formIntroduction}</p> : null}
+            <p className="type-body mt-6 max-w-md text-grey">
+              The dealer information pack covers the commercial range and how Macap works with partners. If the pack is
+              ready, you can download it after you send this form.
+            </p>
+          </div>
+          <div className="dealer-form-card min-w-0">
+            <DealerEnquiryForm
+              submitLabel={page.formSubmitLabel}
+              initialSent={enquiry === "sent"}
+              initialNotice={enquiry === "error" ? "Check the form and try again." : ""}
+            />
+          </div>
         </div>
       </section>
 

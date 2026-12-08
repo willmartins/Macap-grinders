@@ -297,6 +297,13 @@ export const dealersPage = defineType({
       validation: (rule) => rule.min(1),
     }),
     defineField({
+      name: "photoBand",
+      title: "Photo band",
+      type: "immersiveBand",
+      description:
+        "The full-width photograph that fades to black, then the card row. This is the same Photo band block as the front page. Leave it empty and the page keeps the sample band.",
+    }),
+    defineField({
       name: "heroProductsHeading",
       title: "Hero products heading",
       type: "string",
@@ -307,51 +314,22 @@ export const dealersPage = defineType({
       title: "Hero products introduction",
       type: "text",
       rows: 3,
-      description: "Optional. Sits under the heading, before the groups.",
+      description: "Optional. Sits under the heading, above the row of cards.",
     }),
     defineField({
-      name: "heroProductGroups",
-      title: "Hero product groups",
+      name: "featuredGrinders",
+      title: "Featured grinders",
       description:
-        "Group the commercial grinders, for example Supra, Supra G Series and MI40 Pro. Photographs, specifications and links come from the grinder documents. Suggested ids: grinder-supra-68, grinder-supra-83, grinder-supra-68-g-series, grinder-supra-83-g-series, grinder-mi40-pro.",
+        "One row of cards, in this order. Up to five. Photographs, specifications and links come from each grinder. Suggested ids: grinder-supra-68, grinder-supra-83, grinder-supra-68-g-series, grinder-supra-83-g-series, grinder-mi40-pro.",
       type: "array",
       of: [
         defineArrayMember({
-          name: "heroProductGroup",
-          title: "Product group",
-          type: "object",
-          icon: CaseIcon,
-          fields: [
-            defineField({
-              name: "title",
-              title: "Title",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "summary",
-              title: "Summary",
-              type: "text",
-              rows: 4,
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "grinders",
-              title: "Grinders",
-              type: "array",
-              description: "The models in this group, in the order they should appear.",
-              of: [
-                defineArrayMember({
-                  type: "reference",
-                  to: [{ type: "grinder" }],
-                  options: { disableNew: true },
-                }),
-              ],
-            }),
-          ],
-          preview: { select: { title: "title", subtitle: "summary" } },
+          type: "reference",
+          to: [{ type: "grinder" }],
+          options: { disableNew: true },
         }),
       ],
+      validation: (rule) => rule.max(5).unique(),
     }),
     defineField({
       name: "formHeading",

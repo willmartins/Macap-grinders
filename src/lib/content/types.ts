@@ -468,13 +468,6 @@ export type DealerPoint = {
   description: string;
 };
 
-export type DealerProductGroup = {
-  _key: string;
-  title: string;
-  summary: string;
-  grinders: GrinderCard[];
-};
-
 export type DealerPack = {
   url: string | null;
   filename: string | null;
@@ -489,9 +482,12 @@ export type DealersPage = {
   heroCtaLabel: string;
   whyPartnerHeading: string;
   whyPartnerPoints: DealerPoint[];
+  /** The homepage photo band. `photoBandIsSample` is true when this is the fallback. */
+  photoBand: Extract<Section, { _type: "immersiveBand" }>;
+  photoBandIsSample: boolean;
   heroProductsHeading: string;
   heroProductsIntro: string;
-  heroProductGroups: DealerProductGroup[];
+  featuredGrinders: GrinderCard[];
   formHeading: string;
   formIntroduction: string;
   formSubmitLabel: string;
