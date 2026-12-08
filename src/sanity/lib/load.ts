@@ -1,3 +1,5 @@
+import { dealersCopy } from "@/lib/content/dealers-copy";
+import { sampleDealersPage } from "@/lib/content/dealers";
 import {
   sampleAbout,
   sampleCollections,
@@ -20,6 +22,7 @@ import type {
   ArticleCard,
   Collection,
   CompareKnowledge,
+  DealersPage,
   Grinder,
   GrinderCard,
   Group,
@@ -40,6 +43,7 @@ import {
   mapCard,
   mapCollection,
   mapCompareKnowledge,
+  mapDealers,
   mapGrinder,
   mapJourney,
   mapLegal,
@@ -59,6 +63,8 @@ import {
 import {
   COLLECTION_QUERY,
   COMPARE_KNOWLEDGE_QUERY,
+  DEALER_GRINDERS_QUERY,
+  DEALERS_QUERY,
   GRINDER_PATH_QUERY,
   GRINDER_QUERY,
   GRINDERS_QUERY,
@@ -165,6 +171,53 @@ export function loadAbout(perspective: Perspective) {
 
 export function loadContact(perspective: Perspective) {
   return loadSimple("contactPage", perspective, sampleContact);
+}
+
+const dealerHeroSlugs = dealersCopy.featuredSlugs;
+
+async function attachLiveDealerGrinders(perspective: Perspective, page: DealersPage): Promise<DealersPage> {
+  try {
+    const data = await read({
+      query: DEALER_GRINDERS_QUERY,
+      perspective,
+      tags: ["grinder", "grinderGroup"],
+    });
+    const live = new Map<string, GrinderCard>();
+    for (const item of Array.isArray(data) ? data : []) {
+      const card = mapCard(item);
+      if (card) live.set(card.slug, card);
+    }
+    if (!live.size) return page;
+    const sample = new Map(page.featuredGrinders.map((card) => [card.slug, card]));
+    return {
+      ...page,
+      featuredGrinders: dealerHeroSlugs.flatMap((slug) => {
+        const card = live.get(slug) || sample.get(slug);
+        return card ? [card] : [];
+      }),
+    };
+  } catch (error) {
+    console.error("Macap content: dealer grinders", error);
+    return page;
+  }
+}
+
+export async function loadDealers(perspective: Perspective): Promise<DealersPage> {
+  "use cache";
+  const sample = sampleDealersPage();
+  try {
+    const data = await read({
+      query: DEALERS_QUERY,
+      perspective,
+      tags: ["dealersPage", "grinder", "grinderGroup"],
+    });
+    const page = mapDealers(data);
+    if (page) return page;
+    return attachLiveDealerGrinders(perspective, sample);
+  } catch (error) {
+    console.error("Macap content: dealers", error);
+    return sample;
+  }
 }
 
 export function loadKnowledgeHub(perspective: Perspective) {

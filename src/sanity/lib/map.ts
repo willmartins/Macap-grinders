@@ -1,5 +1,7 @@
 import { stegaClean } from "next-sanity";
 
+import { homeBand } from "@/lib/content/home-band";
+
 import type {
   ArticleCard,
   Audience,
@@ -10,6 +12,7 @@ import type {
   CompareKnowledge,
   ComparisonProfile,
   ComparisonVerdict,
+  DealersPage,
   DosingMethod,
   ExtraSpec,
   FaqItem,
@@ -42,7 +45,7 @@ import type {
 import { dosingMethods } from "@/lib/content/types";
 import type { FeatureCardItem, FeatureGround, FeatureIconName } from "@/components/site/feature-card";
 import type { FeatureBackground, FeatureKind, FeatureTileItem } from "@/components/site/feature-tile";
-import { safeHref } from "@/lib/security";
+import { safeHref, sanityFileUrl } from "@/lib/security";
 import { imageUrl } from "@/sanity/lib/image";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -589,6 +592,47 @@ function mapRangeLifestyle(value: unknown): RangeLifestyle | null {
   };
 }
 
+/** The photo band. Without a photograph, a heading, or at least two cards, there is no band. */
+export function mapImmersiveBand(
+  value: unknown,
+  key = "band",
+): Extract<Section, { _type: "immersiveBand" }> | null {
+  if (!isRecord(value)) return null;
+  const heading = display(value.heading).trim();
+  const image = picture(value.image, 1600);
+  if (!image.url || !heading) return null;
+  const cards = list(value.cards).flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const title = display(item.title).trim();
+    const card = picture(item.image, 1200);
+    if (!title || !card.url) return [];
+    const href = safeHref(logic(item.href));
+    return [
+      {
+        _key: logic(item._key) || title,
+        title,
+        text: display(item.text).trim() || undefined,
+        imageUrl: card.url,
+        imageAlt: card.alt,
+        videoUrl: logoUrl(item.videoUrl) || undefined,
+        href: href || undefined,
+      },
+    ];
+  });
+  if (cards.length < 2) return null;
+  return {
+    _key: logic(value._key) || key,
+    _type: "immersiveBand",
+    eyebrow: display(value.eyebrow) || undefined,
+    heading,
+    text: display(value.text) || undefined,
+    imageUrl: image.url,
+    imageAlt: image.alt,
+    link: mapLink(value.link) || undefined,
+    cards,
+  };
+}
+
 function mapSection(value: unknown): Section | null {
   if (!isRecord(value)) return null;
   const type = logic(value._type);
@@ -672,40 +716,7 @@ function mapSection(value: unknown): Section | null {
       link,
     };
   }
-  if (type === "immersiveBand") {
-    // The photograph is the point. Without it, or without cards, there is no band.
-    if (!image.url || !heading.trim()) return null;
-    const cards = list(value.cards).flatMap((item) => {
-      if (!isRecord(item)) return [];
-      const title = display(item.title).trim();
-      const card = picture(item.image, 1200);
-      if (!title || !card.url) return [];
-      const href = safeHref(logic(item.href));
-      return [
-        {
-          _key: logic(item._key) || title,
-          title,
-          text: display(item.text).trim() || undefined,
-          imageUrl: card.url,
-          imageAlt: card.alt,
-          videoUrl: logoUrl(item.videoUrl) || undefined,
-          href: href || undefined,
-        },
-      ];
-    });
-    if (cards.length < 2) return null;
-    return {
-      _key: key,
-      _type: "immersiveBand",
-      eyebrow: display(value.eyebrow) || undefined,
-      heading,
-      text: display(value.text) || undefined,
-      imageUrl: image.url,
-      imageAlt: image.alt,
-      link: mapLink(value.link) || undefined,
-      cards,
-    };
-  }
+  if (type === "immersiveBand") return mapImmersiveBand(value, key);
   if (type === "distributorLocator") {
     const link = mapLink(value.link);
     // Without a way through, the band is only a picture, so it is left out.
@@ -795,6 +806,43 @@ export function mapSections(value: unknown): Section[] {
     const section = mapSection(item);
     return section ? [section] : [];
   });
+}
+
+export function mapDealers(value: unknown): DealersPage | null {
+  if (!isRecord(value)) return null;
+  const title = display(value.title).trim();
+  if (!title) return null;
+  const points = list(value.whyPartnerPoints).flatMap((item, index) => {
+    if (!isRecord(item)) return [];
+    const pointTitle = display(item.title).trim();
+    const description = display(item.description).trim();
+    if (!pointTitle || !description) return [];
+    return [{ _key: logic(item._key) || `point-${index}`, title: pointTitle, description }];
+  });
+  const photoBand = mapImmersiveBand(value.photoBand, "dealers-band");
+  const filename = display(value.dealerPackFilename).trim();
+  return {
+    sample: false,
+    title,
+    introduction: display(value.introduction).trim(),
+    heroCtaLabel: display(value.heroCtaLabel).trim() || "Request the dealer pack",
+    whyPartnerHeading: display(value.whyPartnerHeading).trim() || "Why partner with Macap",
+    whyPartnerPoints: points,
+    photoBand: photoBand ?? homeBand,
+    photoBandIsSample: !photoBand,
+    heroProductsHeading: display(value.heroProductsHeading).trim() || "Hero commercial grinders",
+    heroProductsIntro: display(value.heroProductsIntro).trim(),
+    featuredGrinders: mapCards(value.featuredGrinders).slice(0, 5),
+    formHeading: display(value.formHeading).trim() || "Request the dealer information pack",
+    formIntroduction: display(value.formIntroduction).trim(),
+    formSubmitLabel: display(value.formSubmitLabel).trim() || "Send me the dealer pack",
+    dealerPack: {
+      url: sanityFileUrl(logic(value.dealerPackUrl)),
+      filename: filename || null,
+      title: display(value.dealerPackTitle).trim() || "Dealer information pack",
+    },
+    seo: mapSeo(value),
+  };
 }
 
 export function mapPage(value: unknown): PageDocument | null {

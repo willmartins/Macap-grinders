@@ -17,6 +17,7 @@ import {
 } from "@/sanity/icons";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { dealersPageInitialValue } from "@/lib/content/dealers-copy";
 import { countries, isCountryCode } from "@/lib/countries";
 import { languageField, seoField } from "@/sanity/schemaTypes/objects";
 import {
@@ -228,6 +229,143 @@ export const contactPage = defineType({
     seoField,
   ],
   preview: { prepare: () => ({ title: "Contact" }) },
+});
+
+export const dealersPage = defineType({
+  name: "dealersPage",
+  title: "Dealers page",
+  type: "document",
+  icon: UserIcon,
+  description: "The Become a dealer page at /dealers. One document.",
+  initialValue: dealersPageInitialValue,
+  fields: [
+    defineField({
+      name: "title",
+      title: "Title",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "introduction",
+      title: "Introduction",
+      type: "text",
+      rows: 4,
+      description: "The answer under the title. Search uses this when the search description is empty.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "heroCtaLabel",
+      title: "Hero button label",
+      type: "string",
+      description: "The button scrolls to the dealer pack form.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "whyPartnerHeading",
+      title: "Why partner heading",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "whyPartnerPoints",
+      title: "Why partner points",
+      type: "array",
+      of: [
+        defineArrayMember({
+          name: "whyPartnerPoint",
+          title: "Point",
+          type: "object",
+          icon: UserIcon,
+          fields: [
+            defineField({
+              name: "title",
+              title: "Title",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "description",
+              title: "Description",
+              type: "text",
+              rows: 3,
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: { select: { title: "title", subtitle: "description" } },
+        }),
+      ],
+      validation: (rule) => rule.min(1),
+    }),
+    defineField({
+      name: "photoBand",
+      title: "Photo band",
+      type: "immersiveBand",
+      description:
+        "The full-width photograph that fades to black, then the card row. This is the same Photo band block as the front page. Leave it empty and the page keeps the sample band.",
+    }),
+    defineField({
+      name: "heroProductsHeading",
+      title: "Hero products heading",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "heroProductsIntro",
+      title: "Hero products introduction",
+      type: "text",
+      rows: 3,
+      description: "Optional. Sits under the heading, above the row of cards.",
+    }),
+    defineField({
+      name: "featuredGrinders",
+      title: "Featured grinders",
+      description:
+        "One row of cards, in this order. Up to five. Photographs, specifications and links come from each grinder. Suggested ids: grinder-supra-68, grinder-supra-83, grinder-supra-68-g-series, grinder-supra-83-g-series, grinder-mi40-pro.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "reference",
+          to: [{ type: "grinder" }],
+          options: { disableNew: true },
+        }),
+      ],
+      validation: (rule) => rule.max(5).unique(),
+    }),
+    defineField({
+      name: "formHeading",
+      title: "Form heading",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "formIntroduction",
+      title: "Form introduction",
+      type: "text",
+      rows: 3,
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "formSubmitLabel",
+      title: "Form button label",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "dealerPackPdf",
+      title: "Dealer information pack",
+      type: "file",
+      description: "Optional PDF. When this file is published, a successful request can download it straight away.",
+      options: { accept: "application/pdf" },
+    }),
+    defineField({
+      name: "dealerPackTitle",
+      title: "Dealer pack label",
+      type: "string",
+      description: "Optional label for the download button. Leave blank to use Dealer information pack.",
+    }),
+    seoField,
+  ],
+  preview: { prepare: () => ({ title: "Become a dealer" }) },
 });
 
 export const knowledgeHubPage = defineType({
@@ -1556,6 +1694,7 @@ export const documentTypes = [
   homePage,
   aboutPage,
   contactPage,
+  dealersPage,
   knowledgeHubPage,
   grindersIndexPage,
   journeyPage,

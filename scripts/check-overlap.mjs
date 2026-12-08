@@ -25,6 +25,7 @@ const routes = [
   ["/knowledge/topic/choosing-a-grinder", "topic"],
   ["/about", "about"],
   ["/contact", "contact"],
+  ["/dealers", "dealers"],
   ["/legal/privacy-policy", "legal-privacy"],
   ["/legal/terms", "legal-terms"],
   ["/legal/cookie-policy", "legal-cookies"],

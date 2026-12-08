@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { audiencePages, grinderPath } from "@/lib/paths";
+import { audiencePages, dealersPath, grinderPath } from "@/lib/paths";
 import { getSiteUrl } from "@/lib/site";
 import { responsiveSanityUrl } from "@/sanity/lib/image-loader";
 import { loadSitemap } from "@/sanity/lib/load";
@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/knowledge",
     "/about",
     "/distributors",
+    dealersPath,
     "/contact",
   ];
   const pageUpdated = new Map(data.pages.map((page) => [page.path, page.updatedAt]));
