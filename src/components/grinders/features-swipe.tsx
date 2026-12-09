@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { FeatureTile, type FeatureTileItem } from "@/components/site/feature-tile";
+import { LoopVideoGroup } from "@/components/site/loop-video";
 import { SectionHeader } from "@/components/site/section-header";
 import type { Grinder } from "@/lib/content/types";
 
@@ -105,6 +106,7 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
         aria-label="Features"
         className="mt-8 flex gap-4 overflow-x-auto overscroll-x-contain scroll-px-[var(--frame-inset)] px-[var(--frame-inset)] pb-2 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-yellow md:gap-5 [&::-webkit-scrollbar]:hidden"
       >
+        <LoopVideoGroup>
         {columns.map((column) => (
           <div
             key={column.key}
@@ -122,6 +124,7 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
             ))}
           </div>
         ))}
+        </LoopVideoGroup>
       </div>
 
       <div className="frame mt-6 flex justify-end gap-2">
