@@ -166,6 +166,8 @@ export type Grinder = GrinderCard & {
   answerFirst: string;
   /** The model's own wordmark, drawn in place of the typeset title. */
   logoUrl: string | null;
+  /** The sentence under the name in the Hero. Empty until written in Studio. */
+  heroLine: string;
   overviewImage: OverviewImage | null;
   colours: GrinderColour[];
   /** Curated in Studio. Not derived from the specifications. */

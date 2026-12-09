@@ -330,6 +330,7 @@ function mapDetail(value: unknown): Grinder | null {
     imageLqip: image.lqip || card.imageLqip,
     answerFirst: display(value.answerFirst),
     logoUrl: logoUrl(value.logoUrl),
+    heroLine: display(value.heroLine).trim(),
     overviewImage: mapOverviewImage(value.overviewImage),
     colours: mapColours(value.colours),
     features: mapGrinderFeatures(value.features),

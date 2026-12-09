@@ -45,6 +45,8 @@ export function GrinderModel({
   compared: Grinder[];
   notes: string[];
 }) {
+  // Written in Studio. Until it is, the first sentence of the introduction stands in.
+  const heroLine = grinder.heroLine || positionLine(grinder.answerFirst, grinder.name);
   const figures = performanceFigures(grinder);
   const relatedCompare = compareHref([grinder.slug, ...compared.map((item) => item.slug)]);
   // The range name is not an eyebrow here. The trail and the wordmark carry it, and above
@@ -68,7 +70,7 @@ export function GrinderModel({
           eyebrow={status || undefined}
           title={grinder.name}
           logoUrl={grinder.logoUrl}
-          text={positionLine(grinder.answerFirst, grinder.name)}
+          text={heroLine}
           figures={figures}
           blur={grinder.imageLqip}
         >
@@ -90,7 +92,7 @@ export function GrinderModel({
         <header className="frame section-tight">
           {status ? <p className="type-eyebrow text-grey mt-4">{status}</p> : null}
           <h1 className="type-display text-black mt-4">{grinder.name}</h1>
-          <p className="mt-6 max-w-xl type-lead">{positionLine(grinder.answerFirst, grinder.name)}</p>
+          <p className="mt-6 max-w-xl type-lead">{heroLine}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Enquire
               variant="plain"

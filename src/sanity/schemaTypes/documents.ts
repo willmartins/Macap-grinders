@@ -907,13 +907,23 @@ export const grinder = defineType({
     }),
     defineField({
       name: "answerFirst",
-      title: "Answer-first introduction",
+      title: "Introduction",
       type: "text",
       rows: 4,
       group: "overview",
       description:
-        "One or two sentences that answer what this grinder is and who it is for. The first sentence is the line under the name in the Hero. The whole text is the introduction in the Overview. Search and answer engines read it too.",
+        "Overview. One or two sentences that answer what this grinder is and who it is for. The first sentence is the heading of the section, and the rest sits under it. Search and answer engines read it too.",
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "heroLine",
+      title: "Hero line",
+      type: "text",
+      rows: 2,
+      group: "hero",
+      description:
+        "Hero. One sentence under the model name at the top of the page. It is not the Overview introduction. The two are written separately.",
+      validation: (rule) => rule.required().max(200),
     }),
     imageWithAlt("heroImage", "Main image", "Hero. The photograph at the top of the model page.", "hero"),
     defineField({

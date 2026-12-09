@@ -239,7 +239,7 @@ export const SIMPLE_PAGE_QUERY = defineQuery(`*[_id == $id][0]{
 export const GRINDERS_QUERY = defineQuery(`*[_type == "grinder" && language == "en-GB"]|order(name asc)${card}`);
 
 export const GRINDER_QUERY = defineQuery(`*[_type == "grinder" && slug.current == $slug && language == "en-GB"][0]{
-  _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,
+  _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst, heroLine,
   "groupName": group->name, "groupSlug": group->slug.current,
   "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
   "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
