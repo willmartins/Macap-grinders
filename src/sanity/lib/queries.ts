@@ -248,6 +248,7 @@ export const GRINDER_QUERY = defineQuery(`*[_type == "grinder" && slug.current =
   colours[]{ _key, name, code, optional, swatch${sanityImage}, photo${sanityImage} },
   features[]{
     _key, kind, title, text, icon, background,
+    "videoUrl": video.asset->url,
     "imageAlt": image.alt, "image": image${sanityImage},
     "linkLabel": link.label, "linkHref": link.href
   },

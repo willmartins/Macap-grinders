@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { FeatureIcon, type FeatureIconName } from "@/components/site/feature-card";
+import { LoopVideo } from "@/components/site/loop-video";
 import { TextLink } from "@/components/site/text-link";
 
 /** The four kinds of card an editor can choose. */
@@ -30,6 +31,8 @@ export type FeatureTileItem = {
   text?: string;
   imageUrl?: string | null;
   imageAlt?: string;
+  /** Optional silent loop. The image is its poster and its fallback. */
+  videoUrl?: string | null;
   icon?: FeatureIconName | null;
   background?: FeatureBackground | null;
   buttonLabel?: string | null;
@@ -70,6 +73,16 @@ function Link({ item, className }: { item: FeatureTileItem; className: string })
   );
 }
 
+const mediaSizes = "(min-width: 768px) 46rem, 82vw";
+
+/** The card's picture, or its loop with the picture as poster and fallback. */
+function Media({ item, alt }: { item: FeatureTileItem; alt: string }) {
+  if (item.videoUrl) {
+    return <LoopVideo src={item.videoUrl} poster={item.imageUrl!} alt={alt} sizes={mediaSizes} />;
+  }
+  return <Image src={item.imageUrl!} alt={alt} fill sizes={mediaSizes} className="object-cover" />;
+}
+
 export function FeatureTile({ item }: { item: FeatureTileItem }) {
   const tall = item.span === "tall";
 
@@ -77,13 +90,7 @@ export function FeatureTile({ item }: { item: FeatureTileItem }) {
   if (item.kind === "image" && item.imageUrl) {
     return (
       <article className="relative h-full overflow-hidden border border-silver bg-silver">
-        <Image
-          src={item.imageUrl}
-          alt={item.imageAlt || ""}
-          fill
-          sizes="(min-width: 768px) 46rem, 82vw"
-          className="object-cover"
-        />
+        <Media item={item} alt={item.imageAlt || ""} />
       </article>
     );
   }
@@ -92,13 +99,7 @@ export function FeatureTile({ item }: { item: FeatureTileItem }) {
   if (item.kind === "image-text" && item.imageUrl) {
     return (
       <article className="relative h-full overflow-hidden border border-silver bg-silver">
-        <Image
-          src={item.imageUrl}
-          alt={item.imageAlt || item.title || ""}
-          fill
-          sizes="(min-width: 768px) 46rem, 82vw"
-          className="object-cover"
-        />
+        <Media item={item} alt={item.imageAlt || item.title || ""} />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
         <div className="relative flex h-full flex-col p-6 sm:p-7 md:p-8">
           {item.title ? <h3 className="type-h3 max-w-md text-white">{item.title}</h3> : null}

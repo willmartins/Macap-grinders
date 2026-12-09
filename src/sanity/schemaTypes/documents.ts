@@ -604,6 +604,15 @@ const grinderFeaturesField = defineField({
             }),
         }),
         defineField({
+          name: "video",
+          title: "Video",
+          type: "file",
+          options: { accept: "video/mp4,video/webm" },
+          description:
+            "Optional. A short silent loop, MP4 (H.264) or WebM, no longer than 10 seconds and under 3 MB. It plays muted and loops while the card is on screen. The image above is the first frame and the fallback if the video cannot play or the visitor prefers less motion, so choose a frame from the clip.",
+          hidden: ({ parent }) => !hasImage(kindOf(parent)),
+        }),
+        defineField({
           name: "icon",
           title: "Icon",
           type: "string",
@@ -668,13 +677,13 @@ const grinderFeaturesField = defineField({
         }),
       ],
       preview: {
-        select: { title: "title", kind: "kind", media: "image" },
-        prepare: ({ title, kind, media }) => ({
+        select: { title: "title", kind: "kind", media: "image", video: "video.asset._ref" },
+        prepare: ({ title, kind, media, video }) => ({
           title: title || "Image only",
           subtitle:
-            { image: "Image only", "image-text": "Image with text", "icon-text": "Icon with text", text: "Text" }[
+            ({ image: "Image only", "image-text": "Image with text", "icon-text": "Icon with text", text: "Text" }[
               kind as string
-            ] || "",
+            ] || "") + (video ? " (video)" : ""),
           media,
         }),
       },

@@ -1054,6 +1054,11 @@ export type Grinder = {
       alt?: string;
       _type: "image";
     };
+    video?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
     icon?: "burrs" | "motor" | "dial" | "screen" | "scale" | "cooling";
     background?:
       | "light-grey"
@@ -9966,7 +9971,7 @@ export type GRINDERS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: GRINDER_QUERY
-// Query: *[_type == "grinder" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,  "groupName": group->name, "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,  "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  colours[]{ _key, name, code, optional, swatch{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }, photo{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },  features[]{    _key, kind, title, text, icon, background,    "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "linkLabel": link.label, "linkHref": link.href  },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer },  relatedGrinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  relatedArticles[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  "catalogueUrl": catalogue.asset->url,  "catalogueLabel": catalogue.label,    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
+// Query: *[_type == "grinder" && slug.current == $slug && language == "en-GB"][0]{  _id, name, "slug": slug.current, audience, status, shortDescription, answerFirst,  "groupName": group->name, "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,  "imageAlt": heroImage.alt, "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  "logoUrl": logo.asset->url,  gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },  colours[]{ _key, name, code, optional, swatch{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }, photo{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip } },  features[]{    _key, kind, title, text, icon, background,    "videoUrl": video.asset->url,    "imageAlt": image.alt, "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },    "linkLabel": link.label, "linkHref": link.href  },  specs{  burrType,  burrDiameterMm,  grindType,  motorPowerW,  rpm,  hopperCapacityG,  outputGPerS,  adjustment,  "widthMm": dimensions.widthMm,  "depthMm": dimensions.depthMm,  "heightMm": dimensions.heightMm,  weightKg,  voltage,  display,  features},  extraSpecs[]{ _key, label, value },  comparisonProfile{  sharedPlatform,  dosingMethod,  standoutDifference,  bestFor,  practicalTradeoff},  faqs[]{ _key, question, answer },  relatedGrinders[]->{  _id,  name,  "slug": slug.current,  audience,  status,  shortDescription,  "groupName": group->name,  "groupSlug": group->slug.current,  "burrDiameterMm": specs.burrDiameterMm,  "burrType": specs.burrType,  "grindType": specs.grindType,  "motorPowerW": specs.motorPowerW,  "imageAlt": heroImage.alt,  "heroImage": heroImage{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  relatedArticles[]->{  title,  "slug": slug.current,  excerpt,  publishedAt,  "topicTitle": topic->title,  "topicSlug": topic->slug.current,  "imageAlt": image.alt,  "image": image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }},  "catalogueUrl": catalogue.asset->url,  "catalogueLabel": catalogue.label,    "seoTitle": seo.title,  "seoDescription": seo.description,  "noIndex": seo.noIndex == true,  "canonical": seo.canonical,  "seoImage": seo.image{ alt, asset, crop, hotspot, "lqip": asset->metadata.lqip }}
 export type GRINDER_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -10035,6 +10040,7 @@ export type GRINDER_QUERY_RESULT = {
       | "yellow-gradient"
       | "yellow"
       | null;
+    videoUrl: string | null;
     imageAlt: string | null;
     image: {
       alt: string | null;

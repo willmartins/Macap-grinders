@@ -525,6 +525,7 @@ function mapGrinderFeatures(value: unknown): FeatureTileItem[] {
         text: kind === "image" ? "" : text,
         imageUrl: withImage ? image.url : null,
         imageAlt: withImage ? image.alt || title : "",
+        videoUrl: withImage ? logoUrl(item.videoUrl) : null,
         icon: kind === "icon-text" ? icon : null,
         background: withImage ? null : featureBackgrounds.has(background) ? background : "light-grey",
         buttonLabel: kind !== "image" && href && label ? label : null,
