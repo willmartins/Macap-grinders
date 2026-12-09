@@ -31,13 +31,7 @@ function answerParts(grinder: Grinder): { title: string; description?: string } 
   return { title: sentence, description };
 }
 
-export function ProductOverview({
-  grinder,
-  videoUrl,
-}: {
-  grinder: Grinder;
-  videoUrl?: string | null;
-}) {
+export function ProductOverview({ grinder }: { grinder: Grinder }) {
   const overviewImage =
     grinder.gallery && grinder.gallery.length > 0
       ? grinder.gallery[0]
@@ -54,7 +48,7 @@ export function ProductOverview({
     <section className="section bg-white border-b border-silver overflow-hidden !pb-0" aria-labelledby="overview-heading">
       <div className="frame">
         <div className="grid items-center gap-10 md:grid-cols-12 md:gap-14 lg:gap-20 pb-12 sm:pb-16">
-          {/* Left Column: 4:5 Aspect Ratio supporting Video with Image backup */}
+          {/* Left Column: 4:5 Aspect Ratio */}
           <div className="md:col-span-6 lg:col-span-5 relative">
             {/* Since 1930, set around the year. */}
             <div className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 z-20 h-24 w-24 sm:h-28 sm:w-28 rounded-full bg-off-black text-white border border-white/20 shadow-2xl flex items-center justify-center p-1.5 select-none pointer-events-none">
@@ -80,18 +74,7 @@ export function ProductOverview({
             </div>
 
             <div className="relative aspect-[4/5] w-full overflow-hidden border border-silver bg-silver">
-              {videoUrl ? (
-                <video
-                  src={videoUrl}
-                  poster={overviewImage?.url || undefined}
-                  preload="none"
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  className="h-full w-full object-cover"
-                />
-              ) : overviewImage?.url ? (
+              {overviewImage?.url ? (
                 <Image
                   src={overviewImage.url}
                   alt={overviewImage.alt || grinder.name}
