@@ -33,8 +33,8 @@ function answerParts(grinder: Grinder): { title: string; description?: string } 
 
 export function ProductOverview({ grinder }: { grinder: Grinder }) {
   const overviewImage =
-    grinder.gallery && grinder.gallery.length > 0
-      ? grinder.gallery[0]
+    grinder.overviewImage?.url
+      ? grinder.overviewImage
       : grinder.imageUrl
         ? { url: grinder.imageUrl, alt: grinder.imageAlt || grinder.name, lqip: grinder.imageLqip }
         : null;

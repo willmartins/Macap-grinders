@@ -244,7 +244,7 @@ export const GRINDER_QUERY = defineQuery(`*[_type == "grinder" && slug.current =
   "burrDiameterMm": specs.burrDiameterMm, "burrType": specs.burrType, "grindType": specs.grindType,
   "imageAlt": heroImage.alt, "heroImage": heroImage${sanityImage},
   "logoUrl": logo.asset->url,
-  gallery[]{ _key, alt, asset, crop, hotspot, "lqip": asset->metadata.lqip },
+  "overviewImage": overviewImage${sanityImage},
   colours[]{ _key, name, code, optional, swatch${sanityImage}, photo${sanityImage} },
   features[]{
     _key, kind, title, text, icon, background,

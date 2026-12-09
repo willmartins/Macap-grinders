@@ -149,7 +149,7 @@ const sampleFeatures: FeatureTileItem[] = [
 ];
 
 function makeGrinder(
-  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "gallery" | "colours" | "features" | "motorPowerW" | "logoUrl"> & {
+  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "overviewImage" | "colours" | "features" | "motorPowerW" | "logoUrl"> & {
     logoUrl?: string | null;
   },
 ): Grinder {
@@ -157,7 +157,7 @@ function makeGrinder(
     logoUrl: null,
     ...input,
     motorPowerW: input.specs.motorPowerW,
-    gallery: [],
+    overviewImage: null,
     colours: [],
     features: sampleFeatures,
     relatedGrinders: [],
@@ -613,11 +613,8 @@ for (const grinder of sampleGrinders) {
   if (!media) continue;
   grinder.imageUrl = media.hero.src;
   grinder.imageAlt = media.hero.alt;
-  grinder.gallery = media.gallery.map((item, index) => ({
-    _key: `${grinder.slug}-photo-${index}`,
-    url: item.src,
-    alt: item.alt,
-  }));
+  const first = media.gallery[0];
+  grinder.overviewImage = first ? { url: first.src, alt: first.alt } : null;
 }
 
 for (const grinder of sampleGrinders) {

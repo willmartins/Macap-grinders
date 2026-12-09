@@ -17,7 +17,7 @@ import type {
   ExtraSpec,
   FaqItem,
   FeatureItem,
-  GalleryImage,
+  OverviewImage,
   GrindType,
   Grinder,
   GrinderCard,
@@ -330,7 +330,7 @@ function mapDetail(value: unknown): Grinder | null {
     imageLqip: image.lqip || card.imageLqip,
     answerFirst: display(value.answerFirst),
     logoUrl: logoUrl(value.logoUrl),
-    gallery: mapGallery(value.gallery),
+    overviewImage: mapOverviewImage(value.overviewImage),
     colours: mapColours(value.colours),
     features: mapGrinderFeatures(value.features),
     specs: mapSpecs(value.specs, value.extraSpecs),
@@ -372,12 +372,9 @@ function featureListGround(value: string | null): "light-grey" | "sand" | "off-b
   return value === "light-grey" || value === "sand" || value === "off-black" ? value : undefined;
 }
 
-function mapGallery(value: unknown): GalleryImage[] {
-  return list(value).flatMap((item) => {
-    if (!isRecord(item)) return [];
-    const image = picture(item, 1600);
-    return [{ _key: logic(item._key) || image.alt || "image", url: image.url, alt: image.alt, lqip: image.lqip }];
-  });
+function mapOverviewImage(value: unknown): OverviewImage | null {
+  const image = picture(value, 1600);
+  return image.url ? { url: image.url, alt: image.alt, lqip: image.lqip } : null;
 }
 
 export function mapArticleCard(value: unknown): ArticleCard | null {

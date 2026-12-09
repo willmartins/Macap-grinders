@@ -131,8 +131,8 @@ export type GrinderCard = {
   imageLqip?: string | null;
 };
 
-export type GalleryImage = {
-  _key: string;
+/** The photograph beside the introduction in the Overview section. */
+export type OverviewImage = {
   url: string | null;
   alt: string;
   lqip?: string | null;
@@ -166,7 +166,7 @@ export type Grinder = GrinderCard & {
   answerFirst: string;
   /** The model's own wordmark, drawn in place of the typeset title. */
   logoUrl: string | null;
-  gallery: GalleryImage[];
+  overviewImage: OverviewImage | null;
   colours: GrinderColour[];
   /** Curated in Studio. Not derived from the specifications. */
   features: FeatureTileItem[];

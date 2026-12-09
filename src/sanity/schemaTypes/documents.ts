@@ -550,7 +550,7 @@ const grinderFeaturesField = defineField({
   name: "features",
   title: "Features",
   type: "array",
-  group: "content",
+  group: "features",
   description:
     "The cards in the Features row on the model page. Up to eight. Mix the four kinds so the row has rhythm. Without any, the row is left out.",
   validation: (rule) => rule.max(8),
@@ -833,11 +833,16 @@ export const grinder = defineType({
   type: "document",
   icon: CaseIcon,
   groups: [
-    { name: "content", title: "Content", default: true },
-    { name: "media", title: "Images" },
+    // One tab per section of the model page, in page order, so an editor can find a field by
+    // looking at the page.
+    { name: "content", title: "Basics", default: true },
+    { name: "hero", title: "Hero" },
+    { name: "overview", title: "Overview" },
+    { name: "features", title: "Features" },
+    { name: "colours", title: "Colours" },
     { name: "specs", title: "Specifications" },
     { name: "compare", title: "Compare" },
-    { name: "related", title: "Related" },
+    { name: "related", title: "Articles" },
     { name: "search", title: "Search" },
   ],
   fields: [
@@ -905,48 +910,34 @@ export const grinder = defineType({
       title: "Answer-first introduction",
       type: "text",
       rows: 4,
-      group: "content",
+      group: "overview",
       description:
-        "One or two sentences that answer what this grinder is and who it is for. Shown at the top of the page and used by search and answer engines.",
+        "One or two sentences that answer what this grinder is and who it is for. The first sentence is the line under the name in the Hero. The whole text is the introduction in the Overview. Search and answer engines read it too.",
       validation: (rule) => rule.required(),
     }),
-    imageWithAlt("heroImage", "Main image", "The photograph at the top of the model page.", "media"),
+    imageWithAlt("heroImage", "Main image", "Hero. The photograph at the top of the model page.", "hero"),
     defineField({
       name: "logo",
       title: "Logo",
       type: "image",
       description:
-        "The model's own wordmark, as an SVG. It is drawn in place of the typeset title at the top of the page. The name stays in the heading for search and for a screen reader, so this image needs no alt text. Leave it empty to keep the typeset title.",
+        "Hero. The model's own wordmark, as an SVG. It is drawn in place of the typeset title at the top of the page. The name stays in the heading for search and for a screen reader, so this image needs no alt text. Leave it empty to keep the typeset title.",
       options: { hotspot: false },
-      group: "media",
+      group: "hero",
     }),
-    defineField({
-      name: "gallery",
-      title: "Gallery",
-      type: "array",
-      group: "media",
-      of: [
-        defineArrayMember({
-          type: "image",
-          options: { hotspot: true },
-          fields: [
-            defineField({
-              name: "alt",
-              title: "Alt text",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-          ],
-        }),
-      ],
-    }),
+    imageWithAlt(
+      "overviewImage",
+      "Overview image",
+      "Overview. The one photograph beside the introduction, under the Hero. Without it the Main image is used.",
+      "overview",
+    ),
     defineField({
       name: "colours",
       title: "Colours",
       type: "array",
-      group: "media",
+      group: "colours",
       description:
-        "The finishes this grinder is sold in. The first one is shown when the page opens. Each finish needs a swatch, and a photograph of the grinder in that finish.",
+        "The colour picker section. The finishes this grinder is sold in. The first one is shown when the page opens. Each finish needs a swatch, and a photograph of the grinder in that finish.",
       of: [
         defineArrayMember({
           type: "object",
@@ -1031,9 +1022,9 @@ export const grinder = defineType({
     defineField({
       name: "faqs",
       title: "Questions",
-      group: "related",
+      group: "specs",
       description:
-        "Questions visitors ask about this model. Add up to six. If you leave this empty, the page writes up to three short answers from the burrs, the adjustment, and whether the grinder is for home or the bar. It only uses figures you have entered.",
+        "Shown under the specifications. Questions visitors ask about this model. Add up to six. If you leave this empty, the page writes up to three short answers from the burrs, the adjustment, and whether the grinder is for home or the bar. It only uses figures you have entered.",
       type: "array",
       of: [defineArrayMember({ type: "faq" })],
       validation: (rule) => rule.max(6),
@@ -1042,7 +1033,8 @@ export const grinder = defineType({
       name: "relatedGrinders",
       title: "Related grinders",
       type: "array",
-      group: "related",
+      group: "compare",
+      description: "The other models offered for comparison in the Compare section.",
       of: [defineArrayMember({ type: "reference", to: [{ type: "grinder" }] })],
     }),
     defineField({
@@ -1050,13 +1042,15 @@ export const grinder = defineType({
       title: "Related articles",
       type: "array",
       group: "related",
+      description: "Knowledge articles listed near the foot of the page.",
       of: [defineArrayMember({ type: "reference", to: [{ type: "kbPost" }] })],
     }),
     defineField({
       name: "catalogue",
       title: "Catalogue PDF",
       type: "file",
-      group: "media",
+      group: "overview",
+      description: "Overview. The spec sheet link beside the introduction.",
       options: { accept: "application/pdf" },
       fields: [
         defineField({
