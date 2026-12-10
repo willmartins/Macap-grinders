@@ -11,37 +11,27 @@ import type { Grinder } from "@/lib/content/types";
 type Column = { key: string; tiles: FeatureTileItem[]; tall: boolean };
 
 /**
- * Lay the curated cards out in columns two rows deep.
+ * Lay the curated cards out in columns two rows deep, in the order they are set in
+ * Sanity.
  *
  * An image card is tall and takes a column of its own, wider on a desktop. Icon and
- * text cards are short and stack in pairs. Where there is no image card the first
- * card is tall instead. Tall and paired columns alternate, which gives the row its
- * rhythm.
+ * text cards are short, and two in a row stack in a pair. A short card with a tall
+ * card on either side stands alone, full height. Where there is no image card the
+ * first card is tall instead. To pair short cards, put them next to each other.
  */
 function buildColumns(items: FeatureTileItem[]): Column[] {
-  const tall: FeatureTileItem[] = [];
-  const short: FeatureTileItem[] = [];
+  const columns: Column[] = [];
   const hasImage = items.some((item) => Boolean(item.imageUrl));
 
   for (const [index, item] of items.entries()) {
-    const tile: FeatureTileItem = { ...item };
-    const isTall = tile.imageUrl ? true : index === 0 && !hasImage;
-    tile.span = isTall ? "tall" : "short";
-    (isTall ? tall : short).push(tile);
-  }
+    const isTall = item.imageUrl ? true : index === 0 && !hasImage;
+    const tile: FeatureTileItem = { ...item, span: isTall ? "tall" : "short" };
+    const last = columns[columns.length - 1];
 
-  const columns: Column[] = [];
-  let t = 0;
-  let s = 0;
-  while (t < tall.length || s < short.length) {
-    if (t < tall.length) {
-      columns.push({ key: tall[t]._key, tiles: [tall[t]], tall: true });
-      t += 1;
-    }
-    for (let pair = 0; pair < 2 && s < short.length; pair += 1) {
-      const tiles = short.slice(s, s + 2);
-      columns.push({ key: tiles[0]._key, tiles, tall: false });
-      s += tiles.length;
+    if (!isTall && last && !last.tall && last.tiles.length === 1) {
+      last.tiles.push(tile);
+    } else {
+      columns.push({ key: tile._key, tiles: [tile], tall: isTall });
     }
   }
 
