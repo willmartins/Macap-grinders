@@ -72,8 +72,8 @@ No em dashes in user-facing copy, including buttons, errors, empty states, legal
 ### Grinder pages
 
 - Hero line: one line under the wordmark. The promise, not the specification.
-- Overview heading: answers what the grinder is and who it is for, in one or two sentences.
-- Overview text: makes the case for this grinder. Do not point to another model. A G Series grinder may say once that it shares the burrs and motor of its Supra.
+- Overview heading: the model name and one short line on its character, such as "The Supra 68. Dependable, service after service." Do not reuse the words of the hero line or of the text's first sentence.
+- Overview text: makes the case for this grinder. Open with who it is built for and what it is, then two key features, each named and tied to what it does for the user. Plain and direct: no staged scenes, no clever lines, no closing payoff. Do not point to another model. A G Series grinder may say once that it shares the burrs and motor of its Supra.
 - Short description: shown on the compare cards beside other models, so it says what sets this one apart.
 - Feature cards: order them by what matters most to the buyer. On a Supra, the Coffee Targeting System, the Fast Opening System and the interface come before the fork and the hopper.
 - G Series grinders have a built-in weighing scale. Do not say where the scale sits.
