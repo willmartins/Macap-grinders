@@ -641,6 +641,40 @@ export function mapImmersiveBand(
   };
 }
 
+/** A CSS object-position from an image hotspot, so a fixed frame keeps the subject in view. */
+function hotspotFocus(value: unknown): string {
+  if (!isRecord(value) || !isRecord(value.hotspot)) return "center";
+  const { x, y } = value.hotspot;
+  if (typeof x !== "number" || typeof y !== "number") return "center";
+  return `${Math.round(x * 100)}% ${Math.round(y * 100)}%`;
+}
+
+/** Choice cards. Each card needs a title, a button label, a page link and a photograph. Two make a section. */
+function mapChoiceCards(value: Record<string, unknown>, key: string): Extract<Section, { _type: "choiceCards" }> | null {
+  const cards = list(value.cards).flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const title = display(item.title).trim();
+    const label = display(item.label).trim();
+    const href = safeHref(logic(item.href));
+    const image = picture(item.image, 1200);
+    if (!title || !label || !href || !image.url) return [];
+    return [
+      {
+        _key: logic(item._key) || title,
+        title,
+        text: display(item.text).trim() || undefined,
+        label,
+        href,
+        imageUrl: image.url,
+        imageAlt: image.alt,
+        focus: hotspotFocus(item.image),
+      },
+    ];
+  });
+  if (cards.length < 2) return null;
+  return { _key: key, _type: "choiceCards", cards: cards.slice(0, 2) };
+}
+
 function mapSection(value: unknown): Section | null {
   if (!isRecord(value)) return null;
   const type = logic(value._type);
@@ -663,6 +697,7 @@ function mapSection(value: unknown): Section | null {
       imageLqip: image.lqip,
     };
   }
+  if (type === "choiceCards") return mapChoiceCards(value, key);
   if (type === "richText") {
     return { _key: key, _type: "richText", heading: heading || undefined, body: richText(value.body) };
   }

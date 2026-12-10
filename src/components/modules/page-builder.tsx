@@ -8,7 +8,7 @@ import { FeaturedGrinder } from "@/components/grinders/featured-grinder";
 import { CompareTable } from "@/components/grinders/compare-table";
 import { SpecTable } from "@/components/grinders/spec-table";
 import { ArticleGrid } from "@/components/knowledge/article-card";
-import { BleedHero, SplitHero } from "@/components/site/bleed-hero";
+import { BleedHero, ChoiceCards, OpeningHero, SplitHero } from "@/components/site/bleed-hero";
 import { ImmersiveBand } from "@/components/site/immersive-band";
 import { PhotoSlot } from "@/components/site/photo-slot";
 import { RichTextBody } from "@/components/site/rich-text";
@@ -37,6 +37,8 @@ export type PageBuilderContext = {
   grinders?: GrinderCard[];
   /** Company details for the contact block. */
   contact?: { email: string; phone: string; address: string };
+  /** The first hero fills the screen under the see-through header. Only the front page has that header. */
+  opening?: boolean;
 };
 
 export function youtubeId(url: string): string | null {
@@ -169,10 +171,12 @@ export function PageBuilder({
         const rendered = (() => {
         if (section._type === "heroBanner") {
           const hrefs = section.links.map((link) => link.href);
-          // Links to both audience pages make the front page's two-door hero. Old addresses still count.
+          // Before choice cards, links to both audience pages made the front page's two-door hero.
+          // A page still built that way keeps it until it has a choice cards section of its own.
           const home = hrefs.includes(audiencePages.home.path) || hrefs.includes("/home-grinders");
           const professional = hrefs.includes(audiencePages.business.path) || hrefs.includes("/professional");
-          if (home && professional) {
+          const hasChoiceCards = sections.some((item) => item._type === "choiceCards");
+          if (home && professional && !hasChoiceCards) {
             return (
               <SplitHero
                 key={section._key}
@@ -201,6 +205,23 @@ export function PageBuilder({
               className={index === 0 ? "btn" : "btn btn-secondary"}
             />
           ));
+          if (context.opening && sectionIndex === 0) {
+            const image = section.imageUrl || pageShots.homeHero.src;
+            return (
+              <header key={section._key} id={section._key}>
+                <OpeningHero
+                  image={image}
+                  alt={section.imageUrl ? section.imageAlt || "" : pageShots.homeHero.alt}
+                  focus={focusFor(image)}
+                  eyebrow={section.eyebrow}
+                  title={section.heading}
+                  text={section.text}
+                >
+                  {section.links.length ? links : null}
+                </OpeningHero>
+              </header>
+            );
+          }
           // The home and professional pages open on words alone, so the models come sooner.
           if (section.imageUrl && !journey) {
             return (
@@ -229,6 +250,14 @@ export function PageBuilder({
                 {section.links.length ? <div className="mt-8 flex flex-wrap gap-3">{links}</div> : null}
               </div>
             </header>
+          );
+        }
+
+        if (section._type === "choiceCards") {
+          return (
+            <section key={section._key} id={section._key} className="home-choice border-b border-silver">
+              <ChoiceCards cards={section.cards} preload={sectionIndex === 0} />
+            </section>
           );
         }
 

@@ -1255,9 +1255,33 @@ export const sampleHomePage: PageDocument = {
       text: "",
       imageUrl: pageShots.homeHero.src,
       imageAlt: pageShots.homeHero.alt,
-      links: [
-        { _key: "a", label: "Home grinders", href: "/grinders/home" },
-        { _key: "b", label: "Professional grinders", href: "/grinders/professional" },
+      links: [],
+    },
+    {
+      // SAMPLE: the home and professional choice under the hero.
+      _key: "home-choice",
+      _type: "choiceCards",
+      cards: [
+        {
+          _key: "home",
+          title: "For the home.",
+          text: "Leo, for a home counter.",
+          label: "Home grinders",
+          href: "/grinders/home",
+          imageUrl: pageShots.homeSplit.src,
+          imageAlt: pageShots.homeSplit.alt,
+          focus: pageShots.homeSplit.focus,
+        },
+        {
+          _key: "professional",
+          title: "For the bar.",
+          text: "Supra, Supra G Series and MI, for the bar.",
+          label: "Professional grinders",
+          href: "/grinders/professional",
+          imageUrl: pageShots.professionalSplit.src,
+          imageAlt: pageShots.professionalSplit.alt,
+          focus: pageShots.professionalSplit.focus,
+        },
       ],
     },
     {

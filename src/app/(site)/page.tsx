@@ -21,10 +21,13 @@ export async function generateMetadata() {
 
 async function HomeContent() {
   const page = await loadHome(await draftPerspective());
-  // Sample band under the opening hero, until the page has a photo band of its own in Studio.
+  // Sample band under the opening hero and any choice cards, until the page has a photo band of its own in Studio.
   const sections = [...page.sections];
-  if (!sections.some((section) => section._type === "immersiveBand")) sections.splice(1, 0, homeBand);
-  return <ContentPage page={{ ...page, sections }} context={{ kbColumns: 4, kbSwipe: true }} />;
+  if (!sections.some((section) => section._type === "immersiveBand")) {
+    const after = sections[1]?._type === "choiceCards" ? 2 : 1;
+    sections.splice(after, 0, homeBand);
+  }
+  return <ContentPage page={{ ...page, sections }} context={{ kbColumns: 4, kbSwipe: true, opening: true }} />;
 }
 
 export default function HomePage() {

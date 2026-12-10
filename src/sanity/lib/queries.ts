@@ -138,7 +138,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
     link${link},
     secondaryLink${link},
     body,
-    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
+    cards[]{ _key, title, text, label, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
     features[]{
       _key, title, text, icon, ground,
       "imageAlt": image.alt, "image": image${sanityImage},
@@ -169,7 +169,7 @@ export const JOURNEY_QUERY = defineQuery(`*[_type == "journeyPage" && slug.curre
     link${link},
     secondaryLink${link},
     body,
-    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
+    cards[]{ _key, title, text, label, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
     features[]{
       _key, title, text, icon, ground,
       "imageAlt": image.alt, "image": image${sanityImage},
@@ -198,7 +198,7 @@ export const DEALERS_QUERY = defineQuery(`*[_id == "dealersPage"][0]{
     "imageAlt": image.alt,
     "image": image${sanityImage},
     link${link},
-    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} }
+    cards[]{ _key, title, text, label, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} }
   },
   formHeading,
   formIntroduction,
@@ -223,7 +223,7 @@ export const SIMPLE_PAGE_QUERY = defineQuery(`*[_id == $id][0]{
     _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,
     "imageAlt": image.alt, imagePosition, "image": image${sanityImage},
     links[]${link}, link${link}, secondaryLink${link}, body,
-    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
+    cards[]{ _key, title, text, label, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
     features[]{
       _key, title, text, icon, ground,
       "imageAlt": image.alt, "image": image${sanityImage},
@@ -272,7 +272,7 @@ export const COLLECTION_QUERY = defineQuery(`*[_type == "grinderCollection" && s
     _key, _type, eyebrow, heading, text, intro, quote, attribution, role, caption, url, step, videoUrl, layout, ground,
     "imageAlt": image.alt, imagePosition, "image": image${sanityImage},
     links[]${link}, link${link}, secondaryLink${link}, body,
-    cards[]{ _key, title, text, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
+    cards[]{ _key, title, text, label, href, "videoUrl": video.asset->url, "imageAlt": image.alt, "image": image${sanityImage} },
     features[]{
       _key, title, text, icon, ground,
       "imageAlt": image.alt, "image": image${sanityImage},

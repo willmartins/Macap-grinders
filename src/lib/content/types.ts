@@ -306,6 +306,18 @@ export type FeatureItem = {
   text: string;
 };
 
+/** One card in a choice cards section. `focus` is a CSS object-position from the image hotspot. */
+export type ChoiceCard = {
+  _key: string;
+  title: string;
+  text?: string;
+  label: string;
+  href: string;
+  imageUrl: string;
+  imageAlt: string;
+  focus: string;
+};
+
 export type Section =
   | {
       _key: string;
@@ -318,6 +330,12 @@ export type Section =
       imageUrl?: string | null;
       imageAlt?: string;
       imageLqip?: string | null;
+    }
+  | {
+      _key: string;
+      _type: "choiceCards";
+      /** Two cards side by side, such as the front page's home and professional choice. */
+      cards: ChoiceCard[];
     }
   | { _key: string; _type: "richText"; heading?: string; body: RichText }
   | {

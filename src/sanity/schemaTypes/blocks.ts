@@ -77,11 +77,86 @@ export const heroBanner = defineType({
       name: "links",
       title: "Links",
       type: "array",
+      description: "Up to two buttons. Optional. On the front page, use choice cards under the hero instead.",
       of: [defineArrayMember({ type: "link" })],
       validation: (rule) => rule.max(2),
     }),
   ],
   preview: previewText("Hero banner"),
+});
+
+/**
+ * Two cards side by side, each a photograph, a title, one line and a button. On the front page
+ * they sit under the hero and send visitors to the home or the professional grinders.
+ */
+export const choiceCards = defineType({
+  name: "choiceCards",
+  title: "Choice cards",
+  type: "object",
+  icon: TransferIcon,
+  description: "Two cards side by side, such as Home grinders and Professional grinders under the front page hero.",
+  fields: [
+    defineField({
+      name: "cards",
+      title: "Cards",
+      type: "array",
+      description: "Exactly two. The first card's button is the main one, the second card's is quieter.",
+      validation: (rule) => rule.required().length(2),
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "choiceCard",
+          title: "Card",
+          fields: [
+            defineField({ name: "title", title: "Title", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "text", title: "Text", type: "string", description: "One short line. Optional." }),
+            defineField({
+              name: "label",
+              title: "Button label",
+              type: "string",
+              description: "Such as Home grinders.",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "href",
+              title: "Link",
+              type: "string",
+              description: "A page on the site, such as /grinders/home. The whole card links there.",
+              validation: (rule) =>
+                rule.required().custom((value) =>
+                  typeof value === "string" && !value.startsWith("/") ? "Use a page on the site, starting with /." : true,
+                ),
+            }),
+            defineField({
+              name: "image",
+              title: "Photograph",
+              type: "image",
+              options: { hotspot: true },
+              description: "Shown in a wide frame. Set the hotspot on the grinder so it stays in view.",
+              fields: [
+                defineField({
+                  name: "alt",
+                  title: "Alt text",
+                  type: "string",
+                  validation: (rule) => rule.required(),
+                }),
+              ],
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: {
+            select: { title: "title", subtitle: "label", media: "image" },
+          },
+        }),
+      ],
+    }),
+  ],
+  preview: {
+    select: { first: "cards.0.title", second: "cards.1.title" },
+    prepare({ first, second }: { first?: string; second?: string }) {
+      return { title: [first, second].filter(Boolean).join(" / ") || "Choice cards", subtitle: "Choice cards" };
+    },
+  },
 });
 
 export const richText = defineType({
@@ -668,6 +743,7 @@ export const distributorLocator = defineType({
 
 export const pageBuilderMembers = [
   defineArrayMember({ type: "heroBanner" }),
+  defineArrayMember({ type: "choiceCards" }),
   defineArrayMember({ type: "richText" }),
   defineArrayMember({ type: "imageText" }),
   defineArrayMember({ type: "grinderGrid" }),
@@ -728,6 +804,7 @@ export const collectionSectionsField = defineField({
 
 export const blockTypes = [
   heroBanner,
+  choiceCards,
   richText,
   imageText,
   grinderGrid,

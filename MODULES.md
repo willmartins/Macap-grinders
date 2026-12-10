@@ -4,7 +4,8 @@ Page sections share one name in code and in Sanity Studio. They are rendered by 
 
 | Name | Component file | Sanity schema type | Where used | Description |
 | --- | --- | --- | --- | --- |
-| heroBanner | src/components/modules/page-builder.tsx | heroBanner | Home, journeys, about, knowledge | A photograph, large headline, short line, up to two links. Layout sets whether the words sit beside the photograph or over it, the second giving a full-height opening. Linking to both audience pages makes the front page's opening: the photograph full height, then the two choice cards. |
+| heroBanner | src/components/modules/page-builder.tsx | heroBanner | Home, journeys, about, knowledge | A photograph, large headline, short line, up to two links. Layout sets whether the words sit beside the photograph or over it, the second giving a full-height opening. On the front page the first hero opens full height under the see-through header. |
+| choiceCards | src/components/site/bleed-hero.tsx (ChoiceCards) | choiceCards (Studio: Choice cards) | Home | Two cards side by side, each a photograph, a title, one line, a button label and a page link. The whole card is the link, and the first button is the main one. On the front page they sit under the hero and send visitors to the home or the professional grinders. A front page still built the old way, with hero links to both audience pages and no choice cards, keeps the old two-door hero. |
 | richText | src/components/modules/page-builder.tsx | richText | About, legal, any page | Heading plus portable text. |
 | imageText | src/components/modules/page-builder.tsx | imageText | About | Full-width photograph beside a short explanation and an optional link. |
 | grinderGrid | src/components/modules/page-builder.tsx | grinderGrid | Home, audience pages, collections, related models | A grid of grinder cards. Each card is one link. |

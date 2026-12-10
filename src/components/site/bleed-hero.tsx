@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { audiencePages } from "@/lib/paths";
+import type { ChoiceCard } from "@/lib/content/types";
 import type { Figure } from "@/lib/specs";
 
 export function BleedHero({
@@ -101,6 +102,114 @@ export function BleedHero({
   );
 }
 
+/** The front page's opening: a full-height photograph under the see-through header. */
+export function OpeningHero({
+  image,
+  alt,
+  focus = "center",
+  eyebrow,
+  title,
+  text,
+  crumbs,
+  headingLevel = "h1",
+  children,
+}: {
+  image: string;
+  alt: string;
+  focus?: string;
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  crumbs?: ReactNode;
+  headingLevel?: "h1" | "h2";
+  children?: ReactNode;
+}) {
+  const Heading = headingLevel;
+  return (
+    <div className="model-hero" data-hero="true">
+      <div className="model-hero-media">
+        <Image src={image} alt={alt} fill preload sizes="100vw" className="object-cover" style={{ objectPosition: focus }} />
+      </div>
+      <div className="model-hero-scrim" aria-hidden="true" />
+      <div className="model-hero-copy frame">
+        {crumbs ? <div className="mb-6">{crumbs}</div> : null}
+        {eyebrow ? <p className="type-eyebrow text-white/80">{eyebrow}</p> : null}
+        <Heading className="type-display mt-3 max-w-5xl text-white">{title}</Heading>
+        {text ? <p className="model-hero-lead">{text}</p> : null}
+        {children ? <div className="model-hero-actions flex flex-wrap gap-3">{children}</div> : null}
+      </div>
+    </div>
+  );
+}
+
+/** Two cards side by side. Each is one link; the first button is the main one. */
+export function ChoiceCards({ cards, preload = false }: { cards: ChoiceCard[]; preload?: boolean }) {
+  return (
+    <div className="frame grid items-stretch gap-[var(--gap-inner)] md:grid-cols-2">
+      {cards.map((card, index) => (
+        <a key={card._key} href={card.href} className="choice-card">
+          <p className="type-h2 max-w-[10ch] text-black">{card.title}</p>
+          {card.text ? (
+            <p className="type-lead max-w-[22rem] text-grey md:min-h-[3.4rem]">{card.text}</p>
+          ) : null}
+          <p className={index === 0 ? "btn w-fit" : "btn btn-secondary w-fit"}>{card.label}</p>
+          <figure className="choice-frame">
+            <Image
+              src={card.imageUrl}
+              alt={card.imageAlt}
+              fill
+              preload={preload}
+              sizes="(min-width: 768px) 36rem, 100vw"
+              className="object-cover"
+              style={{ objectPosition: card.focus }}
+            />
+          </figure>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** The home and professional choice, as the grinders index shows it until it has cards of its own. */
+export function audienceChoices({
+  homeImage,
+  homeAlt,
+  homeFocus,
+  proImage,
+  proAlt,
+  proFocus,
+}: {
+  homeImage: string;
+  homeAlt: string;
+  homeFocus: string;
+  proImage: string;
+  proAlt: string;
+  proFocus: string;
+}): ChoiceCard[] {
+  return [
+    {
+      _key: "home",
+      title: "For the home.",
+      text: "Leo, for a home counter.",
+      label: "Home grinders",
+      href: audiencePages.home.path,
+      imageUrl: homeImage,
+      imageAlt: homeAlt,
+      focus: homeFocus,
+    },
+    {
+      _key: "professional",
+      title: "For the bar.",
+      text: "Supra, Supra G Series and MI, for the bar.",
+      label: "Professional grinders",
+      href: audiencePages.business.path,
+      imageUrl: proImage,
+      imageAlt: proAlt,
+      focus: proFocus,
+    },
+  ];
+}
+
 export function SplitHero({
   homeImage,
   homeAlt,
@@ -138,30 +247,21 @@ export function SplitHero({
   // The opening photograph fills the first screen. The two choices sit under it, so they
   // must not compete for the preload. With no opening photograph, the choices are the first screen.
   const cardsFirst = !heroImage;
+  const cards = audienceChoices({ homeImage, homeAlt, homeFocus, proImage, proAlt, proFocus });
   return (
     <header className="border-b border-silver">
       {/* The same full-bleed opening as a grinder page, so the front page sets the tone. */}
       {heroImage ? (
-        <div className="model-hero" data-hero="true">
-          <div className="model-hero-media">
-            <Image
-              src={heroImage}
-              alt={heroAlt || ""}
-              fill
-              preload
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: heroFocus }}
-            />
-          </div>
-          <div className="model-hero-scrim" aria-hidden="true" />
-          <div className="model-hero-copy frame">
-            {crumbs ? <div className="mb-6">{crumbs}</div> : null}
-            <p className="type-eyebrow text-white/80">{eyebrow}</p>
-            <Heading className="type-display mt-3 max-w-5xl text-white">{title}</Heading>
-            {text ? <p className="model-hero-lead">{text}</p> : null}
-          </div>
-        </div>
+        <OpeningHero
+          image={heroImage}
+          alt={heroAlt || ""}
+          focus={heroFocus}
+          eyebrow={eyebrow}
+          title={title}
+          text={text}
+          crumbs={crumbs}
+          headingLevel={headingLevel}
+        />
       ) : null}
       {/* Two choices, each its own card, set apart by the grid's inner gap. */}
       <div className="home-choice">
@@ -172,40 +272,7 @@ export function SplitHero({
             <Heading className="type-h1 mt-3 max-w-3xl text-black">{title}</Heading>
           </div>
         )}
-        <div className="frame grid items-stretch gap-[var(--gap-inner)] md:grid-cols-2">
-        <a href={audiencePages.home.path} className="choice-card">
-          <p className="type-h2 max-w-[10ch] text-black">For the home.</p>
-          <p className="type-lead max-w-[22rem] text-grey md:min-h-[3.4rem]">Studio and Leo, for a domestic counter.</p>
-          <p className="btn w-fit">Home grinders</p>
-          <figure className="choice-frame">
-            <Image
-              src={homeImage}
-              alt={homeAlt}
-              fill
-              preload={cardsFirst}
-              sizes="(min-width: 768px) 36rem, 100vw"
-              className="object-cover"
-              style={{ objectPosition: homeFocus }}
-            />
-          </figure>
-        </a>
-        <a href={audiencePages.business.path} className="choice-card">
-          <p className="type-h2 max-w-[10ch] text-black">For the bar.</p>
-          <p className="type-lead max-w-[22rem] text-grey md:min-h-[3.4rem]">Supra, Supra G Series and Pro, for the bar.</p>
-          <p className="btn btn-secondary w-fit">Professional grinders</p>
-          <figure className="choice-frame">
-            <Image
-              src={proImage}
-              alt={proAlt}
-              fill
-              preload={cardsFirst}
-              sizes="(min-width: 768px) 36rem, 100vw"
-              className="object-cover"
-              style={{ objectPosition: proFocus }}
-            />
-            </figure>
-          </a>
-        </div>
+        <ChoiceCards cards={cards} preload={cardsFirst} />
       </div>
     </header>
   );
