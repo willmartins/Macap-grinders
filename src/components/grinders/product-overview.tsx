@@ -13,6 +13,7 @@ function plain(value: string): string {
 
 /** The answer-first line, without a title that is only the model name. */
 function answerParts(grinder: Grinder): { title: string; description?: string } {
+  if (grinder.introHeading) return { title: grinder.introHeading, description: grinder.introBody || undefined };
   const source = grinder.answerFirst.trim() || grinder.shortDescription.trim();
   if (!source) return { title: grinder.name };
   const take = (value: string) => {

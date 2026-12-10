@@ -906,14 +906,23 @@ export const grinder = defineType({
       validation: (rule) => rule.required().max(220),
     }),
     defineField({
+      name: "introHeading",
+      title: "Introduction heading",
+      type: "string",
+      group: "overview",
+      description:
+        "Overview. One sentence that answers what this grinder is and who it is for. It is the heading of the section. Search and answer engines read it first.",
+      validation: (rule) => rule.required().max(160),
+    }),
+    defineField({
       name: "answerFirst",
-      title: "Introduction",
+      title: "Introduction text",
       type: "text",
       rows: 4,
       group: "overview",
       description:
-        "Overview. One or two sentences that answer what this grinder is and who it is for. The first sentence is the heading of the section, and the rest sits under it. Search and answer engines read it too.",
-      validation: (rule) => rule.required(),
+        "Overview. The short paragraph under the heading. Keep it brief: a few sentences on what the grinder does for the person using it. Leave the specifications to the table.",
+      validation: (rule) => rule.max(500),
     }),
     defineField({
       name: "heroLine",

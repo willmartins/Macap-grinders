@@ -320,6 +320,14 @@ function mapCards(value: unknown): GrinderCard[] {
   });
 }
 
+/** The introduction as the heading and text fields, and as one piece for search and structured data. */
+function mapIntro(value: Record<string, unknown>): Pick<Grinder, "answerFirst" | "introHeading" | "introBody"> {
+  const heading = display(value.introHeading).trim();
+  const text = display(value.answerFirst).trim();
+  if (!heading) return { answerFirst: text, introHeading: "", introBody: "" };
+  return { answerFirst: [heading, text].filter(Boolean).join(" "), introHeading: heading, introBody: text };
+}
+
 function mapDetail(value: unknown): Grinder | null {
   const card = mapCard(value);
   if (!card || !isRecord(value)) return null;
@@ -329,7 +337,7 @@ function mapDetail(value: unknown): Grinder | null {
     imageUrl: image.url || card.imageUrl,
     imageAlt: image.alt || card.imageAlt,
     imageLqip: image.lqip || card.imageLqip,
-    answerFirst: display(value.answerFirst),
+    ...mapIntro(value),
     logoUrl: logoUrl(value.logoUrl),
     heroLine: display(value.heroLine).trim(),
     overviewImage: mapOverviewImage(value.overviewImage),

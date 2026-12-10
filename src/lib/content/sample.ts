@@ -150,7 +150,7 @@ const sampleFeatures: FeatureTileItem[] = [
 ];
 
 function makeGrinder(
-  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "overviewImage" | "heroLine" | "colours" | "features" | "motorPowerW" | "logoUrl"> & {
+  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "overviewImage" | "heroLine" | "introHeading" | "introBody" | "colours" | "features" | "motorPowerW" | "logoUrl"> & {
     logoUrl?: string | null;
   },
 ): Grinder {
@@ -159,6 +159,8 @@ function makeGrinder(
     ...input,
     motorPowerW: input.specs.motorPowerW,
     heroLine: "",
+    introHeading: "",
+    introBody: "",
     overviewImage: null,
     colours: [],
     features: sampleFeatures,

@@ -164,7 +164,12 @@ export type GrinderColour = {
 };
 
 export type Grinder = GrinderCard & {
+  /** The whole introduction: heading and text together. For search, structured data and llms.txt. */
   answerFirst: string;
+  /** The Overview heading. Empty on a grinder not yet split, which falls back to the first sentence. */
+  introHeading: string;
+  /** The Overview text under the heading. Empty when there is no heading field. */
+  introBody: string;
   /** The model's own wordmark, drawn in place of the typeset title. */
   logoUrl: string | null;
   /** The sentence under the name in the Hero. Empty until written in Studio. */
