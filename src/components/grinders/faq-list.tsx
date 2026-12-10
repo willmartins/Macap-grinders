@@ -4,10 +4,14 @@ import { useEffect, useRef } from "react";
 
 import type { FaqItem } from "@/lib/content/types";
 
+/** How many questions show open on a wide screen. */
+const OPEN_COUNT = 3;
+
 /**
  * Questions and answers as disclosure elements, divided by hairlines.
- * They render open, so the answers are in the page without scripts.
- * Below the side-by-side layout (1024px) they close on load to keep the page short.
+ * The first three render open, so the answers are in the page without scripts. Any after
+ * that start closed. Below the side-by-side layout (1024px) they all close on load to keep
+ * the page short.
  * `collapsed` starts them all closed at every width, as on a knowledge article.
  * The answers stay in the HTML either way, so search and answer engines still read them.
  * `tone` set to dark puts the same list on a dark ground.
@@ -38,8 +42,8 @@ export function FaqList({
         dark ? "divide-y divide-white/15 border-y border-white/15" : "divide-y divide-silver border-y border-silver"
       }
     >
-      {faqs.map((faq) => (
-        <details key={faq._key} open={!collapsed} className="group">
+      {faqs.map((faq, index) => (
+        <details key={faq._key} open={!collapsed && index < OPEN_COUNT} className="group">
           <summary className="cursor-pointer justify-between gap-6 py-4">
             <h3 className={`type-body font-semibold ${dark ? "text-white" : "text-black"}`}>{faq.question}</h3>
             <span

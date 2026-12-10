@@ -49,15 +49,27 @@ If the Sanity MCP server is connected, use `list_sanity_rules` and `get_sanity_r
 
 ## Tone of voice
 
-Match the current Macap English site: confident and simple.
+Confident, warm and precise. Write like Macap's own Supra launch copy: say what the grinder does for the person using it, then back it with the figure. Personality is welcome. Every claim must be true. British English.
 
-Write short, clear sentences. Be technically assured. British English.
+Lead with the result, then the proof. "Grind a 16 g shot in under three seconds." "Macap has made coffee grinders in the Venice area since 1930."
 
-Lead with the product and the specification. "The Supra 68 is a commercial espresso grinder. Flat burrs, 68 mm. Motor 550 W." "Macap has made coffee grinders in the Venice area since 1930."
+Give copy rhythm. Vary sentence length and read it aloud. Features listed one after another are a list, not a paragraph.
 
-Do not hype. Do not fill. Do not use "unbeatable", "the future of", "café-quality" or "perform under pressure".
+Write for the page, not the field. Each section has one job, so do not repeat what the section beside it already shows. On a grinder page the Hero already shows burrs, motor, output and hopper, and the specification table holds the rest.
+
+A closing line that lands is good once. Do not end every paragraph or card on a payoff.
+
+Do not make claims the figures cannot support, such as "unbeatable" or "the future of".
 
 No em dashes in user-facing copy, including buttons, errors, empty states, legal placeholders and sample text.
+
+### Grinder pages
+
+- Hero line: one line under the wordmark. The promise, not the specification.
+- Overview heading: answers what the grinder is and who it is for, in one or two sentences.
+- Overview text: makes the case for this grinder. Do not point to another model. A G Series grinder may say once that it shares the burrs and motor of its Supra.
+- Short description: shown on the compare cards beside other models, so it says what sets this one apart.
+- Questions: three, at most five. What a buyer asks about this model: speed, cleaning, noise, options. Not comparisons, which the compare section handles. The one exception is a direct variant: Supra 68 and Supra 68 G Series, Supra 83 and Supra 83 G Series, MI40 and MI40 Pro, Leo 55 and Leo 55 Touch, Leo 55 Easy and Leo 55 Essential.
 
 Mark unfinished legal and company history as PLACEHOLDER. Mark unpublished specifications as sample figures.
 

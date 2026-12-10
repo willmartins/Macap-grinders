@@ -1043,10 +1043,10 @@ export const grinder = defineType({
       title: "Questions",
       group: "specs",
       description:
-        "Shown under the specifications. Questions visitors ask about this model. Add up to six. If you leave this empty, the page writes up to three short answers from the burrs, the adjustment, and whether the grinder is for home or the bar. It only uses figures you have entered.",
+        "Shown beside the specifications. What a buyer asks about this model: speed, cleaning, noise, options. Three is usually enough, and five is the most. The first three show open and the rest start closed. Leave comparisons to the Compare section, except between direct variants such as the Supra 68 and Supra 68 G Series. If you leave this empty, the page writes up to three short answers from the burrs, the adjustment, and whether the grinder is for home or the bar. It only uses figures you have entered.",
       type: "array",
       of: [defineArrayMember({ type: "faq" })],
-      validation: (rule) => rule.max(6),
+      validation: (rule) => rule.max(5),
     }),
     defineField({
       name: "relatedGrinders",
