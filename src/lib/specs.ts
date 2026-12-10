@@ -20,7 +20,7 @@ export function performanceFigures(grinder: Pick<Grinder, "specs">): Figure[] {
     figures.push({ label: "Output", value: output, unit: "g/s" });
   }
   if (specs.hopperCapacityG != null) {
-    figures.push({ label: "Hopper", value: formatNumber(specs.hopperCapacityG), unit: "g" });
+    figures.push({ label: "Hopper", ...hopperCapacity(specs.hopperCapacityG) });
   }
   return figures;
 }
@@ -37,6 +37,13 @@ const statusLabel: Record<string, string> = {
   current: "Current",
   discontinued: "Discontinued",
 };
+
+/** Hoppers of a kilogram or more read in kg ("1.5 kg"), smaller ones in grams ("250 g"). */
+export function hopperCapacity(grams: number): { value: string; unit: string } {
+  return grams >= 1000
+    ? { value: formatNumber(grams / 1000), unit: "kg" }
+    : { value: formatNumber(grams), unit: "g" };
+}
 
 /** "5.5 to 6" for a range, "5.8" for one figure, null when there is none. */
 export function outputRange(specs: Pick<Specs, "outputGPerS" | "outputMaxGPerS">): string | null {
@@ -67,7 +74,7 @@ export function specEntries(grinder: Pick<Grinder, "audience" | "status" | "spec
     specs.motorPowerW != null ? { label: "Motor", value: `${formatNumber(specs.motorPowerW)} W` } : null,
     specs.rpm != null ? { label: "Speed", value: `${formatNumber(specs.rpm)} rpm` } : null,
     specs.hopperCapacityG != null
-      ? { label: "Hopper", value: `${formatNumber(specs.hopperCapacityG)} g` }
+      ? { label: "Hopper", value: `${hopperCapacity(specs.hopperCapacityG).value} ${hopperCapacity(specs.hopperCapacityG).unit}` }
       : null,
     outputRange(specs) ? { label: "Output", value: `${outputRange(specs)} g/s` } : null,
     specs.adjustment ? { label: "Adjustment", value: specs.adjustment } : null,

@@ -6,7 +6,12 @@ import type {
   GrinderCard,
   ModelComparison,
 } from "@/lib/content/types";
-import { outputRange } from "@/lib/specs";
+import { hopperCapacity, outputRange } from "@/lib/specs";
+
+const capacityText = (grams: number | null) => {
+  const { value, unit } = hopperCapacity(grams || 0);
+  return `${value} ${unit}`;
+};
 
 const burrLabel: Record<string, string> = {
   flat: "flat",
@@ -83,7 +88,7 @@ export function explainDifferences(grinders: Grinder[]): string[] {
       smallest.specs.hopperCapacityG !== largest.specs.hopperCapacityG
     ) {
       notes.push(
-        `Capacity: ${largest.name} holds ${largest.specs.hopperCapacityG} g. ${smallest.name} holds ${smallest.specs.hopperCapacityG} g.`,
+        `Capacity: ${largest.name} holds ${capacityText(largest.specs.hopperCapacityG)}. ${smallest.name} holds ${capacityText(smallest.specs.hopperCapacityG)}.`,
       );
     }
   }
