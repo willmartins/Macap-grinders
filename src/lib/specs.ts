@@ -15,15 +15,9 @@ export function performanceFigures(grinder: Pick<Grinder, "specs">): Figure[] {
   if (specs.motorPowerW != null) {
     figures.push({ label: "Motor", value: formatNumber(specs.motorPowerW), unit: "W" });
   }
-  const rate = specs.extra.find((item) => /g\/s/i.test(item.value));
-  if (rate) {
-    figures.push({
-      label: "Output",
-      value: rate.value.replace(/\s*g\/s\s*$/i, ""),
-      unit: "g/s",
-    });
-  } else if (specs.outputGPerS != null) {
-    figures.push({ label: "Output", value: formatNumber(specs.outputGPerS), unit: "g/s" });
+  const output = outputRange(specs);
+  if (output) {
+    figures.push({ label: "Output", value: output, unit: "g/s" });
   }
   if (specs.hopperCapacityG != null) {
     figures.push({ label: "Hopper", value: formatNumber(specs.hopperCapacityG), unit: "g" });
@@ -43,6 +37,13 @@ const statusLabel: Record<string, string> = {
   current: "Current",
   discontinued: "Discontinued",
 };
+
+/** "5.5 to 6" for a range, "5.8" for one figure, null when there is none. */
+export function outputRange(specs: Pick<Specs, "outputGPerS" | "outputMaxGPerS">): string | null {
+  if (specs.outputGPerS == null) return null;
+  const low = formatNumber(specs.outputGPerS);
+  return specs.outputMaxGPerS != null ? `${low} to ${formatNumber(specs.outputMaxGPerS)}` : low;
+}
 
 function dimensions(specs: Specs): string | null {
   const parts = [specs.widthMm, specs.depthMm, specs.heightMm].filter(
@@ -68,7 +69,7 @@ export function specEntries(grinder: Pick<Grinder, "audience" | "status" | "spec
     specs.hopperCapacityG != null
       ? { label: "Hopper", value: `${formatNumber(specs.hopperCapacityG)} g` }
       : null,
-    specs.outputGPerS != null ? { label: "Output", value: `${formatNumber(specs.outputGPerS)} g/s` } : null,
+    outputRange(specs) ? { label: "Output", value: `${outputRange(specs)} g/s` } : null,
     specs.adjustment ? { label: "Adjustment", value: specs.adjustment } : null,
     dimensions(specs) ? { label: "Dimensions", value: dimensions(specs) as string } : null,
     specs.weightKg != null ? { label: "Weight", value: `${formatNumber(specs.weightKg)} kg` } : null,

@@ -101,6 +101,7 @@ export type Specs = {
   rpm: number | null;
   hopperCapacityG: number | null;
   outputGPerS: number | null;
+  outputMaxGPerS: number | null;
   adjustment: string | null;
   widthMm: number | null;
   depthMm: number | null;

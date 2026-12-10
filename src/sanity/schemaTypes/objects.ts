@@ -257,10 +257,24 @@ export const grinderSpecs = defineType({
     }),
     defineField({
       name: "outputGPerS",
-      title: "Output (g per second)",
+      title: "Output, lowest (g per second)",
       type: "number",
-      description: "Approximate grinding speed. Used on the compare page.",
+      description:
+        "Grinding speed. If Macap publishes a range, enter the lowest figure here and the highest below. If it publishes one figure, enter it here and leave the next field empty.",
       validation: (rule) => rule.min(0),
+    }),
+    defineField({
+      name: "outputMaxGPerS",
+      title: "Output, highest (g per second)",
+      type: "number",
+      description: "Optional. The top of the range, for example 6 for a range of 5.5 to 6.",
+      validation: (rule) =>
+        rule.min(0).custom((max, context) => {
+          const low = (context.parent as { outputGPerS?: number } | undefined)?.outputGPerS;
+          if (max == null) return true;
+          if (low == null) return "Enter the lowest output first.";
+          return max > low ? true : "The highest output must be more than the lowest.";
+        }),
     }),
     defineField({
       name: "adjustment",

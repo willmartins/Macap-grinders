@@ -6,6 +6,7 @@ import type {
   GrinderCard,
   ModelComparison,
 } from "@/lib/content/types";
+import { outputRange } from "@/lib/specs";
 
 const burrLabel: Record<string, string> = {
   flat: "flat",
@@ -64,7 +65,7 @@ export function explainDifferences(grinders: Grinder[]): string[] {
     )[0];
     if (fastest?.specs.outputGPerS) {
       notes.push(
-        `Output: ${fastest.name} is the quickest here, at ${fastest.specs.outputGPerS} g/s. That figure is speed, not flavour.`,
+        `Output: ${fastest.name} is the quickest here, at ${outputRange(fastest.specs)} g/s. That figure is speed, not flavour.`,
       );
     }
   }

@@ -38,6 +38,7 @@ const specs = `{
   rpm,
   hopperCapacityG,
   outputGPerS,
+  outputMaxGPerS,
   adjustment,
   "widthMm": dimensions.widthMm,
   "depthMm": dimensions.depthMm,

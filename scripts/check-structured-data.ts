@@ -67,6 +67,7 @@ const grinder = {
     rpm: null,
     hopperCapacityG: null,
     outputGPerS: null,
+    outputMaxGPerS: null,
     adjustment: null,
     widthMm: null,
     depthMm: null,

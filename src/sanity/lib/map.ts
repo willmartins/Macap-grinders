@@ -256,6 +256,7 @@ export function mapSpecs(value: unknown, extra: unknown): Specs {
     rpm: numberValue(spec.rpm),
     hopperCapacityG: numberValue(spec.hopperCapacityG),
     outputGPerS: numberValue(spec.outputGPerS),
+    outputMaxGPerS: numberValue(spec.outputMaxGPerS),
     adjustment: display(spec.adjustment).trim() || null,
     widthMm: numberValue(spec.widthMm),
     depthMm: numberValue(spec.depthMm),
