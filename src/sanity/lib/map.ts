@@ -636,16 +636,20 @@ export function mapImmersiveBand(
     text: display(value.text) || undefined,
     imageUrl: image.url,
     imageAlt: image.alt,
+    imageFocus: hotspotFocus(value.image),
     link: mapLink(value.link) || undefined,
     cards,
   };
 }
 
-/** A CSS object-position from an image hotspot, so a fixed frame keeps the subject in view. */
-function hotspotFocus(value: unknown): string {
-  if (!isRecord(value) || !isRecord(value.hotspot)) return "center";
+/**
+ * A CSS object-position from an image hotspot, so a fixed frame keeps the subject in view.
+ * Undefined when the image has no hotspot, so the caller can fall back.
+ */
+function hotspotFocus(value: unknown): string | undefined {
+  if (!isRecord(value) || !isRecord(value.hotspot)) return undefined;
   const { x, y } = value.hotspot;
-  if (typeof x !== "number" || typeof y !== "number") return "center";
+  if (typeof x !== "number" || typeof y !== "number") return undefined;
   return `${Math.round(x * 100)}% ${Math.round(y * 100)}%`;
 }
 
@@ -667,7 +671,7 @@ function mapChoiceCards(value: Record<string, unknown>, key: string): Extract<Se
         href,
         imageUrl: image.url,
         imageAlt: image.alt,
-        focus: hotspotFocus(item.image),
+        focus: hotspotFocus(item.image) ?? "center",
       },
     ];
   });
