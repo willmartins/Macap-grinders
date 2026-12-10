@@ -59,6 +59,12 @@ Write for the page, not the field. Each section has one job, so do not repeat wh
 
 A closing line that lands is good once. Do not end every paragraph or card on a payoff.
 
+Show the benefit, do not label it. "Easy" says nothing. A Macap grinder is one the barista can depend on: it keeps up, it adds no friction to the workflow, and it does what the barista needs exceptionally well. Say which feature does that and how.
+
+Do not lean on one scene, such as the morning rush, across pages.
+
+Answer with what is true. Do not tell the reader what Macap does not publish.
+
 Do not make claims the figures cannot support, such as "unbeatable" or "the future of".
 
 No em dashes in user-facing copy, including buttons, errors, empty states, legal placeholders and sample text.
@@ -69,6 +75,9 @@ No em dashes in user-facing copy, including buttons, errors, empty states, legal
 - Overview heading: answers what the grinder is and who it is for, in one or two sentences.
 - Overview text: makes the case for this grinder. Do not point to another model. A G Series grinder may say once that it shares the burrs and motor of its Supra.
 - Short description: shown on the compare cards beside other models, so it says what sets this one apart.
+- Feature cards: order them by what matters most to the buyer. On a Supra, the Coffee Targeting System, the Fast Opening System and the interface come before the fork and the hopper.
+- G Series grinders have a built-in weighing scale. Do not say where the scale sits.
+- The MI line offers very capable grinders in a smaller footprint and package.
 - Questions: three, at most five. What a buyer asks about this model: speed, cleaning, noise, options. Not comparisons, which the compare section handles. The one exception is a direct variant: Supra 68 and Supra 68 G Series, Supra 83 and Supra 83 G Series, MI40 and MI40 Pro, Leo 55 and Leo 55 Touch, Leo 55 Easy and Leo 55 Essential.
 
 Mark unfinished legal and company history as PLACEHOLDER. Mark unpublished specifications as sample figures.
