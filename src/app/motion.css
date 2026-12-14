@@ -23,7 +23,8 @@
   - data-reveal: one element rises into place.
   - data-reveal-group: its children arrive one after another. Use it for a block of
     text (eyebrow, heading, text, buttons) and for a row of cards.
-  - data-reveal-media: a photograph settles inside its frame. src/components/site/motion.tsx turns it on.
+  - data-reveal-media: a photograph settles inside its frame. src/components/site/motion.tsx turns it on
+    once the photograph has loaded, and a data-reveal-after-media block beside it waits for it too.
 
   Content is only hidden once <html data-motion> is set, which happens in the browser after
   anything already on screen has been marked as shown. Without JavaScript, or with reduced
@@ -48,6 +49,18 @@ html[data-motion] [data-reveal-group][data-revealed] > * {
   picture does: it fades in while easing to its true size, inside its frame. The text
   beside it follows a moment later, so the picture leads there too.
 */
+/*
+  The order each child of a group arrives in. Set here rather than from the script, so
+  streamed sections match the server's HTML when React hydrates them. A long list stops
+  at the seventh step, so the last card is not kept waiting.
+*/
+[data-reveal-group] > :nth-child(2) { --reveal-index: 1; }
+[data-reveal-group] > :nth-child(3) { --reveal-index: 2; }
+[data-reveal-group] > :nth-child(4) { --reveal-index: 3; }
+[data-reveal-group] > :nth-child(5) { --reveal-index: 4; }
+[data-reveal-group] > :nth-child(6) { --reveal-index: 5; }
+[data-reveal-group] > :nth-child(n + 7) { --reveal-index: 6; }
+
 html[data-motion] [data-reveal-media] {
   overflow: clip;
 }
@@ -152,6 +165,16 @@ html[data-motion] [data-reveal-group][data-reveal-after-media][data-revealed] > 
   [data-enter-step] {
     animation: enter-text var(--enter-text) var(--ease-out) both;
     animation-delay: calc(var(--enter-after-media) + var(--enter-index, 0) * var(--enter-stagger));
+  }
+
+  /*
+    Hold the entrance until the hero photograph is ready (src/components/site/hero-entrance.ts),
+    so the picture and its text arrive together instead of the text going first. Only a page
+    with a hero photograph waits, and never for longer than the hold's limit.
+  */
+  html[data-enter-hold]:not([data-enter-ready]):has([data-enter-media] img)
+    :is([data-enter-media] img, [data-enter] > *, [data-enter-step]) {
+    animation-play-state: paused;
   }
 
   [data-enter] > :nth-child(2),

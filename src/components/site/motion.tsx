@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, ViewTransition } from "react";
 
+import { enterHoldLimit } from "@/components/site/hero-entrance";
+
 /**
  * Page transitions. Each new address fades the old page out and the new one in
  * (classes page-exit and page-enter in src/app/motion.css). A change that keeps the
@@ -19,8 +21,42 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 }
 
 const revealSelector = "[data-reveal], [data-reveal-group], [data-reveal-media]";
-/** A long list should not keep the last card waiting. */
-const maxStaggerSteps = 6;
+/** A photograph that is slow to arrive should not keep its section waiting for long. */
+const revealHoldLimit = 1200;
+
+/** Resolves once the image has loaded and decoded, or failed. */
+function imageReady(image: HTMLImageElement) {
+  return new Promise<void>((resolve) => {
+    const decoded = () => {
+      image.decode().catch(() => undefined).then(() => resolve());
+    };
+    if (image.complete) {
+      decoded();
+      return;
+    }
+    image.addEventListener("load", decoded, { once: true });
+    image.addEventListener("error", () => resolve(), { once: true });
+  });
+}
+
+function within(limit: number) {
+  return new Promise<void>((resolve) => window.setTimeout(resolve, limit));
+}
+
+/**
+ * The photograph a revealed element waits for: its own in data-reveal-media, or the one
+ * beside a data-reveal-after-media block, found in the nearest parent that has one.
+ */
+function photographFor(element: Element): HTMLImageElement | null {
+  if (element.hasAttribute("data-reveal-media")) return element.querySelector("img");
+  if (!element.hasAttribute("data-reveal-after-media")) return null;
+  let scope = element.parentElement;
+  for (let step = 0; scope && step < 3; step += 1, scope = scope.parentElement) {
+    const image = scope.querySelector<HTMLImageElement>("[data-reveal-media] img");
+    if (image) return image;
+  }
+  return null;
+}
 
 function isOnScreen(element: Element) {
   const box = element.getBoundingClientRect();
@@ -35,6 +71,12 @@ function isOnScreen(element: Element) {
  * Anything already on screen when it arrives is shown at once, so the first screen
  * never flashes and a new page is animated by PageTransition alone. Nothing is hidden
  * until this has run, and nothing at all with reduced motion.
+ *
+ * A photograph waits until it has loaded before it settles, and the text beside it
+ * waits with it, so the picture never arrives after its words.
+ *
+ * It also holds the hero entrance of each new page until the hero photograph is ready
+ * (src/components/site/hero-entrance.ts starts the first one).
  */
 export function RevealOnScroll() {
   useEffect(() => {
@@ -48,8 +90,16 @@ export function RevealOnScroll() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-revealed", "");
           observer.unobserve(entry.target);
+          const target = entry.target;
+          const photograph = photographFor(target);
+          if (!photograph) {
+            target.setAttribute("data-revealed", "");
+            continue;
+          }
+          Promise.race([imageReady(photograph), within(revealHoldLimit)]).then(() => {
+            target.setAttribute("data-revealed", "");
+          });
         }
       },
       { rootMargin: "0px 0px -8% 0px" },
@@ -58,13 +108,6 @@ export function RevealOnScroll() {
     const prepare = (element: Element) => {
       if (prepared.has(element)) return;
       prepared.add(element);
-      if (element.hasAttribute("data-reveal-group")) {
-        Array.from(element.children).forEach((child, index) => {
-          if (child instanceof HTMLElement) {
-            child.style.setProperty("--reveal-index", String(Math.min(index, maxStaggerSteps)));
-          }
-        });
-      }
       if (isOnScreen(element)) {
         element.setAttribute("data-revealed", "");
         return;
@@ -74,6 +117,26 @@ export function RevealOnScroll() {
 
     const scan = (node: ParentNode) => node.querySelectorAll(revealSelector).forEach(prepare);
 
+    // Each hold gets a number, so a photograph from the page before cannot lift a newer hold.
+    let hold = 0;
+    let holdTimer: number | undefined;
+    const holdHeroEntrance = (restart: boolean) => {
+      const images = Array.from(document.querySelectorAll<HTMLImageElement>("[data-enter-media] img"));
+      if (!images.length || (!restart && root.hasAttribute("data-enter-ready"))) return;
+      hold += 1;
+      const current = hold;
+      const ready = () => {
+        if (current !== hold) return;
+        window.clearTimeout(holdTimer);
+        root.setAttribute("data-enter-ready", "");
+      };
+      root.removeAttribute("data-enter-ready");
+      window.clearTimeout(holdTimer);
+      holdTimer = window.setTimeout(ready, enterHoldLimit);
+      Promise.all(images.map(imageReady)).then(ready);
+    };
+
+    holdHeroEntrance(false);
     scan(document);
     root.setAttribute("data-motion", "");
 
@@ -82,6 +145,10 @@ export function RevealOnScroll() {
       for (const record of records) {
         record.addedNodes.forEach((node) => {
           if (!(node instanceof Element)) return;
+          // A new page with a hero photograph. This runs before the browser paints it.
+          if (node.matches("[data-enter-media]") || node.querySelector("[data-enter-media]")) {
+            holdHeroEntrance(true);
+          }
           if (node.matches(revealSelector)) prepare(node);
           scan(node);
         });
@@ -92,6 +159,8 @@ export function RevealOnScroll() {
     return () => {
       mutations.disconnect();
       observer.disconnect();
+      window.clearTimeout(holdTimer);
+      root.setAttribute("data-enter-ready", "");
       root.removeAttribute("data-motion");
     };
   }, []);

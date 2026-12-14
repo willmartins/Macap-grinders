@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Script from "next/script";
 
 import { consentBootstrap } from "@/components/site/analytics-scripts";
+import { heroEntranceBootstrap } from "@/components/site/hero-entrance";
 import { defaultDescription, getSiteUrl, siteName } from "@/lib/site";
 import { SanityLive } from "@/sanity/lib/live";
 
@@ -62,10 +63,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${macap.variable} ${spaceMono.variable} h-full`}>
+    // The hero entrance and scroll reveal set attributes on <html> before React hydrates.
+    <html lang="en-GB" className={`${macap.variable} ${spaceMono.variable} h-full`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-white font-sans text-black antialiased">
         <Script id="consent-mode" strategy="beforeInteractive">
           {consentBootstrap}
+        </Script>
+        <Script id="hero-entrance" strategy="beforeInteractive">
+          {heroEntranceBootstrap}
         </Script>
         {children}
         <Suspense fallback={null}>
