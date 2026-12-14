@@ -1457,10 +1457,38 @@ details:not([open]) > :not(summary) {
   border-bottom: 1px solid #e4e4e4;
   background: #ffffff;
   color: #000000;
+  /*
+    The header changes between its solid and see-through states as one piece: the ground,
+    the logo, the links, the divider and the buttons all cross over together. If the words
+    turned white before the ground had gone, they would vanish against it for a moment.
+  */
+  --header-change: 320ms var(--ease-in-out);
   transition:
-    background-color 220ms ease,
-    border-color 220ms ease,
-    color 220ms ease;
+    background-color var(--header-change),
+    border-color var(--header-change),
+    color var(--header-change);
+}
+
+.site-header a:not(.btn),
+.site-header button.site-menu {
+  transition:
+    color var(--header-change),
+    border-color var(--header-change),
+    text-shadow var(--header-change);
+}
+
+.site-header .nav-divider {
+  transition:
+    background-color var(--header-change),
+    opacity var(--header-change);
+}
+
+.site-header .btn {
+  transition:
+    background-color var(--header-change),
+    border-color var(--header-change),
+    color var(--header-change),
+    box-shadow var(--header-change);
 }
 
 /*
@@ -1530,7 +1558,11 @@ details:not([open]) > :not(summary) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header {
+  .site-header,
+  .site-header a:not(.btn),
+  .site-header button.site-menu,
+  .site-header .nav-divider,
+  .site-header .btn {
     transition: none;
   }
 }
