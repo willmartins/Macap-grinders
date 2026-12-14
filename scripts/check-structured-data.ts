@@ -61,6 +61,7 @@ const grinder = {
   introBody: "",
   overviewImage: null,
   colours: [],
+  extras: [],
   features: [],
   specs: {
     burrType: "flat",

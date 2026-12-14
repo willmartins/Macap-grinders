@@ -10,12 +10,48 @@ function label(colour: GrinderColour) {
   return colour.code ? `${colour.code} ${colour.name}` : colour.name;
 }
 
+function ExtrasList({ extras }: { extras: string[] }) {
+  if (!extras.length) return null;
+  return (
+    <div>
+      <h3 className="type-eyebrow text-grey">Extras and configurations</h3>
+      <ul className="mt-4 list-disc space-y-2 pl-5 type-body text-black marker:text-yellow">
+        {extras.map((extra, index) => (
+          <li key={`${index}-${extra}`}>{extra}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
   const colours = grinder.colours;
+  const extras = grinder.extras;
   const [selectedKey, setSelectedKey] = useState(colours[0]?._key ?? "");
   const selected = colours.find((colour) => colour._key === selectedKey) ?? colours[0];
 
-  if (!selected) return null;
+  if (!selected && !extras.length) return null;
+
+  const header = (
+    <SectionHeader
+      id="colours-heading"
+      title="Grinder options"
+      description={selected ? "Choose a finish to see the grinder in that colour." : undefined}
+    />
+  );
+
+  if (!selected) {
+    return (
+      <section className="section border-b border-silver bg-sand" aria-labelledby="colours-heading">
+        <div className="frame">
+          {header}
+          <div className="mt-10 border border-silver bg-white p-6 sm:p-8 md:p-10">
+            <ExtrasList extras={extras} />
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const stageImage = selected.imageUrl ?? grinder.imageUrl;
   const stageAlt = selected.imageUrl
@@ -25,12 +61,7 @@ export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
   return (
     <section className="section border-b border-silver bg-sand" aria-labelledby="colours-heading">
       <div className="frame">
-        <SectionHeader
-          id="colours-heading"
-          eyebrow="Finishes"
-          title="Colour options"
-          description="Choose a finish to see the grinder in that colour."
-        />
+        {header}
 
         <div className="mt-10 grid gap-8 border border-silver bg-white p-6 sm:p-8 md:grid-cols-12 md:gap-12 md:p-10">
           {/* Stage. The photography is shot on white, so the stage is plain white and the
@@ -103,6 +134,12 @@ export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
                 {selected.optional ? "Optional finish, to order." : "Standard finish."}
               </p>
             </div>
+
+            {extras.length ? (
+              <div className="mt-8">
+                <ExtrasList extras={extras} />
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

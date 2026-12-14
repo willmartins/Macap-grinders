@@ -5,7 +5,6 @@ import { SectionHeader } from "@/components/site/section-header";
 import { TextLink } from "@/components/site/text-link";
 import type { Grinder } from "@/lib/content/types";
 import { focusFor } from "@/lib/imagery";
-import { specEntries } from "@/lib/specs";
 
 function plain(value: string): string {
   return value.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
@@ -40,15 +39,11 @@ export function ProductOverview({ grinder }: { grinder: Grinder }) {
         ? { url: grinder.imageUrl, alt: grinder.imageAlt || grinder.name, lqip: grinder.imageLqip }
         : null;
   const copy = answerParts(grinder);
-  const ticker = specEntries(grinder)
-    .filter((row) => row.label !== "Audience" && row.label !== "Status" && row.label !== "Features")
-    .map((row) => `${row.label} ${row.value}`);
-  const marqueeString = `${(ticker.length ? ticker : ["Macap, Venice area, since 1930"]).join("  +  ")}  +  `;
 
   return (
-    <section className="section bg-white border-b border-silver overflow-hidden !pb-0" aria-labelledby="overview-heading">
+    <section className="section bg-white border-b border-silver overflow-hidden" aria-labelledby="overview-heading">
       <div className="frame">
-        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-14 lg:gap-20 pb-12 sm:pb-16">
+        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-14 lg:gap-20">
           {/* Left Column: 4:5 Aspect Ratio */}
           <div className="md:col-span-6 lg:col-span-5 relative">
             {/* Since 1930, set around the year. */}
@@ -120,36 +115,6 @@ export function ProductOverview({ grinder }: { grinder: Grinder }) {
         </div>
       </div>
 
-      {/* Infinite Technical Monospace Marquee across the bottom */}
-      <div className="w-full border-t border-silver bg-white py-3.5 overflow-hidden">
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-              @keyframes overview-marquee {
-                0% { transform: translateX(0); }
-                100% { transform: translateX(-50%); }
-              }
-              .overview-marquee-track {
-                display: flex;
-                width: max-content;
-                animation: overview-marquee 75s linear infinite;
-              }
-              .overview-marquee-track:hover {
-                animation-play-state: paused;
-              }
-              @media (prefers-reduced-motion: reduce) {
-                .overview-marquee-track {
-                  animation: none;
-                }
-              }
-            `,
-          }}
-        />
-        <div className="overview-marquee-track whitespace-nowrap type-eyebrow text-grey select-none">
-          <span className="px-4">{marqueeString}</span>
-          <span className="px-4">{marqueeString}</span>
-        </div>
-      </div>
     </section>
   );
 }

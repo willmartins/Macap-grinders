@@ -176,6 +176,8 @@ export type Grinder = GrinderCard & {
   heroLine: string;
   overviewImage: OverviewImage | null;
   colours: GrinderColour[];
+  /** Optional extras and configurations, shown as a list under the colour picker. */
+  extras: string[];
   /** Curated in Studio. Not derived from the specifications. */
   features: FeatureTileItem[];
   specs: Specs;

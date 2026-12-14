@@ -839,7 +839,7 @@ export const grinder = defineType({
     { name: "hero", title: "Hero" },
     { name: "overview", title: "Overview" },
     { name: "features", title: "Features" },
-    { name: "colours", title: "Colours" },
+    { name: "colours", title: "Grinder options" },
     { name: "specs", title: "Specifications" },
     { name: "compare", title: "Compare" },
     { name: "related", title: "Articles" },
@@ -956,7 +956,7 @@ export const grinder = defineType({
       type: "array",
       group: "colours",
       description:
-        "The colour picker section. The finishes this grinder is sold in. The first one is shown when the page opens. Each finish needs a swatch, and a photograph of the grinder in that finish.",
+        "Grinder options. The colour picker. The finishes this grinder is sold in. The first one is shown when the page opens. Each finish needs a swatch, and a photograph of the grinder in that finish.",
       of: [
         defineArrayMember({
           type: "object",
@@ -995,6 +995,15 @@ export const grinder = defineType({
           },
         }),
       ],
+    }),
+    defineField({
+      name: "extras",
+      title: "Extras and configurations",
+      type: "array",
+      group: "colours",
+      description:
+        "Grinder options. The bulleted list under the colour picker. One extra or configuration per line, such as Focus Lock. Name it and, if it helps, say in a few words what it does. Leave it empty to hide the list.",
+      of: [defineArrayMember({ type: "string", validation: (rule) => rule.required().max(160) })],
     }),
     grinderFeaturesField,
     defineField({

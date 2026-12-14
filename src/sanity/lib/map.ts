@@ -342,6 +342,7 @@ function mapDetail(value: unknown): Grinder | null {
     heroLine: display(value.heroLine).trim(),
     overviewImage: mapOverviewImage(value.overviewImage),
     colours: mapColours(value.colours),
+    extras: list(value.extras).map((item) => display(item).trim()).filter(Boolean),
     features: mapGrinderFeatures(value.features),
     specs: mapSpecs(value.specs, value.extraSpecs),
     faqs: mapFaqs(value.faqs),

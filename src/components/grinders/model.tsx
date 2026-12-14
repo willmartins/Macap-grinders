@@ -119,7 +119,7 @@ export function GrinderModel({
       {/* 3. FEATURES SWIPE: Swiping cards with image, icon, or bold typographic high-impact styling when neither */}
       <FeaturesSwipe grinder={grinder} />
 
-      {/* 4. COLOUR OPTION SELECTOR & VISUALISER */}
+      {/* 4. GRINDER OPTIONS: colour selector and visualiser, then extras and configurations */}
       <ColourVisualiser grinder={grinder} />
 
       {/* 6. SPECIFICATIONS & FAQS: Integrated side-by-side section with spec table on left & FAQs on right */}

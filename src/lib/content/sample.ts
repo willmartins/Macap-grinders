@@ -150,7 +150,7 @@ const sampleFeatures: FeatureTileItem[] = [
 ];
 
 function makeGrinder(
-  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "overviewImage" | "heroLine" | "introHeading" | "introBody" | "colours" | "features" | "motorPowerW" | "logoUrl"> & {
+  input: Omit<Grinder, "relatedGrinders" | "relatedArticles" | "overviewImage" | "heroLine" | "introHeading" | "introBody" | "colours" | "extras" | "features" | "motorPowerW" | "logoUrl"> & {
     logoUrl?: string | null;
   },
 ): Grinder {
@@ -163,6 +163,7 @@ function makeGrinder(
     introBody: "",
     overviewImage: null,
     colours: [],
+    extras: [],
     features: sampleFeatures,
     relatedGrinders: [],
     relatedArticles: [],
@@ -644,6 +645,11 @@ for (const grinder of sampleGrinders) {
     imageAlt: colour.photo.alt,
     imageLqip: null,
   }));
+}
+
+// Sample extras. Focus Lock is confirmed for the Supra line; the wording is a sample.
+for (const grinder of [supra68, supra83]) {
+  grinder.extras = ["Focus Lock: a motorised lock that stops the grinder running while the Fast Opening System is open."];
 }
 
 const bySlug = Object.fromEntries(sampleGrinders.map((grinder) => [grinder.slug, grinder]));
