@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { MacapLogo } from "@/components/brand/marks";
 import { MobileNav } from "@/components/site/mobile-nav";
@@ -60,8 +60,18 @@ export function Header({ links: _links }: { links?: LinkItem[] }) {
   // until the first scroll brings its ground in.
   const overHero = pathname === "/";
 
+  // The cached front page on Vercel can arrive with the header rendered as if it were on
+  // another page. Hydration does not correct a mismatched attribute, so the header stayed
+  // solid above the hero until a client-side visit to another page and back. Write the
+  // attribute again once the header is in the browser.
+  const headerRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    headerRef.current?.setAttribute("data-over-hero", overHero ? "true" : "false");
+  }, [overHero]);
+
   return (
     <header
+      ref={headerRef}
       className="site-header"
       data-solid={solid ? "true" : "false"}
       data-over-hero={overHero ? "true" : "false"}
