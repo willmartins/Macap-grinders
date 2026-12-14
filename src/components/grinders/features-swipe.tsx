@@ -94,6 +94,7 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
         ref={scrollRef}
         tabIndex={0}
         aria-label="Features"
+        data-reveal-group
         className="mt-8 flex gap-4 overflow-x-auto overscroll-x-contain scroll-px-[var(--frame-inset)] px-[var(--frame-inset)] pb-2 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-yellow md:gap-5 [&::-webkit-scrollbar]:hidden"
       >
         <LoopVideoGroup>

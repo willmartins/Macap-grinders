@@ -46,7 +46,7 @@ export function SwipeList({ className, children, label }: { className: string; c
 
   return (
     <>
-      <ul ref={row} className={className} onScroll={measure} aria-label={label}>
+      <ul ref={row} className={className} onScroll={measure} aria-label={label} data-reveal-group>
         {children}
       </ul>
       {count > 1 ? (

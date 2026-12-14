@@ -243,7 +243,7 @@ export function PageBuilder({
           }
           return (
             <header key={section._key} id={section._key} className="section-tight border-b border-silver">
-              <div className="frame">
+              <div className="frame" data-enter>
                 {section.eyebrow ? <p className="type-eyebrow mb-3 text-grey">{section.eyebrow}</p> : null}
                 <h1 className="type-h1 max-w-5xl text-black">{section.heading}</h1>
                 {section.text ? <p className="type-lead mt-5 max-w-2xl text-grey">{section.text}</p> : null}
@@ -304,6 +304,7 @@ export function PageBuilder({
               >
                 {section.imageUrl ? (
                   <div
+                    data-reveal-media
                     className={`editorial-media ${journey ? "" : "is-tall"} ${flip ? "md:order-2" : ""}`.replace(/\s+/g, " ").trim()}
                   >
                     <Image
@@ -318,7 +319,7 @@ export function PageBuilder({
                     />
                   </div>
                 ) : null}
-                <div className="flex flex-col justify-center">
+                <div className="flex flex-col justify-center" data-reveal-group data-reveal-after-media>
                   {step ? <p className="type-eyebrow mb-2.5 tabular-nums text-grey">{step}</p> : null}
                   <h2 className="type-h2 max-w-xl text-black">{section.heading}</h2>
                   <p className="type-lead mt-5 max-w-md text-grey">{section.text}</p>
@@ -354,7 +355,7 @@ export function PageBuilder({
             <div className="frame">
               {section._type === "richText" ? (
                 <>
-                  {section.heading ? <h2 className="type-h2 max-w-3xl text-black">{section.heading}</h2> : null}
+                  {section.heading ? <h2 data-reveal className="type-h2 max-w-3xl text-black">{section.heading}</h2> : null}
                   <RichTextBody value={section.body} />
                 </>
               ) : null}
@@ -373,7 +374,7 @@ export function PageBuilder({
               {section._type === "collectionCarousel" ? (
                 <>
                   <SectionIntro heading={section.heading} intro={section.intro} />
-                  <ul className="grid gap-[var(--gap-block)] sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className="grid gap-[var(--gap-block)] sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
                     {section.collections.map((collection) => {
                       const shot = collectionShot(collection.slug);
                       return (
@@ -435,7 +436,7 @@ export function PageBuilder({
               {section._type === "featureList" ? (
                 <>
                   <SectionIntro heading={section.heading} intro={section.intro} tone={dark ? "dark" : "light"} />
-                  <ol className="module-grid">
+                  <ol className="module-grid" data-reveal-group>
                     {section.features.map((feature) => (
                       <li
                         key={feature._key}
@@ -463,7 +464,7 @@ export function PageBuilder({
                   >
                     <WorldDots className="w-full" />
                   </div>
-                  <div className="relative md:ml-auto md:w-[42%]">
+                  <div className="relative md:ml-auto md:w-[42%]" data-reveal-group>
                     {section.eyebrow ? <p className="type-eyebrow mb-3 text-grey">{section.eyebrow}</p> : null}
                     <h2 className="type-h2 text-black">{section.heading}</h2>
                     {section.text ? <p className="type-lead mt-5 text-grey">{section.text}</p> : null}
@@ -511,7 +512,7 @@ export function PageBuilder({
 
               {section._type === "ctaBanner" ? (
                 isLast ? (
-                  <div className="cta-closing-inner">
+                  <div className="cta-closing-inner" data-reveal-group>
                     <p className="type-eyebrow text-yellow">Get in touch</p>
                     <h2 className="cta-closing-title">{section.heading}</h2>
                     {section.text ? <p className="type-lead mx-auto mt-6 max-w-xl text-white/75">{section.text}</p> : null}
@@ -535,7 +536,7 @@ export function PageBuilder({
                     </div>
                   </div>
                 ) : (
-                <div className="max-w-3xl">
+                <div className="max-w-3xl" data-reveal-group>
                   <h2 className={`type-h2 ${dark ? "text-white" : "text-black"}`}>{section.heading}</h2>
                   {section.text ? (
                     <p className={`type-lead mt-5 max-w-2xl ${dark ? "text-white/80" : "text-grey"}`}>{section.text}</p>

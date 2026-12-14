@@ -79,7 +79,7 @@ export function CollectionCardView({ collection }: { collection: CollectionCard 
 
 export function RangeGrid({ ranges }: { ranges: RangeCard[] }) {
   return (
-    <ul className="machine-grid">
+    <ul className="machine-grid" data-reveal-group>
       {ranges.map((range) => (
         <li key={range.id}>
           <RangeCardView range={range} />
@@ -91,7 +91,7 @@ export function RangeGrid({ ranges }: { ranges: RangeCard[] }) {
 
 export function CollectionGrid({ collections }: { collections: CollectionCard[] }) {
   return (
-    <ul className="machine-grid">
+    <ul className="machine-grid" data-reveal-group>
       {collections.map((collection) => (
         <li key={collection.slug}>
           <CollectionCardView collection={collection} />

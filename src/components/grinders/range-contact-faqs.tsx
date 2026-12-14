@@ -22,7 +22,7 @@ export function RangeContactFaqs({ range, faqs }: { range: Range; faqs: FaqItem[
       <div className="frame relative z-10">
         <div className="grid lg:grid-cols-2">
           {/* Left: the enquiry. */}
-          <div className="py-[var(--space-standard)] lg:pr-14">
+          <div className="py-[var(--space-standard)] lg:pr-14" data-reveal-group>
             <p className="type-eyebrow mb-2.5 text-yellow">Macap, since 1930</p>
             <h2 id="range-cta-heading" className="type-h2 text-white">
               Enquire about the {range.name} range.
@@ -43,7 +43,7 @@ export function RangeContactFaqs({ range, faqs }: { range: Range; faqs: FaqItem[
 
           {/* Right: the questions, on a hairline that becomes the divide on a wide screen. */}
           <div className="border-t border-white/15 pt-10 pb-[var(--space-standard)] lg:border-t-0 lg:border-l lg:py-[var(--space-standard)] lg:pl-14">
-            <h2 className="type-h3 text-white">Questions</h2>
+            <h2 data-reveal className="type-h3 text-white">Questions</h2>
             <div className="mt-6">
               <FaqList faqs={faqs} tone="dark" />
             </div>

@@ -10,6 +10,7 @@ import { SanityLive } from "@/sanity/lib/live";
 
 import "./globals.css";
 import "./contain.css";
+import "./motion.css";
 
 const macap = localFont({
   src: [

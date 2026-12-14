@@ -68,7 +68,7 @@ export function ProductHero({
         The cut-outs carry about 4% clear space under the base, which is the gap that remains.
       */}
       <div className="pointer-events-none relative z-0 col-start-1 row-start-2 row-end-4 -mx-[12vw] -mb-6 flex items-end justify-center wide:absolute wide:mb-0 wide:top-8 wide:right-[var(--hero-photo-right)] wide:bottom-[var(--consent-banner,0px)] wide:z-20 wide:mx-0 wide:w-[var(--hero-photo-w)]">
-        <div className="relative h-full w-full">
+        <div className="relative h-full w-full" data-enter-media="object">
           <Image
             src={imageUrl}
             alt={alt}
@@ -100,7 +100,7 @@ export function ProductHero({
         have to jump across that divider.
       */}
       {/* Row 4: figures and buttons. Clears the cookie banner while it shows. */}
-      <div className="relative z-20 col-start-1 row-start-4 px-[var(--frame-inset)] pb-[calc(1.5rem+var(--consent-banner,0px))] md:pb-[calc(2rem+var(--consent-banner,0px))] wide:hidden">
+      <div data-enter-step="3" className="relative z-20 col-start-1 row-start-4 px-[var(--frame-inset)] pb-[calc(1.5rem+var(--consent-banner,0px))] md:pb-[calc(2rem+var(--consent-banner,0px))] wide:hidden">
         {/* Columns take the width of their figure, so a range does not run into its neighbour. */}
         {figures && figures.length > 0 ? (
           <ul
@@ -137,7 +137,7 @@ export function ProductHero({
         the side-by-side column, with the same title in the frame above the divider.
       */}
       <div className="contents wide:relative wide:flex wide:h-full wide:w-full wide:flex-col wide:justify-between wide:pt-8 wide:pb-[calc(2rem+var(--consent-banner,0px))]">
-        <div className="relative z-30 col-start-1 row-start-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-[var(--frame-inset)] pt-4 wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:items-center wide:gap-4 wide:px-0 wide:pt-0 [&_nav]:min-w-0 [&_nav]:flex-1">
+        <div data-enter-step="1" className="relative z-30 col-start-1 row-start-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-[var(--frame-inset)] pt-4 wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:items-center wide:gap-4 wide:px-0 wide:pt-0 [&_nav]:min-w-0 [&_nav]:flex-1">
           {crumbs}
           {eyebrow ? (
             <span className="shrink-0 border border-white/20 bg-black/40 px-2.5 py-1 type-eyebrow text-white/90 backdrop-blur-sm wide:bg-white/5 wide:px-3.5 wide:py-1.5 wide:text-white/80 wide:backdrop-blur-none">
@@ -148,7 +148,7 @@ export function ProductHero({
 
         <div className="contents wide:relative wide:z-10 wide:mt-auto wide:flex wide:w-full wide:flex-col wide:justify-end">
           <div className="relative z-20 col-start-1 row-start-3 px-[var(--frame-inset)] pb-3 wide:z-auto wide:mx-auto wide:w-[min(100%-(2*var(--frame-inset)),90rem)] wide:px-0 wide:pb-0">
-            <h1 className="type-display text-white drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80 wide:drop-shadow-none">
+            <h1 data-enter-step="1" className="type-display text-white drop-shadow-[0_2px_12px_var(--tw-drop-shadow-color)] drop-shadow-black/80 wide:drop-shadow-none">
               {logoUrl ? (
                 <>
                   {/*
@@ -179,7 +179,7 @@ export function ProductHero({
               )}
             </h1>
             {text ? (
-              <p className="mt-2 type-body text-white/85 line-clamp-2 drop-shadow-[0_1px_8px_var(--tw-drop-shadow-color)] drop-shadow-black/70 wide:hidden">
+              <p data-enter-step="2" className="mt-2 type-body text-white/85 line-clamp-2 drop-shadow-[0_1px_8px_var(--tw-drop-shadow-color)] drop-shadow-black/70 wide:hidden">
                 {text}
               </p>
             ) : null}
@@ -193,7 +193,7 @@ export function ProductHero({
               {/* Left Column: Lead and Buttons */}
               <div className="col-span-7 lg:col-span-6 flex flex-col justify-between pr-4 wide:max-w-[calc(100vw-var(--hero-photo-right)-var(--hero-photo-w)*0.844-var(--frame-inset)-2rem)]">
                 {text ? (
-                  <p className="type-lead text-white/85 max-w-xl">
+                  <p data-enter-step="2" className="type-lead text-white/85 max-w-xl">
                     {text}
                   </p>
                 ) : null}
@@ -201,6 +201,7 @@ export function ProductHero({
                 {/* Performance Figures Bar. Columns take the width of their figure, so a range does not run into its neighbour. */}
                 {figures && figures.length > 0 ? (
                   <ul
+                    data-enter-step="3"
                     className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/20 pt-4 lg:gap-x-12"
                     aria-label="Key figures"
                   >
@@ -220,7 +221,7 @@ export function ProductHero({
 
                 {/* Buttons */}
                 {children ? (
-                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <div data-enter-step="4" className="mt-6 flex flex-wrap items-center gap-4">
                     {children}
                   </div>
                 ) : null}

@@ -74,7 +74,7 @@ export function ProductOverview({ grinder }: { grinder: Grinder }) {
               </div>
             </div>
 
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-silver bg-silver">
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-silver bg-silver" data-reveal-media>
               {overviewImage?.url ? (
                 <Image
                   src={overviewImage.url}

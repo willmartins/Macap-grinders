@@ -1,0 +1,229 @@
+/*
+  Motion. Small, quick and quiet: motion says that something arrived or changed, then gets out of the way.
+
+  - Durations: fast for state changes (hover, toggles), base for things leaving, slow for things arriving.
+  - Easing: things arriving decelerate (ease-out). Things leaving accelerate (ease-in).
+  - Distance: content rises by --motion-rise at most. Nothing slides across the screen.
+  - Only opacity and transform move, so nothing reflows.
+  - A visitor who prefers reduced motion gets no movement. Content still changes, it just does not travel.
+*/
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 560ms;
+  --motion-rise: 1rem;
+  --motion-stagger: 70ms;
+}
+
+/*
+  Reveal on scroll. Three behaviours, the same as the hero entrance:
+  - data-reveal: one element rises into place.
+  - data-reveal-group: its children arrive one after another. Use it for a block of
+    text (eyebrow, heading, text, buttons) and for a row of cards.
+  - data-reveal-media: a photograph settles inside its frame. src/components/site/motion.tsx turns it on.
+
+  Content is only hidden once <html data-motion> is set, which happens in the browser after
+  anything already on screen has been marked as shown. Without JavaScript, or with reduced
+  motion, nothing is ever hidden.
+*/
+html[data-motion] [data-reveal]:not([data-revealed]),
+html[data-motion] [data-reveal-group]:not([data-revealed]) > * {
+  opacity: 0;
+  translate: 0 var(--motion-rise);
+}
+
+html[data-motion] [data-reveal][data-revealed],
+html[data-motion] [data-reveal-group][data-revealed] > * {
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    translate var(--duration-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
+}
+
+/*
+  A photograph in a section (data-reveal-media on its frame) settles the way the hero
+  picture does: it fades in while easing to its true size, inside its frame. The text
+  beside it follows a moment later, so the picture leads there too.
+*/
+html[data-motion] [data-reveal-media] {
+  overflow: clip;
+}
+
+html[data-motion] [data-reveal-media]:not([data-revealed]) img {
+  opacity: 0;
+  scale: 1.06;
+}
+
+html[data-motion] [data-reveal-media][data-revealed] img {
+  transition:
+    opacity var(--enter-media) var(--ease-out),
+    scale var(--enter-media) var(--ease-out);
+}
+
+html[data-motion] [data-reveal-group][data-reveal-after-media][data-revealed] > * {
+  transition-delay: calc(var(--enter-after-media) + var(--reveal-index, 0) * var(--motion-stagger));
+}
+
+/*
+  Page transitions, with React's <ViewTransition> (src/components/site/motion.tsx).
+  A quick crossfade, with no movement: the page itself does not travel. What moves is the
+  hero of the new page, piece by piece (Hero entrance, below), so the eye goes to the
+  picture, then the title, then the text.
+  The header is not part of the page, so it stays still and anchors the change.
+*/
+::view-transition {
+  /* Clicks during the transition reach the new page instead of the overlay. */
+  pointer-events: none;
+}
+
+::view-transition-group(root) {
+  animation-duration: var(--duration-base);
+}
+
+::view-transition-old(.page-exit) {
+  animation: motion-fade-out var(--duration-fast) var(--ease-in) both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: motion-fade-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.page-enter),
+  ::view-transition-old(.page-exit) {
+    animation-timing-function: linear;
+  }
+}
+
+/*
+  Hero entrance. Plays when a page opens, on the first visit and on every page change.
+
+  - data-enter-media on the frame of the hero picture. A photograph settles: it fades in
+    while easing from a little larger to its true size, inside its frame, so it never
+    travels. A cut-out (data-enter-media="object") settles onto its base instead.
+  - data-enter on the block of hero text. Its children follow the picture one after
+    another: eyebrow and title, then the text, then the figures and buttons.
+  - data-enter-step="1" to "5" places one element in that order where the text is not
+    one block, as on the grinder page.
+
+  Text rises by --motion-rise at most. Only opacity, scale and translate move.
+*/
+:root {
+  --enter-text: 720ms;
+  --enter-media: 1200ms;
+  --enter-after-media: 120ms;
+  --enter-stagger: 90ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter-media] {
+    overflow: clip;
+  }
+
+  [data-enter-media="object"] {
+    overflow: visible;
+  }
+
+  [data-enter-media] img {
+    animation: enter-media var(--enter-media) var(--ease-out) both;
+  }
+
+  [data-enter-media="object"] img {
+    transform-origin: 50% 100%;
+    animation-name: enter-object;
+  }
+
+  [data-enter] > *,
+  [data-enter-step] {
+    animation: enter-text var(--enter-text) var(--ease-out) both;
+    animation-delay: calc(var(--enter-after-media) + var(--enter-index, 0) * var(--enter-stagger));
+  }
+
+  [data-enter] > :nth-child(2),
+  [data-enter-step="2"] {
+    --enter-index: 1;
+  }
+
+  [data-enter] > :nth-child(3),
+  [data-enter-step="3"] {
+    --enter-index: 2;
+  }
+
+  [data-enter] > :nth-child(4),
+  [data-enter-step="4"] {
+    --enter-index: 3;
+  }
+
+  [data-enter] > :nth-child(n + 5),
+  [data-enter-step="5"] {
+    --enter-index: 4;
+  }
+}
+
+@keyframes enter-media {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+
+@keyframes enter-object {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@keyframes enter-text {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-rise);
+  }
+}
+
+/*
+  The header sits over the page, so it is captured on its own and drawn above it.
+  It changes without animating: the new header replaces the old one at once.
+*/
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Print everything, whether or not it has been scrolled to. */
+@media print {
+  html[data-motion] [data-reveal]:not([data-revealed]),
+  html[data-motion] [data-reveal-group]:not([data-revealed]) > *,
+  html[data-motion] [data-reveal-media]:not([data-revealed]) img {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}

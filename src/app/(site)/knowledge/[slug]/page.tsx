@@ -65,7 +65,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
       ) : (
         <>
           <header className="pt-[var(--space-tight)]">
-            <div className="frame">
+            <div className="frame" data-enter>
               {post.topicTitle ? <p className="type-eyebrow mb-3 text-grey">{post.topicTitle}</p> : null}
               <h1 className="type-h1 max-w-4xl text-black">{post.title}</h1>
             </div>

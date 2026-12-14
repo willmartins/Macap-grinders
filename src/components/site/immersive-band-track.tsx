@@ -108,7 +108,7 @@ export function ImmersiveBandTrack({ cards, label }: { cards: Card[]; label: str
         </div>
       </div>
 
-      <ul ref={row} onScroll={measure} className="immersive-row" aria-label={label}>
+      <ul ref={row} onScroll={measure} className="immersive-row" aria-label={label} data-reveal-group>
         {cards.map((card, index) => {
           const inner = (
             <>

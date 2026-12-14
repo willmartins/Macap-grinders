@@ -20,7 +20,7 @@ export function SectionHeader({
 }) {
   const dark = tone === "dark";
   return (
-    <div className={`flex flex-wrap items-end justify-between gap-6 ${className}`.trim()}>
+    <div data-reveal className={`flex flex-wrap items-end justify-between gap-6 ${className}`.trim()}>
       <div className="max-w-2xl">
         {eyebrow ? (
           <p className={`type-eyebrow mb-2.5 ${dark ? "text-white/60" : "text-grey"}`}>{eyebrow}</p>

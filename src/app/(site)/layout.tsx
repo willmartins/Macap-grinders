@@ -7,6 +7,7 @@ import { AnalyticsScripts } from "@/components/site/analytics-scripts";
 import { CookieConsent } from "@/components/site/cookie-consent";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { PageTransition, RevealOnScroll } from "@/components/site/motion";
 import { JsonLd } from "@/components/site/json-ld";
 import { ClickTracker } from "@/components/site/trackers";
 import { ThemeFrame } from "@/components/site/theme-frame";
@@ -36,13 +37,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </a>
       <Header links={shell.settings.navigation} />
       <main id="content" className="flex-1">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
       <Footer shell={shell} />
       <CookieConsent />
       <JsonLd data={jsonLdGraph([organisationJsonLd(shell), websiteJsonLd()])} />
       <AnalyticsScripts />
       <ClickTracker />
+      <RevealOnScroll />
       <Suspense fallback={null}>
         <IndexingMarker />
       </Suspense>

@@ -53,7 +53,7 @@ async function CompareContent({
       <TrackCompare models={grinders.map((grinder) => grinder.slug).join(",")} />
       {sample ? <SampleNote className="section-tight" /> : null}
       <header className="section-tight border-b border-silver">
-        <div className="frame">
+        <div className="frame" data-enter>
           <p className="type-eyebrow text-grey">Grinders</p>
           <h1 className="type-h1 mt-3 text-black">Compare</h1>
           <p className="type-lead mt-5 max-w-2xl text-grey">

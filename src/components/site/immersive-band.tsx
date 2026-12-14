@@ -13,7 +13,7 @@ type Band = Extract<Section, { _type: "immersiveBand" }>;
 export function ImmersiveBand({ id, band }: { id?: string; band: Band }) {
   return (
     <section id={id} className="immersive-band" aria-labelledby={`${id ?? "band"}-heading`}>
-      <div className="immersive-media">
+      <div className="immersive-media" data-reveal-media>
         <Image
           src={band.imageUrl}
           alt={band.imageAlt}
@@ -26,7 +26,7 @@ export function ImmersiveBand({ id, band }: { id?: string; band: Band }) {
         <div className="immersive-fade" aria-hidden="true" />
       </div>
 
-      <div className="immersive-copy frame">
+      <div className="immersive-copy frame" data-reveal-group data-reveal-after-media>
         {band.eyebrow ? <p className="type-eyebrow text-white/70">{band.eyebrow}</p> : null}
         <h2 id={`${id ?? "band"}-heading`} className="type-h2 mx-auto mt-3 max-w-3xl text-white">
           {band.heading}

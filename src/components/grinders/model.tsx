@@ -89,7 +89,7 @@ export function GrinderModel({
           </a>
         </ProductHero>
       ) : (
-        <header className="frame section-tight">
+        <header className="frame section-tight" data-enter>
           {status ? <p className="type-eyebrow text-grey mt-4">{status}</p> : null}
           <h1 className="type-display text-black mt-4">{grinder.name}</h1>
           <p className="mt-6 max-w-xl type-lead">{heroLine}</p>

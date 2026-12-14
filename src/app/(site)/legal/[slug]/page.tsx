@@ -43,7 +43,7 @@ async function LegalContent({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <article>
       <header className="section-tight border-b border-silver">
-        <div className="frame">
+        <div className="frame" data-enter>
           <h1 className="type-h1 max-w-4xl text-black">{page.title}</h1>
           {page.effectiveDate ? (
             <p className="type-eyebrow mt-5 text-grey">Effective {formatDate(page.effectiveDate)}</p>

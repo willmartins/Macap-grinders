@@ -36,7 +36,7 @@ export function BleedHero({
   if (product) {
     return (
       <header className="model-hero">
-        <div className="model-hero-media">
+        <div className="model-hero-media" data-enter-media>
           <Image
             src={imageUrl}
             alt={alt}
@@ -50,7 +50,7 @@ export function BleedHero({
           />
         </div>
         <div className="model-hero-scrim" aria-hidden="true" />
-        <div className="model-hero-copy frame">
+        <div className="model-hero-copy frame" data-enter>
           {crumbs}
           {eyebrow ? <p className="type-eyebrow text-white/80">{eyebrow}</p> : null}
           <h1 className="type-display mt-3 max-w-5xl text-white">{title}</h1>
@@ -77,14 +77,14 @@ export function BleedHero({
   return (
     <header className="stage border-b border-silver">
       <div className="frame stage-grid">
-        <div className="stage-copy">
+        <div className="stage-copy" data-enter>
           {crumbs}
           {eyebrow ? <p className="type-eyebrow mt-4 text-grey">{eyebrow}</p> : null}
           <h1 className="type-h1 mt-3 max-w-xl text-black">{title}</h1>
           {text ? <p className="type-lead mt-5 max-w-xl text-grey">{text}</p> : null}
           {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
         </div>
-        <figure className="stage-media">
+        <figure className="stage-media" data-enter-media>
           <Image
             src={imageUrl}
             alt={alt}
@@ -127,11 +127,11 @@ export function OpeningHero({
   const Heading = headingLevel;
   return (
     <div className="model-hero" data-hero="true">
-      <div className="model-hero-media">
+      <div className="model-hero-media" data-enter-media>
         <Image src={image} alt={alt} fill preload sizes="100vw" className="object-cover" style={{ objectPosition: focus }} />
       </div>
       <div className="model-hero-scrim" aria-hidden="true" />
-      <div className="model-hero-copy frame">
+      <div className="model-hero-copy frame" data-enter>
         {crumbs ? <div className="mb-6">{crumbs}</div> : null}
         {eyebrow ? <p className="type-eyebrow text-white/80">{eyebrow}</p> : null}
         <Heading className="type-display mt-3 max-w-5xl text-white">{title}</Heading>
@@ -145,7 +145,7 @@ export function OpeningHero({
 /** Two cards side by side. Each is one link; the first button is the main one. */
 export function ChoiceCards({ cards, preload = false }: { cards: ChoiceCard[]; preload?: boolean }) {
   return (
-    <div className="frame grid items-stretch gap-[var(--gap-inner)] md:grid-cols-2">
+    <div className="frame grid items-stretch gap-[var(--gap-inner)] md:grid-cols-2" data-reveal-group>
       {cards.map((card, index) => (
         <a key={card._key} href={card.href} className="choice-card">
           <p className="type-h2 max-w-[10ch] text-black">{card.title}</p>

@@ -39,7 +39,7 @@ async function TopicContent({ params }: { params: Promise<{ slug: string }> }) {
     <article>
       {topics.sample || posts.sample ? <SampleNote className="section-tight" /> : null}
       <header className="section-tight border-b border-silver">
-        <div className="frame">
+        <div className="frame" data-enter>
           <h1 className="type-h1 max-w-4xl text-black">{topic.title}</h1>
           <p className="type-lead mt-5 max-w-2xl text-grey">{topic.description}</p>
         </div>

@@ -134,7 +134,7 @@ async function CollectionContent({ slug }: { slug: string }) {
       ) : (
         <>
           <header className="section-tight border-b border-silver">
-            <div className="frame">
+            <div className="frame" data-enter>
               <h1 className="type-h1 text-black">{collection.name}</h1>
               <p className="type-lead mt-5 max-w-2xl text-grey">{collection.answerFirst || collection.summary}</p>
             </div>

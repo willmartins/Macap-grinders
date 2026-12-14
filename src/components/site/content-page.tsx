@@ -16,7 +16,7 @@ export function ContentPage({
     <article>
       {hero ? null : (
         <header className="section-tight border-b border-silver">
-          <div className="frame">
+          <div className="frame" data-enter>
             <h1 className="type-h1 max-w-4xl text-black">{page.title}</h1>
             {page.introduction ? <p className="type-lead mt-5 max-w-2xl text-grey">{page.introduction}</p> : null}
           </div>

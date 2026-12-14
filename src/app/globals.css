@@ -2007,27 +2007,6 @@ body:has(.site-header[data-over-hero="true"]) main {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .choice-card .display-sm {
-    animation: settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  .choice-card:last-child .display-sm {
-    animation-delay: 0.08s;
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* The grinder photograph fades when the visitor picks another finish. */
 @keyframes colour-fade {
   from {

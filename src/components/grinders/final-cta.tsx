@@ -13,7 +13,7 @@ export function FinalCtaSection({ grinder }: { grinder: Grinder }) {
       />
 
       <div className="frame relative z-10">
-        <div className="max-w-4xl">
+        <div className="max-w-4xl" data-reveal-group>
           {/* Same eyebrow, title and lead spacing as SectionHeader, in white for the dark ground. */}
           <p className="type-eyebrow text-yellow mb-2.5">Macap, since 1930</p>
 

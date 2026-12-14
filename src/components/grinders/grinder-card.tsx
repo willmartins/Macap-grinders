@@ -102,7 +102,7 @@ export function GrinderGrid({ grinders, snap = false }: { grinders: GrinderCard[
     );
   }
   return (
-    <ul className="machine-grid">
+    <ul className="machine-grid" data-reveal-group>
       {grinders.map((grinder) => (
         <li key={grinder.id}>
           <GrinderCardView grinder={grinder} />

@@ -55,7 +55,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
       <header className="border-b border-silver bg-white">
         <div className="grid md:grid-cols-2">
           <div className="flex flex-col justify-end gap-10 px-[var(--frame-inset)] pt-6 pb-10 md:pr-10 md:pb-14 md:pl-[var(--frame-inset)]">
-            <div>
+            <div data-enter>
               <h1 className="type-h1 max-w-xl text-black">
                 {range.logoUrl ? (
                   <>
@@ -82,6 +82,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
             </div>
           </div>
           <div
+            data-enter-media={range.imageKind === "cutout" ? "object" : ""}
             className={`relative order-first aspect-[4/3] md:order-none md:aspect-auto md:min-h-[min(36rem,70dvh)] ${
               range.imageKind === "cutout" ? "bg-silver" : "bg-light-grey"
             }`}
@@ -156,7 +157,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
         <section className={`section bg-white ${rule("features")}`.trim()} aria-labelledby="features-heading">
           <div className="frame">
             <SectionHeader id="features-heading" eyebrow={range.name} title="What the range shares" className="mb-8" />
-            <ul className="grid gap-[var(--gap-inner)] sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-[var(--gap-inner)] sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
               {range.features.map((feature) => (
                 <li key={feature._key} className="flex">
                   <FeatureCard feature={feature} className="w-full" />
@@ -219,7 +220,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
 
       {sections.includes("lifestyle") && range.lifestyle ? (
         <section className="lifestyle-band" aria-labelledby="lifestyle-heading">
-          <div className="model-hero-media">
+          <div className="model-hero-media" data-reveal-media>
             {range.lifestyle.imageUrl ? (
               <Image
                 src={range.lifestyle.imageUrl}
@@ -234,7 +235,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
           </div>
           <div className="lifestyle-band-scrim" aria-hidden="true" />
           {/* The words sit on the photograph, so the band reads as one picture. */}
-          <div className="lifestyle-band-copy frame">
+          <div className="lifestyle-band-copy frame" data-reveal-group data-reveal-after-media>
             <p className="type-eyebrow text-white/80">{range.name}</p>
             <h2 id="lifestyle-heading" className="type-h2 mt-3 max-w-3xl text-white">
               {range.lifestyle.title}

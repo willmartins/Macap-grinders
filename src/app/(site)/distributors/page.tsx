@@ -34,7 +34,7 @@ async function DistributorList() {
   }
 
   return (
-    <ul className="grid gap-[var(--gap-inner)] sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-[var(--gap-inner)] sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
       {partners.map((partner) => (
         <li key={partner.name} className="flex flex-col gap-3 border border-silver bg-white p-6">
           <h2 className="type-h3 text-black">{partner.name}</h2>
@@ -76,7 +76,7 @@ export default function DistributorsPage() {
       <header className="section-tight border-b border-silver">
         <div className="frame">
           <div className="grid items-center gap-[var(--gap-block)] md:grid-cols-2">
-            <div>
+            <div data-enter>
               <p className="type-eyebrow text-grey">Distributors</p>
               <h1 className="type-h1 mt-3 max-w-xl text-black">Find your local distributor.</h1>
               <p className="type-lead mt-5 max-w-md text-grey">{description}</p>

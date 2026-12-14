@@ -43,7 +43,7 @@ async function DealersContent({
       <header className="section-tight border-b border-silver">
         <div className="frame">
           <div className="grid items-center gap-[var(--gap-block)] md:grid-cols-2">
-            <div className="min-w-0">
+            <div className="min-w-0" data-enter>
               <p className="type-eyebrow text-grey">Dealers</p>
               <h1 className="type-h1 mt-3 text-black">{page.title}</h1>
               {page.introduction ? <p className="type-lead mt-5 max-w-xl text-grey">{page.introduction}</p> : null}
@@ -51,7 +51,7 @@ async function DealersContent({
                 <DealerPackLink label={page.heroCtaLabel} />
               </p>
             </div>
-            <div className="relative aspect-[3/2] min-w-0 overflow-hidden border border-silver bg-light-grey">
+            <div className="relative aspect-[3/2] min-w-0 overflow-hidden border border-silver bg-light-grey" data-enter-media>
               <Image
                 src={shot.src}
                 alt={shot.alt}
@@ -75,7 +75,7 @@ async function DealersContent({
         <section className="section border-b border-silver bg-white" aria-labelledby="why-partner">
           <div className="frame">
             <SectionHeader id="why-partner" title={page.whyPartnerHeading} />
-            <ul className="mt-10 grid list-none gap-[var(--gap-inner)] sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid list-none gap-[var(--gap-inner)] sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
               {page.whyPartnerPoints.map((point) => (
                 <li key={point._key} className="flex h-full min-w-0 flex-col border border-silver bg-white p-6">
                   <h3 className="type-h3 text-black">{point.title}</h3>

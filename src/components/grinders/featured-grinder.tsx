@@ -30,7 +30,7 @@ export function FeaturedGrinder({
 
   return (
     <div className="featured-grinder">
-      <div className="featured-grinder-media">
+      <div className="featured-grinder-media" data-reveal-media>
         {video ? (
           <iframe
             className="absolute inset-0 h-full w-full"
@@ -58,7 +58,7 @@ export function FeaturedGrinder({
       {/* Carries the words off the picture on the wide layout. */}
       <div className="featured-grinder-veil" aria-hidden="true" />
 
-      <div className="frame featured-grinder-copy">
+      <div className="frame featured-grinder-copy" data-reveal-group data-reveal-after-media>
         {eyebrow ? <p className="type-eyebrow text-white/70">{eyebrow}</p> : null}
         <h2 className="type-display mt-4 max-w-[12ch] text-white">{heading}</h2>
         {text ? <p className="type-lead mt-6 max-w-sm text-white/80">{text}</p> : null}
