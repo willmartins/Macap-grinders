@@ -44,7 +44,6 @@ export function SpecSection({
             <SectionHeader
               id="specs-heading"
               title="Specifications"
-              description={`Published figures for the ${grinder.name}. A missing figure is left out.`}
               action={
                 downloadHref ? (
                   <a
@@ -76,7 +75,7 @@ export function SpecSection({
                     <th scope="row" className="align-top">
                       Features
                     </th>
-                    <td>
+                    <td className="type-mono">
                       <ul className="grid gap-1.5">
                         {features.map((feature) => (
                           <li key={feature}>{feature}</li>

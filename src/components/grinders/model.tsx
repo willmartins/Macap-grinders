@@ -131,10 +131,7 @@ export function GrinderModel({
       {/* Optional: Related Reading */}
       {grinder.relatedArticles && grinder.relatedArticles.length > 0 ? (
         <section className="frame section border-b border-silver">
-          <SectionHeader
-            eyebrow="Knowledge"
-            title="Related reading"
-          />
+          <SectionHeader title="Related reading" />
           <ul className="mt-8 divide-y divide-silver border-y border-silver">
             {grinder.relatedArticles.map((post) => (
               <li key={post.slug} className="grid gap-2 py-6 md:grid-cols-12 items-baseline">

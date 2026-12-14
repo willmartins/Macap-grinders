@@ -395,7 +395,6 @@ export function CompareSection({
       <div className="frame">
         <SectionHeader
           id="compare-heading"
-          eyebrow="Comparison"
           title="Compare with other models"
           description="Burrs, motor, grind and use, for the models on this page."
           action={

@@ -82,7 +82,7 @@ export function FeaturesSwipe({ grinder }: { grinder: Grinder }) {
   return (
     <section className="section border-b border-silver bg-white overflow-hidden" aria-labelledby="features-heading">
       <div className="frame">
-        <SectionHeader id="features-heading" eyebrow={grinder.name} title="Features" />
+        <SectionHeader id="features-heading" title="Features" />
       </div>
 
       {/*
