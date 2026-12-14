@@ -1166,10 +1166,10 @@ export const sampleProfessionalJourney: Journey = {
   slug: "professional",
   audience: "business",
   introduction:
-    "Supra, Supra G Series and Pro. For espresso service.",
+    "Supra, Supra G Series and MI Line. For espresso service.",
   seo: {
     title: "Professional coffee grinders",
-    description: "Macap grinders for the bar: Supra, Supra G Series and Pro.",
+    description: "Macap grinders for the bar: Supra, Supra G Series and MI Line.",
   },
   sections: [
     {
