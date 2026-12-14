@@ -15,6 +15,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { audiencePages } from "@/lib/paths";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadGrindersIndex, loadGrinderCards, loadRanges } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateMetadata() {
   const page = await loadGrindersIndex("published");
@@ -124,7 +125,7 @@ export default function GrindersPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <GrindersContent searchParams={searchParams} />
     </Suspense>
   );

@@ -12,6 +12,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { grinderPath } from "@/lib/paths";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadCompareKnowledge, loadGrinder, loadGrinderCards } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 type Params = Promise<{ slug: string; model: string }>;
 
@@ -66,7 +67,7 @@ async function GrinderContent({ params }: { params: Params }) {
 
 export default function GrinderPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<p className="px-5 py-20 text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <GrinderContent params={params} />
     </Suspense>
   );

@@ -227,3 +227,107 @@ html[data-motion] [data-reveal-group][data-reveal-after-media][data-revealed] > 
     scale: none;
   }
 }
+
+/*
+  Loading (src/components/site/page-loading.tsx). The space is held at once; what fills
+  it fades in after --loading-delay, so a quick load shows nothing. The outline pulses
+  gently and a thin yellow line runs under the header. Reduced motion keeps the outline
+  still and the line steady.
+*/
+:root {
+  --loading-delay: 400ms;
+}
+
+.page-loading {
+  position: relative;
+  min-height: calc(100svh - var(--chrome-h));
+}
+
+.page-loading-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: var(--light-grey);
+  border-bottom: 1px solid var(--silver);
+}
+
+.page-loading-fill,
+.list-loading {
+  animation: motion-fade-in var(--duration-slow) var(--ease-out) var(--loading-delay) both;
+}
+
+.page-loading-copy {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-tight);
+}
+
+.skeleton {
+  display: block;
+  max-width: 100%;
+  background: var(--silver);
+}
+
+.page-loading-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  overflow: hidden;
+}
+
+.page-loading-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--yellow);
+}
+
+/*
+  The front page's header has no ground of its own and draws in white over the hero.
+  Its loading state is dark and runs under the header, like the photograph that follows.
+*/
+body:has(.site-header[data-over-hero="true"]) .page-loading {
+  min-height: 100svh;
+}
+
+body:has(.site-header[data-over-hero="true"]) .page-loading-fill {
+  background: var(--off-black);
+  border-bottom: 0;
+}
+
+body:has(.site-header[data-over-hero="true"]) .page-loading .skeleton {
+  background: rgb(255 255 255 / 0.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: loading-pulse 1.6s var(--ease-in-out) infinite alternate;
+  }
+
+  .page-loading-bar::after {
+    animation: loading-run 1.4s var(--ease-in-out) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading-bar::after {
+    width: 100%;
+  }
+}
+
+@keyframes loading-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes loading-run {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}

@@ -16,6 +16,7 @@ import { articleJsonLd, faqJsonLd, jsonLdGraph } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadPost, loadPosts } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateStaticParams() {
   const { posts } = await loadPosts("published");
@@ -198,7 +199,7 @@ function ContentsList({ sections }: { sections: Array<{ id: string; text: string
 
 export default function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <PostContent params={params} />
     </Suspense>
   );

@@ -14,6 +14,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadCompareKnowledge, loadGrinder, loadGrinderCards } from "@/sanity/lib/load";
 import { grinderPath } from "@/lib/paths";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateMetadata() {
   return buildMetadata({
@@ -147,7 +148,7 @@ export default function ComparePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <CompareContent searchParams={searchParams} />
     </Suspense>
   );

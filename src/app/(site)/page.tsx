@@ -6,6 +6,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { defaultDescription } from "@/lib/site";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadHome } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateMetadata() {
   const page = await loadHome("published");
@@ -32,7 +33,7 @@ async function HomeContent() {
 
 export default function HomePage() {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <HomeContent />
     </Suspense>
   );

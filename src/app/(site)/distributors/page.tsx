@@ -6,6 +6,7 @@ import { WorldDots } from "@/components/site/world-dots";
 import { countryFlag, countryName } from "@/lib/countries";
 import { buildMetadata } from "@/lib/metadata";
 import { listDistributors } from "@/server/distributors";
+import { ListLoading } from "@/components/site/page-loading";
 
 const title = "Macap distributors";
 const description = "Macap grinders are sold and serviced through distributors. Find the partner for your country.";
@@ -102,7 +103,7 @@ export default function DistributorsPage() {
             description="Each partner sells and services Macap grinders in the countries listed. Send an enquiry and it reaches the right one."
             className="mb-8"
           />
-          <Suspense fallback={<p className="type-body text-grey">Loading.</p>}>
+          <Suspense fallback={<ListLoading />}>
             <DistributorList />
           </Suspense>
         </div>

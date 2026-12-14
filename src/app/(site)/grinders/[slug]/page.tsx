@@ -22,6 +22,7 @@ import {
   loadRanges,
   loadShell,
 } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 /**
  * /grinders/<slug> is a range or a collection. They share the address space, and Studio
@@ -170,7 +171,7 @@ async function GrinderPathContent({ params }: { params: Params }) {
 
 export default function GrinderPathPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <GrinderPathContent params={params} />
     </Suspense>
   );

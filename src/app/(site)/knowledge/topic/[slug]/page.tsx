@@ -8,6 +8,7 @@ import { SampleNote } from "@/components/site/sample-note";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadPosts, loadTopics } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateStaticParams() {
   const { topics } = await loadTopics("published");
@@ -70,7 +71,7 @@ async function TopicContent({ params }: { params: Promise<{ slug: string }> }) {
 
 export default function TopicPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <TopicContent params={params} />
     </Suspense>
   );

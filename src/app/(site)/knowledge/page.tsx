@@ -10,6 +10,7 @@ import { articleCardsJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadKnowledgeHub, loadPosts, loadTopics } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateMetadata() {
   const page = await loadKnowledgeHub("published");
@@ -62,7 +63,7 @@ async function KnowledgeContent() {
 
 export default function KnowledgePage() {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <KnowledgeContent />
     </Suspense>
   );

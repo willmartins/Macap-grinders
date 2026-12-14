@@ -5,6 +5,7 @@ import { TextLink } from "@/components/site/text-link";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadAbout } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateMetadata() {
   const page = await loadAbout("published");
@@ -38,7 +39,7 @@ async function AboutContent() {
 
 export default function AboutPage() {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <AboutContent />
     </Suspense>
   );

@@ -9,6 +9,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { sampleLegal } from "@/lib/content/sample";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadLegal } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateStaticParams() {
   return sampleLegal.map((page) => ({ slug: page.slug }));
@@ -72,7 +73,7 @@ async function LegalContent({ params }: { params: Promise<{ slug: string }> }) {
 
 export default function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <LegalContent params={params} />
     </Suspense>
   );

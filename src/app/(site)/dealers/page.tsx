@@ -15,6 +15,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { dealersPath } from "@/lib/paths";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadDealers } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateMetadata() {
   const page = await loadDealers("published");
@@ -148,7 +149,7 @@ export default function DealersPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <DealersContent searchParams={searchParams} />
     </Suspense>
   );

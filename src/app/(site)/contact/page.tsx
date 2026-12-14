@@ -7,6 +7,7 @@ import type { PageDocument } from "@/lib/content/types";
 import { buildMetadata } from "@/lib/metadata";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadContact, loadGrinder, loadShell } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateMetadata() {
   const page = await loadContact("published");
@@ -71,7 +72,7 @@ export default function ContactPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <ContactContent searchParams={searchParams} />
     </Suspense>
   );

@@ -7,6 +7,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { audiencePages } from "@/lib/paths";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadJourney, loadRanges, loadShell } from "@/sanity/lib/load";
+import { PageLoading } from "@/components/site/page-loading";
 
 const audience = "home" as const;
 const page = audiencePages[audience];
@@ -56,7 +57,7 @@ async function AudienceContent() {
 
 export default function HomeGrindersPage() {
   return (
-    <Suspense fallback={<p className="frame section type-body text-grey">Loading.</p>}>
+    <Suspense fallback={<PageLoading />}>
       <AudienceContent />
     </Suspense>
   );
