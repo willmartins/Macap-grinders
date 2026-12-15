@@ -661,6 +661,27 @@ button.site-menu {
   line-height: 1.2;
 }
 
+/* Range and collection names are short, so they keep no second line in reserve. */
+.machine-name-short {
+  min-height: 0;
+}
+
+/*
+  A grid of cards that opens the page (PageBuilder). It sits close under the short page
+  header, and from tablet width the card pictures give up height on a short screen, so the
+  first row fits above the fold. The reserve is the header, the section heading and a card's
+  text, measured at 1024 by 768.
+*/
+.section.fits-fold {
+  padding-top: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .fits-fold .machine-plinth {
+    max-height: max(9rem, calc(100dvh - var(--chrome-h) - 34.5rem));
+  }
+}
+
 .machine-end {
   display: flex;
   flex-wrap: wrap;

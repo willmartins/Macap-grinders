@@ -163,6 +163,13 @@ export function PageBuilder({
   // A hairline closes each module. The last one has none, because the footer draws its own.
   const rule = (index: number) => (index === sections.length - 1 ? "" : "border-b border-silver");
   const leadsWithHero = sections[0]?._type === "heroBanner";
+  // A page that opens on words alone and then a grid of cards (the professional page) keeps
+  // the words short and the grid close under them, so the first row of cards fits above the
+  // fold on a laptop screen (see .fits-fold in globals.css).
+  const isCardGrid = (section?: Section) => section?._type === "rangeGrid" || section?._type === "grinderGrid";
+  const first = sections[0];
+  const wordsOnly = first?._type === "heroBanner" && !context.opening && (!first.imageUrl || Boolean(journey));
+  const cardsIndex = isCardGrid(first) ? 0 : wordsOnly && isCardGrid(sections[1]) ? 1 : -1;
   return (
     <div>
       {leadsWithHero ? null : afterHero}
@@ -242,11 +249,19 @@ export function PageBuilder({
             );
           }
           return (
-            <header key={section._key} id={section._key} className="section-tight border-b border-silver">
+            <header
+              key={section._key}
+              id={section._key}
+              className={`${cardsIndex === 1 && sectionIndex === 0 ? "py-8" : "section-tight"} border-b border-silver`}
+            >
               <div className="frame" data-enter>
                 {section.eyebrow ? <p className="type-eyebrow mb-3 text-grey">{section.eyebrow}</p> : null}
                 <h1 className="type-h1 max-w-5xl text-black">{section.heading}</h1>
-                {section.text ? <p className="type-lead mt-5 max-w-2xl text-grey">{section.text}</p> : null}
+                {section.text ? (
+                  <p className={`type-lead ${cardsIndex === 1 && sectionIndex === 0 ? "mt-3" : "mt-5"} max-w-2xl text-grey`}>
+                    {section.text}
+                  </p>
+                ) : null}
                 {section.links.length ? <div className="mt-8 flex flex-wrap gap-3">{links}</div> : null}
               </div>
             </header>
@@ -341,6 +356,7 @@ export function PageBuilder({
         }
 
         const isLast = sectionIndex === sections.length - 1;
+        const opensPage = sectionIndex === cardsIndex;
         const dark =
           (section._type === "ctaBanner" && isLast) ||
           (section._type === "featureList" && section.ground === "off-black");
@@ -350,7 +366,7 @@ export function PageBuilder({
             id={section._key}
             className={`section ${groundFor(section, isLast, journey)} ${rule(sectionIndex)} ${
               section._type === "distributorLocator" ? "section-hero overflow-hidden" : ""
-            } ${section._type === "ctaBanner" && isLast ? "cta-closing" : ""}`.trim()}
+            } ${section._type === "ctaBanner" && isLast ? "cta-closing" : ""} ${opensPage ? "fits-fold" : ""}`.trim()}
           >
             <div className="frame">
               {section._type === "richText" ? (

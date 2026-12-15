@@ -30,7 +30,7 @@ export function RangeCardView({ range }: { range: RangeCard }) {
         )}
       </div>
       <div className="machine-foot">
-        <h3 className="machine-name">{range.name}</h3>
+        <h3 className="machine-name machine-name-short">{range.name}</h3>
         {range.summary ? <p className="type-body text-grey">{range.summary}</p> : null}
         <div className="machine-end">
           <p className="machine-go">
@@ -65,7 +65,7 @@ export function CollectionCardView({ collection }: { collection: CollectionCard 
         )}
       </div>
       <div className="machine-foot">
-        <h3 className="machine-name">{collection.name}</h3>
+        <h3 className="machine-name machine-name-short">{collection.name}</h3>
         {collection.summary ? <p className="type-body text-grey">{collection.summary}</p> : null}
         <div className="machine-end">
           <p className="machine-go">
