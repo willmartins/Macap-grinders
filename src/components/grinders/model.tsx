@@ -3,6 +3,7 @@ import { ColourVisualiser } from "@/components/grinders/colour-visualiser";
 import { CompareSection } from "@/components/grinders/compare-section";
 import { FeaturesSwipe } from "@/components/grinders/features-swipe";
 import { FinalCtaSection } from "@/components/grinders/final-cta";
+import { HomeHero } from "@/components/grinders/home-hero";
 import { ProductHero } from "@/components/grinders/product-hero";
 import { ProductOverview } from "@/components/grinders/product-overview";
 import { SpecSection } from "@/components/grinders/spec-section";
@@ -52,6 +53,8 @@ export function GrinderModel({
   // The range name is not an eyebrow here. The trail and the wordmark carry it, and above
   // the model name it only competes with the name. New and Discontinued are a status, so
   // they stay.
+  // Home grinders open on a shop-style hero with the finishes in it. Professional grinders keep the dark one.
+  const isHome = grinder.audience === "home";
   const status = grinder.status === "new" ? "New" : grinder.status === "discontinued" ? "Discontinued" : "";
 
   const crumbs = [
@@ -63,7 +66,34 @@ export function GrinderModel({
   return (
     <>
       {/* 1. HERO: Sized for 100vh (taking menu into consideration) without cutting off the grinder */}
-      {grinder.imageUrl ? (
+      {grinder.imageUrl && isHome ? (
+        <HomeHero
+          imageUrl={grinder.imageUrl}
+          alt={grinder.imageAlt || grinder.name}
+          blur={grinder.imageLqip}
+          title={grinder.name}
+          logoUrl={grinder.logoUrl}
+          eyebrow={grinder.groupName || undefined}
+          status={status || undefined}
+          text={heroLine}
+          figures={figures}
+          colours={grinder.colours}
+        >
+          <Enquire
+            variant="plain"
+            grinder={{
+              slug: grinder.slug,
+              groupSlug: grinder.groupSlug,
+              name: grinder.name,
+              imageUrl: grinder.imageUrl,
+              imageAlt: grinder.imageAlt,
+            }}
+          />
+          <a href={relatedCompare} className="btn btn-secondary">
+            Compare
+          </a>
+        </HomeHero>
+      ) : grinder.imageUrl ? (
         <ProductHero
           imageUrl={grinder.imageUrl}
           alt={grinder.imageAlt || grinder.name}
@@ -120,7 +150,7 @@ export function GrinderModel({
       <FeaturesSwipe grinder={grinder} />
 
       {/* 4. GRINDER OPTIONS: colour selector and visualiser, then extras and configurations */}
-      <ColourVisualiser grinder={grinder} />
+      <ColourVisualiser grinder={grinder} showFinishes={!(isHome && grinder.imageUrl)} />
 
       {/* 6. SPECIFICATIONS & FAQS: Integrated side-by-side section with spec table on left & FAQs on right */}
       <SpecSection grinder={grinder} faqs={faqs} />

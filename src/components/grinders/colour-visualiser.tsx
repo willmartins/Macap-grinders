@@ -24,8 +24,15 @@ function ExtrasList({ extras }: { extras: string[] }) {
   );
 }
 
-export function ColourVisualiser({ grinder }: { grinder: Grinder }) {
-  const colours = grinder.colours;
+export function ColourVisualiser({
+  grinder,
+  showFinishes = true,
+}: {
+  grinder: Grinder;
+  /** False when the hero already carries the finish picker (home grinders), so only the extras show. */
+  showFinishes?: boolean;
+}) {
+  const colours = showFinishes ? grinder.colours : [];
   const extras = grinder.extras;
   const [selectedKey, setSelectedKey] = useState(colours[0]?._key ?? "");
   const selected = colours.find((colour) => colour._key === selectedKey) ?? colours[0];

@@ -58,7 +58,7 @@ Primary navigation: Home grinders, Professional grinders, then Knowledge and Abo
 
 A range or a model can carry its own wordmark in a `logo` field. When it is set, the hero draws the wordmark in place of the typeset title. The heading stays one `h1` with the name as its text, so search and a screen reader still read the name, and the image is decorative with an empty `alt`. Without a logo the typeset title is drawn as before.
 
-The wordmarks are SVG. Sanity does not transform an SVG, so they are served straight from the asset URL with a plain `img`, not `next/image`. They are one near-black colour, so on the model hero's dark ground the mark is drawn white with `brightness-0 invert`. The range header is white, and the mark is drawn as it is.
+The wordmarks are SVG. Sanity does not transform an SVG, so they are served straight from the asset URL with a plain `img`, not `next/image`. They are one near-black colour, so on the model hero's dark ground the mark is drawn white with `brightness-0 invert`. Home grinders use the light shop-style hero (`src/components/grinders/home-hero.tsx`), where the mark is drawn black with `brightness-0`. That hero also carries the finish picker, so the Grinder options section on a home grinder shows only the extras. The range header is white, and the mark is drawn as it is.
 
 ## Studio
 
