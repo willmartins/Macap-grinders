@@ -839,6 +839,71 @@ button.site-menu {
   gap: 0.5rem;
 }
 
+@media (min-width: 480px) {
+  .choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.enquiry-progress {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.enquiry-progress p:focus {
+  outline: none;
+}
+
+.enquiry-progress-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.enquiry-progress-bar span {
+  height: 2px;
+  background: var(--silver);
+}
+
+.enquiry-progress-bar span[data-active] {
+  background: var(--black);
+}
+
+.enquiry-step {
+  display: grid;
+  gap: var(--gap-inner);
+}
+
+.enquiry-step[hidden] {
+  display: none;
+}
+
+.enquiry-pair {
+  display: grid;
+  gap: var(--gap-inner);
+}
+
+@media (min-width: 560px) {
+  .enquiry-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.enquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.enquiry-back {
+  color: var(--black);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
 .choice,
 .choice-check {
   display: grid;
