@@ -12,12 +12,6 @@ export const enquiryRoles = [
 
 export type EnquiryRole = (typeof enquiryRoles)[number]["value"];
 
-const partnerRoles = new Set<EnquiryRole>(["cafe", "roastery", "home"]);
-
-export function roleSharesWithPartner(role: string): boolean {
-  return partnerRoles.has(role as EnquiryRole);
-}
-
 export function roleLabel(role: string): string {
   return enquiryRoles.find((item) => item.value === role)?.label || role;
 }
@@ -47,7 +41,6 @@ export const enquirySchema = z.object({
       }
     }),
   mailingList: z.boolean(),
-  macapOnly: z.boolean(),
   grinder: z.string().trim().max(80),
   source: z.string().trim().max(200),
   companyWebsite: z.string().max(200),
@@ -74,7 +67,6 @@ export function readEnquiry(formData: FormData) {
     email: formData.get("email"),
     phone: formData.get("phone") || "",
     mailingList: formData.get("mailingList") === "yes",
-    macapOnly: formData.get("macapOnly") === "yes",
     grinder: formData.get("grinder") || "",
     source: formData.get("source") || "",
     companyWebsite: formData.get("companyWebsite") || "",

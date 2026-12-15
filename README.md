@@ -42,7 +42,6 @@ See `.env.example`.
 | `NEXT_PUBLIC_GTM_ID` | Optional GTM container. |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional shared rate limit. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Optional bot check. Set both or neither. |
-| `CONTACT_DISTRIBUTOR_COPY` | `cc` or `bcc`. When an enquiry is shared with a distributor, Macap's inbox is copied this way. Defaults to `cc`. |
 
 ## Vercel
 

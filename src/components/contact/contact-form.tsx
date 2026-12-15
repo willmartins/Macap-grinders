@@ -5,12 +5,12 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useId, useState } from "react";
 
-import { findPartner, submitContact, type ContactState } from "@/actions/contact";
+import { submitContact, type ContactState } from "@/actions/contact";
 import { CountryField } from "@/components/contact/country-field";
 import { useEnquiryGrinder } from "@/components/contact/enquiry-context";
 import { TextLink } from "@/components/site/text-link";
 import { trackEvent } from "@/lib/analytics";
-import { enquiryFieldErrors, enquiryRoles, readEnquiry, roleSharesWithPartner, type EnquiryGrinder } from "@/lib/enquiry";
+import { enquiryFieldErrors, enquiryRoles, readEnquiry, type EnquiryGrinder } from "@/lib/enquiry";
 import { grinderPath } from "@/lib/paths";
 
 const initial: ContactState = { ok: false, message: "" };
@@ -24,25 +24,8 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const [role, setRole] = useState("");
   const [country, setCountry] = useState("");
-  const [partner, setPartner] = useState<{ country: string; role: string; name: string | null } | null>(null);
   const base = useId();
   const errors = Object.keys(clientErrors).length ? clientErrors : state.fieldErrors || {};
-  const partnerName =
-    partner && partner.country === country && partner.role === role && roleSharesWithPartner(role) ? partner.name : null;
-  const showPartner = Boolean(partnerName);
-
-  useEffect(() => {
-    if (!roleSharesWithPartner(role) || !country) return;
-    let live = true;
-    const requested = { country, role };
-    findPartner(country).then((name) => {
-      if (live) setPartner({ ...requested, name });
-    });
-    return () => {
-      live = false;
-    };
-  }, [role, country]);
-
   useEffect(() => {
     if (!state.ok || !state.message) return;
     trackEvent({
@@ -161,20 +144,6 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
           <p id={`${base}-country-error`} className="form-error">
             {countryError}
           </p>
-        ) : null}
-      </div>
-
-      <div aria-live="polite" aria-atomic="true">
-        {showPartner ? (
-          <div className="partner-note">
-            <p className="type-body">
-              We have a partner in your country: {partnerName}. Your message below will be shared with both of us.
-            </p>
-            <label className="choice-check" htmlFor={`${base}-macap-only`}>
-              <input id={`${base}-macap-only`} type="checkbox" name="macapOnly" value="yes" />
-              Only send my message to Macap
-            </label>
-          </div>
         ) : null}
       </div>
 

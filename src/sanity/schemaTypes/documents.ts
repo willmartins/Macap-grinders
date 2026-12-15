@@ -1463,7 +1463,7 @@ export const distributor = defineType({
       name: "enquiryEmail",
       title: "Enquiry email",
       type: "string",
-      description: "Private. Used only to deliver an enquiry. It is never shown on the website.",
+      description: "Private. Shown in Macap's copy of a website enquiry from this country, so the team can pass it on. It is never shown on the website or sent to automatically.",
       validation: (rule) => rule.required().email(),
     }),
     defineField({

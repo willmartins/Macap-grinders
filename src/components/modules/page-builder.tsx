@@ -616,7 +616,7 @@ export function PageBuilder({
                       <ol>
                         <li>You send the form. It takes a minute.</li>
                         <li>You get a confirmation by email.</li>
-                        <li>Macap replies by email. If we have a partner in your country, they see your message too, unless you ask us not to share it.</li>
+                        <li>Macap replies by email. If a partner serves your country, we put you in touch with them.</li>
                       </ol>
                     </div>
                   </aside>

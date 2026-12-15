@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { Resend } from "resend";
 
 import { countryName } from "@/lib/countries";
-import { enquiryFieldErrors, readEnquiry, roleLabel, roleSharesWithPartner } from "@/lib/enquiry";
+import { enquiryFieldErrors, readEnquiry, roleLabel } from "@/lib/enquiry";
 import { allowContact } from "@/lib/rate-limit";
 import { lookupDistributor } from "@/server/distributors";
 import { mailingListNote, type MailingConsent } from "@/server/mailing-list";
@@ -36,12 +36,6 @@ async function turnstileOk(token: string | undefined, ip: string): Promise<boole
 function pageSource(value: string): string {
   if (!value.startsWith("/") || value.startsWith("//") || value.includes("://")) return "unknown";
   return value;
-}
-
-export async function findPartner(country: string): Promise<string | null> {
-  if (!country || country.length > 2) return null;
-  const partner = await lookupDistributor(country);
-  return partner?.name ?? null;
 }
 
 export async function submitContact(_previous: ContactState, formData: FormData): Promise<ContactState> {
@@ -81,8 +75,8 @@ export async function submitContact(_previous: ContactState, formData: FormData)
 
   const data = parsed.data;
   const source = pageSource(data.source);
-  const partner = roleSharesWithPartner(data.role) ? await lookupDistributor(data.country) : null;
-  const share = Boolean(partner) && !data.macapOnly;
+  // The enquiry stays with Macap. A matched distributor is named so the team can pass the sale on.
+  const partner = await lookupDistributor(data.country);
   const loaded = data.grinder ? await loadGrinder(data.grinder, "published") : null;
   const grinderName = loaded?.grinder.name || "";
   const grinderLine = data.grinder ? `${grinderName || "Unknown model"} (${data.grinder})` : "Not named";
@@ -100,9 +94,7 @@ export async function submitContact(_previous: ContactState, formData: FormData)
     `Grinder: ${grinderLine}`,
     `Email: ${data.email}`,
     `Phone: ${data.phone || "Not given"}`,
-    partner
-      ? `Distributor: ${partner.name}. ${share ? "The message is shared with them." : "The sender asked us to keep this with Macap."}`
-      : "Distributor: None matched.",
+    partner ? `Distributor for this country: ${partner.name} (${partner.email})` : "Distributor for this country: None matched.",
     "",
     data.message,
   ].join("\n");
@@ -130,39 +122,8 @@ export async function submitContact(_previous: ContactState, formData: FormData)
     return { ok: false, message: "The message was not sent. Try again, or email info@macap.it." };
   }
 
-  if (share && partner) {
-    const copy = process.env.CONTACT_DISTRIBUTOR_COPY === "bcc" ? "bcc" : "cc";
-    const partnerText = [
-      "A Macap website enquiry has been shared with you.",
-      "",
-      `Name: ${data.name}`,
-      `Role: ${roleLabel(data.role)}`,
-      `Country: ${countryName(data.country)} (${data.country})`,
-      `Grinder: ${grinderLine}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone || "Not given"}`,
-      "",
-      data.message,
-    ].join("\n");
-    try {
-      const partnerMail = await resend.emails.send({
-        from,
-        to: partner.email,
-        replyTo: data.email,
-        [copy]: to,
-        subject: grinderName ? `Macap enquiry: ${grinderName}` : "Macap enquiry",
-        text: partnerText,
-      });
-      if (partnerMail.error) console.error("Distributor email failed.");
-    } catch {
-      console.error("Distributor email failed.");
-    }
-  }
-
   try {
-    const confirmation = share
-      ? "Macap has your message. We have also shared it with our partner in your country. We will reply by email.\n\nMacap SRL\ninfo@macap.it"
-      : "Macap has your message and will reply by email.\n\nMacap SRL\ninfo@macap.it";
+    const confirmation = "Macap has your message and will reply by email.\n\nMacap SRL\ninfo@macap.it";
     const reply = await resend.emails.send({
       from,
       to: data.email,
