@@ -70,7 +70,6 @@ export function GrinderModel({
         <HomeHero
           imageUrl={grinder.imageUrl}
           alt={grinder.imageAlt || grinder.name}
-          blur={grinder.imageLqip}
           title={grinder.name}
           logoUrl={grinder.logoUrl}
           eyebrow={grinder.groupName || undefined}
@@ -102,7 +101,6 @@ export function GrinderModel({
           logoUrl={grinder.logoUrl}
           text={heroLine}
           figures={figures}
-          blur={grinder.imageLqip}
         >
           <Enquire
             variant="photo"

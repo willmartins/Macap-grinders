@@ -14,7 +14,6 @@ export function ProductHero({
   preload = true,
   figures,
   crumbs,
-  blur = null,
 }: {
   imageUrl: string;
   alt: string;
@@ -27,7 +26,6 @@ export function ProductHero({
   preload?: boolean;
   figures?: Figure[];
   crumbs?: ReactNode;
-  blur?: string | null;
 }) {
   return (
     <header className="relative isolate grid [--hero-photo-w:min(66vw,calc((max(calc(100dvh-var(--chrome-h)),36rem)-2rem)*0.82))] [--hero-photo-right:max(calc(var(--frame-inset)+(100vw-2*var(--frame-inset))/4-var(--hero-photo-w)/2),calc(var(--hero-photo-w)*-0.2))] h-[max(calc(100dvh-var(--chrome-h)),36rem)] w-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] overflow-hidden bg-off-black text-white wide:flex">
@@ -68,6 +66,7 @@ export function ProductHero({
         The cut-outs carry about 4% clear space under the base, which is the gap that remains.
       */}
       <div className="pointer-events-none relative z-0 col-start-1 row-start-2 row-end-4 -mx-[12vw] -mb-6 flex items-end justify-center wide:absolute wide:mb-0 wide:top-8 wide:right-[var(--hero-photo-right)] wide:bottom-[var(--consent-banner,0px)] wide:z-20 wide:mx-0 wide:w-[var(--hero-photo-w)]">
+        {/* No blur placeholder: Next.js draws it opaque and cover-sized, so on a cut-out it shows as a dark smudge, and the drop shadow is cast around it until the photograph arrives. The entrance waits for the photograph anyway. */}
         <div className="relative h-full w-full" data-enter-media="object">
           <Image
             src={imageUrl}
@@ -75,8 +74,6 @@ export function ProductHero({
             fill
             preload={preload}
             sizes="(min-width: 768px) and (orientation: landscape) 66vw, 124vw"
-            placeholder={blur ? "blur" : "empty"}
-            blurDataURL={blur || undefined}
             className="object-contain object-bottom wide:drop-shadow-[0_25px_60px_var(--tw-drop-shadow-color)] wide:drop-shadow-black/85"
           />
         </div>

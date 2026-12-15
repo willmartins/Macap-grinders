@@ -94,8 +94,9 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
                 fill
                 preload
                 sizes="(min-width: 768px) 50vw, 100vw"
-                placeholder={range.imageLqip ? "blur" : "empty"}
-                blurDataURL={range.imageLqip || undefined}
+                // A cut-out takes no blur placeholder: Next.js draws it opaque and cover-sized, a smudge behind the grinder.
+                placeholder={range.imageLqip && range.imageKind !== "cutout" ? "blur" : "empty"}
+                blurDataURL={range.imageKind !== "cutout" ? range.imageLqip || undefined : undefined}
                 className={range.imageKind === "cutout" ? "object-contain p-[8%]" : "object-cover"}
               />
             ) : (

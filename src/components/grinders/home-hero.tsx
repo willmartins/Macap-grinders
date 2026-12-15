@@ -21,7 +21,6 @@ function colourLabel(colour: GrinderColour) {
 export function HomeHero({
   imageUrl,
   alt,
-  blur = null,
   title,
   logoUrl = null,
   eyebrow,
@@ -33,7 +32,6 @@ export function HomeHero({
 }: {
   imageUrl: string;
   alt: string;
-  blur?: string | null;
   title: string;
   /** The model's own wordmark. It stands in for the typeset title, and the name stays in the heading. */
   logoUrl?: string | null;
@@ -56,9 +54,8 @@ export function HomeHero({
     ? {
         src: selected.imageUrl,
         alt: selected.imageAlt || `${title} in ${colourLabel(selected)}.`,
-        blur: selected.imageLqip,
       }
-    : { src: imageUrl, alt, blur };
+    : { src: imageUrl, alt };
 
   return (
     <header className="border-b border-silver bg-white">
@@ -70,6 +67,7 @@ export function HomeHero({
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgb(255_255_255/0.75),transparent_65%)]"
               aria-hidden="true"
             />
+            {/* No blur placeholder: Next.js draws it opaque and cover-sized, so on a cut-out it shows as a dark smudge, and the drop shadow is cast around it until the photograph arrives. The entrance waits for the photograph anyway. */}
             <div key={stage.src} className="colour-fade absolute inset-6 sm:inset-10" data-enter-media="object">
               <Image
                 src={stage.src}
@@ -77,8 +75,6 @@ export function HomeHero({
                 fill
                 preload
                 sizes="(min-width: 1024px) 55vw, 100vw"
-                placeholder={stage.blur ? "blur" : "empty"}
-                blurDataURL={stage.blur || undefined}
                 className="select-none object-contain mix-blend-multiply"
               />
             </div>
