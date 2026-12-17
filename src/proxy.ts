@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { holdingPage } from "@/app/holding/html";
 import { isIndexingAllowed } from "@/lib/indexing";
 import { launchState, mainOrigin, testHostHeader } from "@/lib/launch";
 import { legacyRedirects, oldSiteTarget } from "@/lib/redirects/legacy";
@@ -81,7 +82,7 @@ function oldSiteRedirect(request: NextRequest, path: string, launched: boolean) 
 }
 
 /** Before launch. Only Studio and the API are served. All other addresses show the holding page. */
-function holdingResponse(request: NextRequest, path: string) {
+function holdingResponse(path: string) {
   const headers = { "X-Robots-Tag": "noindex" };
   if (path === "/sitemap.xml") {
     return new NextResponse("Not found", { status: 404, headers });
@@ -96,8 +97,8 @@ function holdingResponse(request: NextRequest, path: string) {
   if (/^\/(_next|studio|api\/(revalidate|draft-mode|dealer-enquiry))(\/|$)/.test(path)) {
     return NextResponse.next({ headers });
   }
-  const target = path === "/favicon.ico" ? "/holding/favicon.ico" : "/holding";
-  return NextResponse.rewrite(new URL(target, request.url), { headers });
+  // Returned here, not rewritten to /holding. Vercel can treat a rewrite as a call to another site and fail.
+  return holdingPage();
 }
 
 export async function proxy(request: NextRequest) {
@@ -105,7 +106,7 @@ export async function proxy(request: NextRequest) {
 
   const launch = launchState(request.headers.get("host"), request.headers.get(testHostHeader));
   if (launch.isOldSite) return oldSiteRedirect(request, path, launch.launched);
-  if (launch.isHolding) return holdingResponse(request, path);
+  if (launch.isHolding) return holdingResponse(path);
 
   if (path !== request.nextUrl.pathname) {
     const url = new URL(request.url);

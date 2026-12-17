@@ -24,13 +24,13 @@ async function run(now: number, url: string, { vercel = "production", override, 
   const headers = new Headers({ host: new URL(url).host });
   if (testHost) headers.set("x-launch-test-host", testHost);
   const response = await proxy(new NextRequest(url, { headers }));
-  const rewrite = response.headers.get("x-middleware-rewrite");
+  const body = response.body ? await response.text() : "";
   return {
     status: response.status,
     location: response.headers.get("location"),
-    holding: rewrite ? new URL(rewrite).pathname === "/holding" : false,
+    holding: body.includes("New website coming soon."),
     robots: response.headers.get("x-robots-tag"),
-    body: response.body ? await response.text() : "",
+    body,
   };
 }
 
