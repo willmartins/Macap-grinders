@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { isIndexingAllowed } from "@/lib/indexing";
-import { legacyRedirects } from "@/lib/redirects/legacy";
+import { launchState, mainOrigin, testHostHeader } from "@/lib/launch";
+import { legacyRedirects, oldSiteTarget } from "@/lib/redirects/legacy";
 import { safeHref } from "@/lib/security";
 import { client } from "@/sanity/lib/client";
 
@@ -45,8 +46,7 @@ async function grinderRanges(): Promise<Map<string, string>> {
 }
 
 function normalise(pathname: string): string {
-  if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
-  return pathname;
+  return pathname.replace(/\/+$/, "") || "/";
 }
 
 async function sanityRedirects(): Promise<SanityRedirect[]> {
@@ -72,11 +72,52 @@ function withRobots(response: NextResponse, request: NextRequest) {
   return response;
 }
 
+/** Every macap.it address goes to macapgrinders.com: the front page before launch, its own page after. */
+function oldSiteRedirect(request: NextRequest, path: string, launched: boolean) {
+  if (!launched) {
+    return NextResponse.redirect(`${mainOrigin}/`, { status: 302, headers: { "Cache-Control": "no-store" } });
+  }
+  return NextResponse.redirect(`${mainOrigin}${oldSiteTarget(path)}${request.nextUrl.search}`, 301);
+}
+
+/** Before launch. Only Studio and the API are served. All other addresses show the holding page. */
+function holdingResponse(request: NextRequest, path: string) {
+  const headers = { "X-Robots-Tag": "noindex" };
+  if (path === "/sitemap.xml") {
+    return new NextResponse("Not found", { status: 404, headers });
+  }
+  if (path === "/robots.txt") {
+    // Crawling is allowed so that search engines can read the noindex header. No sitemap is listed.
+    return new NextResponse("User-agent: *\nAllow: /\nDisallow: /studio\nDisallow: /api\n", {
+      headers: { ...headers, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+  // Named one by one, because an unknown address here would show the new site's own 404 page.
+  if (/^\/(_next|studio|api\/(revalidate|draft-mode|dealer-enquiry))(\/|$)/.test(path)) {
+    return NextResponse.next({ headers });
+  }
+  const target = path === "/favicon.ico" ? "/holding/favicon.ico" : "/holding";
+  return NextResponse.rewrite(new URL(target, request.url), { headers });
+}
+
 export async function proxy(request: NextRequest) {
   const path = normalise(request.nextUrl.pathname);
+
+  const launch = launchState(request.headers.get("host"), request.headers.get(testHostHeader));
+  if (launch.isOldSite) return oldSiteRedirect(request, path, launch.launched);
+  if (launch.isHolding) return holdingResponse(request, path);
+
+  if (path !== request.nextUrl.pathname) {
+    const url = new URL(request.url);
+    url.pathname = path;
+    return withRobots(NextResponse.redirect(url, 308), request);
+  }
+
   if (path.startsWith("/api") || path.startsWith("/studio") || path === "/robots.txt" || path === "/sitemap.xml") {
     return withRobots(NextResponse.next(), request);
   }
+  // Files, such as /brand/macap-logo.svg and /llms.txt.
+  if (path.includes(".")) return NextResponse.next();
 
   const moved = movedPath(path);
   if (moved) {
@@ -117,5 +158,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|.*\\..*).*)", "/robots.txt", "/sitemap.xml"],
+  // Files are included, because an old macap.it PDF has to redirect and a missing file must not show the site early.
+  matcher: ["/((?!_next/static|_next/image|holding/).*)"],
 };

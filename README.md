@@ -30,7 +30,7 @@ See `.env.example`.
 
 | Name | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for links, the sitemap and Open Graph. Defaults to `https://macap.it`. Do not set a `*.vercel.app` host. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for links, the sitemap and Open Graph. Defaults to `https://macapgrinders.com`. Do not set a `*.vercel.app` host. |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` to allow indexing on any host. Otherwise indexing stays off. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project. Defaults to `u5o31ts3` when unset. |
 | `NEXT_PUBLIC_SANITY_DATASET` | Dataset. Defaults to `production`. |
@@ -45,13 +45,25 @@ See `.env.example`.
 
 ## Vercel
 
-Create a Vercel project for this repository. Set the environment variables above for Production and Preview. `NEXT_PUBLIC_SITE_URL` is the public origin (`https://macap.it`). Preview deployments and `macap-grinders.vercel.app` must leave `NEXT_PUBLIC_ALLOW_INDEXING` unset.
+Create a Vercel project for this repository. Set the environment variables above for Production and Preview. `NEXT_PUBLIC_SITE_URL` is the public origin (`https://macapgrinders.com`). Preview deployments and `macap-grinders.vercel.app` must leave `NEXT_PUBLIC_ALLOW_INDEXING` unset.
 
 Functions run in London (`lhr1`), set by `regions` in `vercel.json`. Static files stay on the CDN. The team plan includes London. If a plan excludes `lhr1`, use Frankfurt (`fra1`) instead.
 
+## Launch
+
+The site launches at midnight in Italy on 1 January 2027. `src/lib/launch.ts` holds the time and `src/proxy.ts` applies it on each request.
+
+- Before launch, production shows the holding page (`/holding`) at every address, including `macap-grinders.vercel.app`. Studio and the API still work. `/sitemap.xml` is a 404. Every `macap.it` address redirects to the front page with a 302.
+- After launch, production shows the site. Each `macap.it` address redirects with a 301, using `src/lib/redirects/redirects.json`. The reasons are in `docs/redirects-review.csv`.
+- Preview deployments and regional subdomains of `macapgrinders.com` show the site throughout.
+
+To test on a preview, set `LAUNCH_OVERRIDE` to `before` or `after` for that branch and redeploy. Send an `x-launch-test-host: macap.it` header to test the old-site redirects. Production ignores both. `pnpm check:launch` tests the rules.
+
+After launch, delete `src/app/holding`, `public/holding` and the holding code in `src/proxy.ts`. Keep the `macap.it` redirects.
+
 ## Indexing
 
-Indexing is off until the site launches on macap.it. The current Macap site confirms the canonical host: `www.macap.it` redirects to `https://macap.it/`, the canonical link is `https://macap.it/...`, and the sitemap is `https://macap.it/sitemap_index.xml`. This project defaults `NEXT_PUBLIC_SITE_URL` to `https://macap.it`.
+Indexing is off until the site launches on macapgrinders.com. `www.macapgrinders.com` redirects to the apex. `NEXT_PUBLIC_SITE_URL` defaults to `https://macapgrinders.com`.
 
 A deployment may be indexed only when either:
 

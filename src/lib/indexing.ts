@@ -15,14 +15,14 @@ type IndexingEnv = {
 export function canonicalOrigin(env: IndexingEnv = process.env): string {
   const configured = env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
   if (configured) return configured;
-  return "https://macap.it";
+  return "https://macapgrinders.com";
 }
 
 export function canonicalHostname(env: IndexingEnv = process.env): string {
   try {
     return new URL(canonicalOrigin(env)).hostname.toLowerCase();
   } catch {
-    return "macap.it";
+    return "macapgrinders.com";
   }
 }
 
