@@ -39,7 +39,8 @@ export async function buildMetadata(input: {
   const canonical = plain(input.canonical || new URL(input.path, getSiteUrl()).toString());
   const title = plain(input.title);
   const description = plain(input.description);
-  const image = input.image ? plain(input.image) : "";
+  // A page's own openGraph replaces the one from the root, so the default share image is named here.
+  const image = input.image ? plain(input.image) : new URL("/opengraph-image", getSiteUrl()).toString();
   return {
     title: { absolute: title },
     description,
@@ -55,13 +56,13 @@ export async function buildMetadata(input: {
       locale: openGraphLocale,
       siteName,
       type: input.type || "website",
-      ...(image ? { images: [{ url: image, width: 1200, height: 630 }] } : {}),
+      images: [{ url: image, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [image],
     },
   };
 }

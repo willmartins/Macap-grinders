@@ -129,7 +129,7 @@ export function Footer({ shell }: { shell: Shell }) {
       <div className="border-t border-silver">
         <div className="frame flex flex-col md:flex-row items-start md:items-center justify-between gap-4 py-6 text-xs text-grey">
           <p>{publicOffice.legal}</p>
-          <p className="shrink-0">© 2026 Macap S.r.l.</p>
+          <p className="shrink-0">© 2027 Macap S.r.l.</p>
         </div>
       </div>
     </footer>
