@@ -10,7 +10,6 @@ import {
   sampleHomeJourney,
   sampleHomePage,
   sampleKnowledgeHub,
-  sampleLegal,
   samplePosts,
   sampleProfessionalJourney,
   sampleRange,
@@ -472,8 +471,7 @@ export async function loadLegal(
   } catch (error) {
     console.error("Macap content: legal", error);
   }
-  const sample = sampleLegal.find((item) => item.slug === slug);
-  return sample ? { sample: true, page: sample } : null;
+  return null;
 }
 
 export async function loadSitemap(): Promise<{
@@ -485,6 +483,8 @@ export async function loadSitemap(): Promise<{
   posts: SitemapEntry[];
   topics: SitemapEntry[];
   legal: SitemapEntry[];
+  /** Addresses that a Sanity redirect sends elsewhere. They stay out of the sitemap. */
+  redirected: string[];
 }> {
   "use cache";
   const stamped = "2026-10-01";
@@ -510,13 +510,14 @@ export async function loadSitemap(): Promise<{
       image: item.imageUrl,
     })),
     topics: sampleTopics.map((item) => ({ slug: item.slug, updatedAt: stamped })),
-    legal: sampleLegal.map((item) => ({ slug: item.slug, updatedAt: item.effectiveDate })),
+    legal: [],
+    redirected: [],
   };
   try {
     const data = await read({
       query: SITEMAP_QUERY,
       perspective: "published",
-      tags: ["grinder", "grinderGroup", "grinderCollection", "kbPost", "kbTopic", "legalPage", "journeyPage"],
+      tags: ["grinder", "grinderGroup", "grinderCollection", "kbPost", "kbTopic", "legalPage", "journeyPage", "redirect"],
     });
     const mapped = mapSitemap(data);
     const count =
@@ -535,6 +536,7 @@ export async function loadSitemap(): Promise<{
       posts: mapped.posts,
       topics: mapped.topics,
       legal: mapped.legal,
+      redirected: mapped.redirected,
     };
   } catch (error) {
     console.error("Macap content: sitemap", error);

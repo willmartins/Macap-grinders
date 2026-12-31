@@ -963,7 +963,7 @@ export function mapShell(value: unknown, fallback: Shell): Shell | null {
     // An empty list is a real answer: there are no collections yet.
     collections,
     ranges: ranges.length ? ranges : fallback.ranges,
-    legal: legal.length ? legal : fallback.legal,
+    legal,
   };
 }
 
@@ -1054,8 +1054,9 @@ export function mapSitemap(value: unknown): {
   posts: SitemapEntry[];
   topics: SitemapEntry[];
   legal: SitemapEntry[];
+  redirected: string[];
 } {
-  const empty = { pages: [], grinders: [], ranges: [], collections: [], posts: [], topics: [], legal: [] };
+  const empty = { pages: [], grinders: [], ranges: [], collections: [], posts: [], topics: [], legal: [], redirected: [] };
   if (!isRecord(value)) return empty;
   const read = (key: string): SitemapEntry[] =>
     list(value[key]).flatMap((item) => {
@@ -1086,6 +1087,7 @@ export function mapSitemap(value: unknown): {
     posts: read("posts"),
     topics: read("topics"),
     legal: read("legal"),
+    redirected: mapStrings(value.redirected),
   };
 }
 

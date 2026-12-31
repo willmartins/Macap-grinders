@@ -27,7 +27,7 @@ export function organisationJsonLd(shell: Shell): JsonLdNode {
     "@type": "Organization",
     name: org.name || siteName,
     legalName: org.legalName || undefined,
-    url: org.url || getSiteUrl(),
+    url: getSiteUrl(),
     email: org.email || shell.settings.email || undefined,
     telephone: org.telephone || shell.settings.phone || undefined,
     address: org.address

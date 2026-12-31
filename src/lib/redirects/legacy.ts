@@ -26,7 +26,7 @@ export function oldSiteTarget(path: string): string {
     if (section.includes("/supra")) return "/grinders/supra";
     if (section.includes("leo")) return "/grinders/leo-line";
     if (/\/(pro-line|linea-pro)/.test(section)) return "/grinders/professional";
-    if (/\/(studio-line|linea-studio)/.test(section)) return "/grinders/home";
+    if (/\/(studio-line|linea-studio)/.test(section)) return "/grinders/leo-line";
     return "/grinders";
   }
   return "/";

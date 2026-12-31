@@ -435,7 +435,8 @@ export const SITEMAP_QUERY = defineQuery(`{
   },
   "legal": *[_type == "legalPage" && language == "en-GB" && seo.noIndex != true]{
     "slug": slug.current, _updatedAt
-  }
+  },
+  "redirected": *[_type == "redirect" && isEnabled != false && defined(source)].source
 }`);
 
 /** Full notes for answer engines. One request, specifications only, no photographs. */

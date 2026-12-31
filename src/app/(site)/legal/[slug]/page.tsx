@@ -6,13 +6,13 @@ import { TextLink } from "@/components/site/text-link";
 import { RichTextBody } from "@/components/site/rich-text";
 import { formatDate } from "@/lib/format";
 import { buildMetadata } from "@/lib/metadata";
-import { sampleLegal } from "@/lib/content/sample";
 import { draftPerspective } from "@/sanity/lib/draft";
 import { loadLegal } from "@/sanity/lib/load";
 import { PageLoading } from "@/components/site/page-loading";
 
 export async function generateStaticParams() {
-  return sampleLegal.map((page) => ({ slug: page.slug }));
+  // The build needs one address. The proxy sends this one to iubenda.
+  return [{ slug: "privacy-policy" }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

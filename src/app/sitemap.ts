@@ -66,5 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add("/knowledge", data.posts, 0.6);
   add("/knowledge/topic", data.topics, 0.5);
   add("/legal", data.legal, 0.3);
-  return entries;
+  const redirected = new Set(data.redirected.map((path) => new URL(path, base).toString()));
+  return entries.filter((entry) => !redirected.has(entry.url));
 }

@@ -12,6 +12,7 @@ import { TextLink } from "@/components/site/text-link";
 import { trackEvent } from "@/lib/analytics";
 import { enquiryFieldErrors, enquiryRoles, readEnquiry, type EnquiryGrinder } from "@/lib/enquiry";
 import { grinderPath } from "@/lib/paths";
+import { legalLinks } from "@/lib/site";
 
 const initial: ContactState = { ok: false, message: "" };
 
@@ -319,7 +320,7 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
         </label>
         <p id={`${base}-mailing-hint`} className="type-body text-grey">
           Occasional notes on grinders and how to look after them. Nothing from other companies.{" "}
-          <TextLink href="/legal/privacy-policy" className="font-semibold text-black link-underline">
+          <TextLink href={legalLinks.privacy} className="font-semibold text-black link-underline">
             Privacy policy
           </TextLink>
         </p>
