@@ -55,6 +55,7 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
   const [step, setStep] = useState(0);
   const [seenState, setSeenState] = useState(state);
   const stepLabel = useRef<HTMLParagraphElement>(null);
+  const sentNote = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const base = useId();
   const errors = Object.keys(clientErrors).length ? clientErrors : state.fieldErrors || {};
@@ -104,9 +105,16 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
     trackEvent({ name: "contact_form_submit", props: { status: "error" } });
   }, [state.ok, state.message]);
 
+  // The form is much taller than the message that replaces it, so bring the message into view.
+  useEffect(() => {
+    if (!state.ok) return;
+    sentNote.current?.scrollIntoView({ block: "center" });
+    sentNote.current?.focus({ preventScroll: true });
+  }, [state.ok]);
+
   if (state.ok) {
     return (
-      <div role="status" className="enquiry-sent">
+      <div ref={sentNote} role="status" tabIndex={-1} className="enquiry-sent outline-none">
         <p className="type-h3 text-black">{state.message}</p>
         <p className="type-body text-grey">
           A confirmation is on its way to your inbox. If it does not arrive, check your spam folder.
