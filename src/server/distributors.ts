@@ -1,5 +1,6 @@
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
+import { contentCacheLife } from "@/sanity/lib/cache";
 import { client } from "@/sanity/lib/client";
 import { readToken } from "@/sanity/env";
 
@@ -51,6 +52,7 @@ export type DistributorListing = {
 export async function listDistributors(): Promise<DistributorListing[]> {
   "use cache";
   cacheTag("distributor");
+  cacheLife(contentCacheLife);
   try {
     const rows = await client
       .withConfig({ useCdn: false, token: readToken || undefined, perspective: "published", stega: false })

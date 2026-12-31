@@ -101,7 +101,7 @@ Create a Sanity webhook for the production dataset:
 { _type, "slug": slug.current, "tags": [_type, _type + ":" + coalesce(slug.current, _id)] }
 ```
 
-The route checks the signature and calls `revalidateTag(tag, { expire: 0 })`. Published pages also listen through Sanity Live. The cache life is one year. The webhook and Live are the real update path.
+The route checks the signature and calls `revalidateTag(tag, { expire: 0 })`. Published pages also listen through Sanity Live. The cache life is one minute (`src/sanity/lib/cache.ts`), so a published change appears within about a minute without either.
 
 ### Redirects
 
