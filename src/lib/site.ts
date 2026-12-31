@@ -30,13 +30,13 @@ export const legalLinks = {
   notice: "/downloads/pdf/Informativa_clienti_mktg_Landing_EN.pdf",
 } as const;
 
-/** Company documents on the site of Macap's parent group, Ryoma, as linked from macap.it. */
+/** Company documents on the site of Macap's parent group, Ryoma. The addresses macap.it used no longer work. */
 export const companyLinks = [
-  { label: "Code of ethics", href: "https://www.ryoma.it/en/code-of-ethics/" },
-  { label: "Company policy", href: "https://www.ryoma.it/en/company-policy/" },
+  { label: "Code of ethics", href: "https://ryoma.it/en/codice-etico" },
+  { label: "Company policy", href: "https://ryoma.it/en/politica-aziendale" },
   {
-    label: "Sustainability report (PDF)",
-    href: "https://www.ryoma.it/wp-content/uploads/2025/11/bilancio-sostenibilita%CC%80-2025_interactive.pdf",
+    label: "Sustainability report 2025 (PDF)",
+    href: "https://cdn.sanity.io/files/nf6piiej/production/2e5d1933b7f21998a695a03fad891ff2d0d6c93e.pdf",
   },
 ] as const;
 
