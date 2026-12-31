@@ -39,11 +39,20 @@ function childText(children: ReactNode): string {
   return "";
 }
 
-function BodyImage({ value, sizes }: { value: ImageValue; sizes: string }) {
+/** The width over height of a Sanity image, read from its asset id. Null when the id does not say. */
+function imageRatio(value: ImageValue): number | null {
+  const ref = (value.asset as { _ref?: unknown } | undefined)?._ref;
+  const size = typeof ref === "string" ? /-(\d+)x(\d+)-/.exec(ref) : null;
+  return size ? Number(size[1]) / Number(size[2]) : null;
+}
+
+/** A picture on its own keeps its shape, so a chart is not cropped. Pairs share one 4:3 shape. */
+function BodyImage({ value, sizes, natural = false }: { value: ImageValue; sizes: string; natural?: boolean }) {
   const url = imageUrl(value, 1600);
   if (!url) return null;
+  const ratio = natural ? imageRatio(value) : null;
   return (
-    <div className="relative aspect-[4/3] bg-silver">
+    <div className="relative aspect-[4/3] bg-silver" style={ratio && ratio > 1 ? { aspectRatio: ratio } : undefined}>
       <Image src={url} alt={value.alt || ""} fill sizes={sizes} className="object-cover" />
     </div>
   );
@@ -77,7 +86,7 @@ const components: PortableTextComponents = {
   types: {
     image: ({ value }) => (
       <figure className="mt-10 max-w-prose">
-        <BodyImage value={value as ImageValue} sizes="(min-width: 768px) 42rem, 100vw" />
+        <BodyImage value={value as ImageValue} sizes="(min-width: 768px) 42rem, 100vw" natural />
       </figure>
     ),
     // Two or more pictures in a row sit side by side, so a pair does not take two screens.
