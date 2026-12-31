@@ -10,6 +10,18 @@ function label(colour: GrinderColour) {
   return colour.code ? `${colour.code} ${colour.name}` : colour.name;
 }
 
+/**
+ * A square JPG shows the whole grinder on white, so it sits inside the stage. Any other photograph is a
+ * close-up that runs off its own edges, so it fills the stage. Inside it, those cut edges would show.
+ * The shape and type come from the Sanity file name, which ends in its size: -2048x1152.png.
+ */
+function fillsStage(src: string): boolean {
+  const match = src.match(/-(\d+)x(\d+)\.([a-z0-9]+)(?:\?|$)/i);
+  if (!match) return false;
+  const [, width, height, type] = match;
+  return width !== height || !/^jpe?g$/i.test(type);
+}
+
 function ExtrasList({ extras }: { extras: string[] }) {
   if (!extras.length) return null;
   return (
@@ -64,6 +76,8 @@ export function ColourVisualiser({
   const stageAlt = selected.imageUrl
     ? selected.imageAlt || `${grinder.name} in ${label(selected)}.`
     : grinder.imageAlt;
+  // The grinder's main photograph is a whole cut-out, so only a finish's own photograph can fill the stage.
+  const fills = selected.imageUrl ? fillsStage(selected.imageUrl) : false;
 
   return (
     <section className="section border-b border-silver bg-sand" aria-labelledby="colours-heading">
@@ -71,20 +85,28 @@ export function ColourVisualiser({
         {header}
 
         <div className="mt-10 grid gap-8 border border-silver bg-white p-6 sm:p-8 md:grid-cols-12 md:gap-12 md:p-10">
-          {/* Stage. The photography is shot on white, so the stage is plain white and the
-              photograph sits in it without a seam. */}
-          <div className="relative flex items-center justify-center overflow-hidden border border-silver bg-white p-3 sm:p-8 md:col-span-7 md:p-10 min-h-[24rem] sm:min-h-[28rem]">
+          {/* Stage. Whole grinders are shot on white, so the stage is plain white and the
+              photograph sits in it without a seam. A close-up fills it to the border. */}
+          <div
+            className={`relative flex items-center justify-center overflow-hidden border border-silver bg-white md:col-span-7 ${
+              fills ? "aspect-[4/3] self-start md:aspect-[16/10]" : "min-h-[24rem] p-3 sm:min-h-[28rem] sm:p-8 md:p-10"
+            }`}
+          >
             {stageImage ? (
               <div
                 key={selected._key}
-                className="colour-fade relative z-10 h-72 w-full max-w-sm sm:h-84 md:h-96"
+                className={
+                  fills
+                    ? "colour-fade absolute inset-0"
+                    : "colour-fade relative z-10 h-72 w-full max-w-sm sm:h-84 md:h-96"
+                }
               >
                 <Image
                   src={stageImage}
                   alt={stageAlt}
                   fill
-                  sizes="(min-width: 768px) 35vw, 90vw"
-                  className="select-none object-contain"
+                  sizes={fills ? "(min-width: 768px) 55vw, 100vw" : "(min-width: 768px) 35vw, 90vw"}
+                  className={`select-none ${fills ? "object-cover" : "object-contain"}`}
                 />
               </div>
             ) : (

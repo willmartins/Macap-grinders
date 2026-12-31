@@ -989,7 +989,11 @@ export const grinder = defineType({
               "Swatch",
               "A small photograph of the finish itself. This is what the visitor clicks.",
             ),
-            imageWithAlt("photo", "Photograph", "The grinder in this finish."),
+            imageWithAlt(
+              "photo",
+              "Photograph",
+              "The grinder in this finish. Use a square JPG on white to show the whole grinder. Any other shape or a PNG fills the frame and is trimmed to fit, which suits a close-up.",
+            ),
           ],
           preview: {
             select: { title: "name", subtitle: "code", media: "swatch" },
