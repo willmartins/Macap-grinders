@@ -8,6 +8,7 @@ import { enquiryFieldErrors, readEnquiry, roleLabel } from "@/lib/enquiry";
 import { allowContact } from "@/lib/rate-limit";
 import { lookupDistributor } from "@/server/distributors";
 import { mailingListNote, type MailingConsent } from "@/server/mailing-list";
+import { enquiryRecipients } from "@/server/recipients";
 import { loadGrinder } from "@/sanity/lib/load";
 
 export type ContactState = {
@@ -68,8 +69,8 @@ export async function submitContact(_previous: ContactState, formData: FormData)
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !from || !to) {
+  const to = enquiryRecipients();
+  if (!apiKey || !from || !to.length) {
     return { ok: false, message: unavailable };
   }
 
