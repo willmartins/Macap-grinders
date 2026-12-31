@@ -10,17 +10,34 @@ function label(colour: GrinderColour) {
   return colour.code ? `${colour.code} ${colour.name}` : colour.name;
 }
 
+type StageFit = "inside" | "wide" | "tall";
+
 /**
  * A square JPG shows the whole grinder on white, so it sits inside the stage. Any other photograph is a
  * close-up that runs off its own edges, so it fills the stage. Inside it, those cut edges would show.
+ * A square or upright close-up gets a taller stage, and sits low in it, so the model badge stays in view.
  * The shape and type come from the Sanity file name, which ends in its size: -2048x1152.png.
  */
-function fillsStage(src: string): boolean {
+function stageFit(src: string): StageFit {
   const match = src.match(/-(\d+)x(\d+)\.([a-z0-9]+)(?:\?|$)/i);
-  if (!match) return false;
-  const [, width, height, type] = match;
-  return width !== height || !/^jpe?g$/i.test(type);
+  if (!match) return "inside";
+  const width = Number(match[1]);
+  const height = Number(match[2]);
+  if (width === height && /^jpe?g$/i.test(match[3])) return "inside";
+  return width > height * 1.3 ? "wide" : "tall";
 }
+
+const stageClass: Record<StageFit, string> = {
+  inside: "min-h-[24rem] p-3 sm:min-h-[28rem] sm:p-8 md:p-10",
+  wide: "aspect-[4/3] self-start md:aspect-[16/10]",
+  tall: "aspect-[5/4] self-start",
+};
+
+const stagePhotoClass: Record<StageFit, string> = {
+  inside: "object-contain",
+  wide: "object-cover",
+  tall: "object-cover object-[50%_75%]",
+};
 
 function ExtrasList({ extras }: { extras: string[] }) {
   if (!extras.length) return null;
@@ -77,7 +94,8 @@ export function ColourVisualiser({
     ? selected.imageAlt || `${grinder.name} in ${label(selected)}.`
     : grinder.imageAlt;
   // The grinder's main photograph is a whole cut-out, so only a finish's own photograph can fill the stage.
-  const fills = selected.imageUrl ? fillsStage(selected.imageUrl) : false;
+  const fit = selected.imageUrl ? stageFit(selected.imageUrl) : "inside";
+  const fills = fit !== "inside";
 
   return (
     <section className="section border-b border-silver bg-sand" aria-labelledby="colours-heading">
@@ -88,9 +106,7 @@ export function ColourVisualiser({
           {/* Stage. Whole grinders are shot on white, so the stage is plain white and the
               photograph sits in it without a seam. A close-up fills it to the border. */}
           <div
-            className={`relative flex items-center justify-center overflow-hidden border border-silver bg-white md:col-span-7 ${
-              fills ? "aspect-[4/3] self-start md:aspect-[16/10]" : "min-h-[24rem] p-3 sm:min-h-[28rem] sm:p-8 md:p-10"
-            }`}
+            className={`relative flex items-center justify-center overflow-hidden border border-silver bg-white md:col-span-7 ${stageClass[fit]}`}
           >
             {stageImage ? (
               <div
@@ -106,7 +122,7 @@ export function ColourVisualiser({
                   alt={stageAlt}
                   fill
                   sizes={fills ? "(min-width: 768px) 55vw, 100vw" : "(min-width: 768px) 35vw, 90vw"}
-                  className={`select-none ${fills ? "object-cover" : "object-contain"}`}
+                  className={`select-none ${stagePhotoClass[fit]}`}
                 />
               </div>
             ) : (
