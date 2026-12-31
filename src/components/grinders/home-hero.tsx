@@ -48,9 +48,9 @@ export function HomeHero({
   const [selectedKey, setSelectedKey] = useState(colours[0]?._key ?? "");
   const selected = colours.find((colour) => colour._key === selectedKey) ?? colours[0];
 
-  // The first finish is the hero photograph, so the page opens on the photograph Studio chose.
-  const isFirst = !selected || selected._key === colours[0]?._key;
-  const stage = !isFirst && selected.imageUrl
+  // Every finish uses its own photograph, so they share one size and position and nothing jumps on a change.
+  // The hero photograph stands in for a finish that has none.
+  const stage = selected?.imageUrl
     ? {
         src: selected.imageUrl,
         alt: selected.imageAlt || `${title} in ${colourLabel(selected)}.`,
@@ -60,7 +60,7 @@ export function HomeHero({
   return (
     <header className="border-b border-silver bg-white">
       <div className="frame grid gap-8 py-6 md:py-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12">
-        {/* Stage. The photography is shot on white, so a warm sand ground frames it. */}
+        {/* Stage. The photography is shot on white, and the white is blended into the sand ground. */}
         <div className="relative lg:col-span-7">
           <div className="relative aspect-square overflow-hidden rounded-[var(--radius)] bg-sand sm:aspect-[5/4] lg:aspect-[1/1] lg:max-h-[calc(100dvh-var(--chrome-h)-6rem)] lg:w-full">
             <div
@@ -68,14 +68,15 @@ export function HomeHero({
               aria-hidden="true"
             />
             {/* No blur placeholder: Next.js draws it opaque and cover-sized, so on a cut-out it shows as a dark smudge, and the drop shadow is cast around it until the photograph arrives. The entrance waits for the photograph anyway. */}
-            <div key={stage.src} className="colour-fade absolute inset-6 sm:inset-10" data-enter-media="object">
+            {/* The blend drops the white behind the photograph. It is on this element, not the image: the fade makes this its own layer, and a blend inside that layer never reaches the sand. */}
+            <div key={stage.src} className="colour-fade absolute inset-6 mix-blend-multiply sm:inset-10" data-enter-media="object">
               <Image
                 src={stage.src}
                 alt={stage.alt}
                 fill
                 preload
                 sizes="(min-width: 1024px) 55vw, 100vw"
-                className="select-none object-contain mix-blend-multiply"
+                className="select-none object-contain"
               />
             </div>
             {status ? (
