@@ -100,13 +100,13 @@ export function SpecSection({
             ) : null}
 
             <div className={`border border-silver bg-white p-5 ${questions.length ? "mt-8" : ""}`.trim()}>
-              <p className="type-body font-semibold text-black">Ask Macap.</p>
+              <p className="type-body font-semibold text-black">Still have a question?</p>
               <p className="mt-1.5 type-body text-grey">
-                Send a message and Macap will reply. Distributors sell and service the grinders.
+                Ask us anything about the {grinder.name}, from options to servicing. We reply by email.
               </p>
               <div className="mt-3.5">
                 <TextLink href="/contact" className="type-body font-semibold text-black link-underline">
-                  Contact
+                  Contact us
                 </TextLink>
               </div>
             </div>

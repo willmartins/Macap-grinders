@@ -14,7 +14,7 @@ export const dealersCopy = {
       _key: "venice",
       title: "Made in Venice since 1930",
       description:
-        "Old craft, new thinking. Three generations of family-owned grinder manufacturing in the Venice area, trusted in cafés and roasteries worldwide.",
+        "Old craft, new thinking. Three generations of grinder making in Venice, trusted in cafés and roasteries worldwide.",
     },
     {
       _key: "barista",

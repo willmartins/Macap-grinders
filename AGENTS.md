@@ -51,7 +51,7 @@ If the Sanity MCP server is connected, use `list_sanity_rules` and `get_sanity_r
 
 Confident, warm and precise. Write like Macap's own Supra launch copy: say what the grinder does for the person using it, then back it with the figure. Personality is welcome. Every claim must be true. British English.
 
-Lead with the result, then the proof. "Grind a 16 g shot in under three seconds." "Macap has made coffee grinders in the Venice area since 1930."
+Lead with the result, then the proof. "Grind a 16 g shot in under three seconds." "Macap has made coffee grinders in Venice since 1930."
 
 Give copy rhythm. Vary sentence length and read it aloud. Features listed one after another are a list, not a paragraph.
 

@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 
 import { submitContact, type ContactState } from "@/actions/contact";
 import { CountryField } from "@/components/contact/country-field";
 import { useEnquiryGrinder } from "@/components/contact/enquiry-context";
 import { TextLink } from "@/components/site/text-link";
+import { Turnstile } from "@/components/site/turnstile";
 import { trackEvent } from "@/lib/analytics";
 import { enquiryFieldErrors, enquiryRoles, readEnquiry, type EnquiryGrinder } from "@/lib/enquiry";
 import { grinderPath } from "@/lib/paths";
@@ -47,7 +47,6 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
   const fromPage = useEnquiryGrinder();
   const grinder = given === undefined ? fromPage : given;
   const pathname = usePathname() || "/contact";
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const [state, action, pending] = useActionState(submitContact, initial);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const [role, setRole] = useState("");
@@ -156,6 +155,10 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
           return;
         }
         setClientErrors({});
+        // React clears a form after its action runs, even when the message was refused. Sending it here keeps the text.
+        event.preventDefault();
+        const data = new FormData(form);
+        startTransition(() => action(data));
       }}
     >
       <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -324,10 +327,9 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
             value="yes"
             aria-describedby={`${base}-mailing-hint`}
           />
-          Sign up to our mailing list
+          Join the Macap mailing list for updates and news from Macap and our partners.
         </label>
         <p id={`${base}-mailing-hint`} className="type-body text-grey">
-          Occasional notes on grinders and how to look after them. Nothing from other companies.{" "}
           <TextLink href={legalLinks.privacy} className="font-semibold text-black link-underline">
             Privacy policy
           </TextLink>
@@ -335,12 +337,7 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
       </div>
       </div>
 
-      {siteKey ? (
-        <>
-          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
-          <div className="cf-turnstile" data-sitekey={siteKey} />
-        </>
-      ) : null}
+      <Turnstile action="contact" resetOn={state} />
 
       <div className="sr-only" aria-live="polite">
         {Object.keys(clientErrors).length ? "Check the form and try again." : ""}

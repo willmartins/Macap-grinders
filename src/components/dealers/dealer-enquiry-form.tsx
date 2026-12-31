@@ -1,10 +1,10 @@
 "use client";
 
-import Script from "next/script";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { CountryField } from "@/components/contact/country-field";
 import { TextLink } from "@/components/site/text-link";
+import { Turnstile } from "@/components/site/turnstile";
 import { trackEvent } from "@/lib/analytics";
 import {
   dealerFieldErrors,
@@ -52,7 +52,6 @@ export function DealerEnquiryForm({
   initialSent?: boolean;
   initialNotice?: string;
 }) {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const base = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLHeadingElement>(null);
@@ -429,12 +428,7 @@ export function DealerEnquiryForm({
             </TextLink>
           </p>
         </div>
-        {siteKey ? (
-          <>
-            <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
-            <div className="cf-turnstile" data-sitekey={siteKey} />
-          </>
-        ) : null}
+        <Turnstile action="dealer" resetOn={result} />
         <div className="dealer-step-move">
           <button type="button" className="btn btn-secondary btn-no-arrow" onClick={goBack}>
             Back

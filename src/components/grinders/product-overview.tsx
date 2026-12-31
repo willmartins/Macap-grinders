@@ -58,7 +58,7 @@ export function ProductOverview({ grinder }: { grinder: Grinder }) {
                 </defs>
                 <text fill="currentColor" fontSize="8.2" fontWeight="600" letterSpacing="0.16em">
                   <textPath href="#circleTextPath" startOffset="0%">
-                    MACAP • VENICE AREA • 1930 •
+                    MACAP • VENICE • SINCE 1930 •
                   </textPath>
                 </text>
               </svg>

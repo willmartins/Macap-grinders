@@ -20,7 +20,7 @@ export function FinalCtaSection({ grinder }: { grinder: Grinder }) {
           </h2>
 
           <p className="mt-3 type-lead text-white/80 max-w-2xl">
-            Macap will reply to the enquiry. Distributors sell and service the grinders.
+            Talk to us about finishes, options and availability, or find a distributor for your country.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">

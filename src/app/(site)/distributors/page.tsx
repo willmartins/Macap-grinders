@@ -100,7 +100,7 @@ export default function DistributorsPage() {
             id="partners-heading"
             eyebrow="By country"
             title="Partners"
-            description="Each partner sells and services Macap grinders in the countries listed. Send an enquiry and it reaches the right one."
+            description="Each partner sells and services Macap grinders in the countries listed. If yours is not here, send us a message and we will help."
             className="mb-8"
           />
           <Suspense fallback={<ListLoading />}>
