@@ -30,6 +30,9 @@ export const legalLinks = {
   notice: "/downloads/pdf/Informativa_clienti_mktg_Landing_EN.pdf",
 } as const;
 
+/** Technical documents and marketing material for dealers, behind a login. macap.it called it "Reserved area". */
+export const dealerCentreUrl = "https://drive.macap.it/index.php?lang=en";
+
 /** Company documents on the site of Macap's parent group, Ryoma. The addresses macap.it used no longer work. */
 export const companyLinks = [
   { label: "Code of ethics", href: "https://ryoma.it/en/codice-etico" },

@@ -4,7 +4,7 @@ import { MacapLogo } from "@/components/brand/marks";
 import { TextLink } from "@/components/site/text-link";
 import type { Shell } from "@/lib/content/types";
 import { telHref } from "@/lib/security";
-import { companyLinks, legalLinks, publicOffice } from "@/lib/site";
+import { companyLinks, dealerCentreUrl, legalLinks, publicOffice } from "@/lib/site";
 import { audiencePages, collectionPath, rangePath } from "@/lib/paths";
 
 export function Footer({ shell }: { shell: Shell }) {
@@ -54,6 +54,11 @@ export function Footer({ shell }: { shell: Shell }) {
                 </TextLink>
               </li>
             ))}
+            <li>
+              <TextLink href={dealerCentreUrl} className="link-underline">
+                Dealer centre and downloads
+              </TextLink>
+            </li>
           </ul>
         </nav>
 
