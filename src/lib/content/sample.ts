@@ -1392,7 +1392,7 @@ export const sampleAbout: PageDocument = {
 export const sampleContact: PageDocument = {
   sample: true,
   title: "Contact us",
-  introduction: "Tell us about your bar and we will help you find the right grinder. The form sends one message to Macap.",
+  introduction: "Questions about a grinder or a part? Send us a message and we will reply by email.",
   seo: {
     title: "Contact Macap",
     description: "Contact Macap about coffee grinders and parts.",
