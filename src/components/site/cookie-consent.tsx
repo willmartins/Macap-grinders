@@ -4,6 +4,7 @@ import { useEffect, useId, useLayoutEffect, useState, useSyncExternalStore } fro
 
 import { TextLink } from "@/components/site/text-link";
 import { consentKey, updateConsent } from "@/lib/analytics";
+import { legalLinks } from "@/lib/site";
 
 const consentEvent = "macap-consent";
 
@@ -86,7 +87,7 @@ export function CookieConsent() {
             <div className="cookie-bar frame">
               <p className="cookie-line">
                 Analytics cookies stay off until you accept.{" "}
-                <TextLink href="/legal/cookie-policy">Cookie policy</TextLink>
+                <TextLink href={legalLinks.cookies}>Cookie policy</TextLink>
               </p>
               {choices}
             </div>
@@ -109,7 +110,7 @@ export function CookieConsent() {
               Advertising storage stays off.
             </p>
             <p className="type-body">
-              <TextLink href="/legal/cookie-policy" className="font-semibold link-underline">
+              <TextLink href={legalLinks.cookies} className="font-semibold link-underline">
                 Cookie policy
               </TextLink>
             </p>

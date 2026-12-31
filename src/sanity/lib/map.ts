@@ -963,7 +963,7 @@ export function mapShell(value: unknown, fallback: Shell): Shell | null {
     // An empty list is a real answer: there are no collections yet.
     collections,
     ranges: ranges.length ? ranges : fallback.ranges,
-    legal: legal.length ? legal : fallback.legal,
+    legal,
   };
 }
 

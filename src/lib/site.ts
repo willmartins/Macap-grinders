@@ -20,5 +20,15 @@ export const publicOffice = {
     "Macap SRL. P.IVA, CF and Reg. Imprese VE 03336810274. REA VE 299890. Share capital €50,000 fully paid.",
 } as const;
 
+/**
+ * Macap's legal documents, the same ones macap.it linked to. The privacy and cookie policies are
+ * kept in Macap's iubenda account, so a change there shows here without a deployment.
+ */
+export const legalLinks = {
+  privacy: "https://www.iubenda.com/privacy-policy/86747024",
+  cookies: "https://www.iubenda.com/privacy-policy/86747024/cookie-policy",
+  notice: "/downloads/pdf/Informativa_clienti_mktg_Landing_EN.pdf",
+} as const;
+
 /** Open Graph locale uses an underscore. */
 export const openGraphLocale = "en_GB";

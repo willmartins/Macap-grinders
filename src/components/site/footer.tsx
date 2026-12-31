@@ -4,7 +4,7 @@ import { MacapLogo } from "@/components/brand/marks";
 import { TextLink } from "@/components/site/text-link";
 import type { Shell } from "@/lib/content/types";
 import { telHref } from "@/lib/security";
-import { publicOffice } from "@/lib/site";
+import { legalLinks, publicOffice } from "@/lib/site";
 import { audiencePages, collectionPath, rangePath } from "@/lib/paths";
 
 export function Footer({ shell }: { shell: Shell }) {
@@ -91,6 +91,21 @@ export function Footer({ shell }: { shell: Shell }) {
           <nav aria-label="Legal">
             <p className="index-title font-medium text-black">Legal</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+              <li>
+                <TextLink href={legalLinks.privacy} className="link-underline">
+                  Privacy policy
+                </TextLink>
+              </li>
+              <li>
+                <TextLink href={legalLinks.cookies} className="link-underline">
+                  Cookie policy
+                </TextLink>
+              </li>
+              <li>
+                <TextLink href={legalLinks.notice} className="link-underline">
+                  Policy notice (PDF)
+                </TextLink>
+              </li>
               {legal.map((page) => (
                 <li key={page.slug}>
                   <TextLink href={`/legal/${page.slug}`} className="link-underline">

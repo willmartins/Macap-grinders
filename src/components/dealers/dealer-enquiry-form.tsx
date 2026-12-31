@@ -18,6 +18,7 @@ import {
   type DealerEnquiryResult,
   type DealerStep,
 } from "@/lib/dealer-enquiry";
+import { legalLinks } from "@/lib/site";
 
 const steps: DealerStep[] = [1, 2, 3];
 
@@ -423,7 +424,7 @@ export function DealerEnquiryForm({
           </label>
           <p id={`${base}-marketing-hint`} className="type-body text-grey">
             Optional. Occasional notes for businesses considering a Macap dealership. Nothing from other companies.{" "}
-            <TextLink href="/legal/privacy-policy" className="font-semibold text-black link-underline">
+            <TextLink href={legalLinks.privacy} className="font-semibold text-black link-underline">
               Privacy policy
             </TextLink>
           </p>

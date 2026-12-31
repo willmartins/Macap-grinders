@@ -10,7 +10,6 @@ import {
   sampleHomeJourney,
   sampleHomePage,
   sampleKnowledgeHub,
-  sampleLegal,
   samplePosts,
   sampleProfessionalJourney,
   sampleRange,
@@ -472,8 +471,7 @@ export async function loadLegal(
   } catch (error) {
     console.error("Macap content: legal", error);
   }
-  const sample = sampleLegal.find((item) => item.slug === slug);
-  return sample ? { sample: true, page: sample } : null;
+  return null;
 }
 
 export async function loadSitemap(): Promise<{
@@ -512,7 +510,7 @@ export async function loadSitemap(): Promise<{
       image: item.imageUrl,
     })),
     topics: sampleTopics.map((item) => ({ slug: item.slug, updatedAt: stamped })),
-    legal: sampleLegal.map((item) => ({ slug: item.slug, updatedAt: item.effectiveDate })),
+    legal: [],
     redirected: [],
   };
   try {

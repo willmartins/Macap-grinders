@@ -163,7 +163,7 @@ Events are sent to Vercel custom events always. They are sent to GA4 only after 
 
 ### Cookie consent
 
-Google Consent Mode v2 defaults to denied for analytics and ads storage before any tag runs. The choice is stored in `localStorage` under `macap-cookie-consent` (`granted` or `denied`). Accepting turns on `analytics_storage` only. Ads storage stays denied. Rejecting keeps analytics denied. Cookie settings in the footer opens the choice again. The cookie policy is at `/legal/cookie-policy`.
+Google Consent Mode v2 defaults to denied for analytics and ads storage before any tag runs. The choice is stored in `localStorage` under `macap-cookie-consent` (`granted` or `denied`). Accepting turns on `analytics_storage` only. Ads storage stays denied. Rejecting keeps analytics denied. Cookie settings in the footer opens the choice again. The privacy and cookie policies are in Macap's iubenda account, linked from `legalLinks` in `src/lib/site.ts`.
 
 Vercel Analytics and Speed Insights do not use cookies and are not gated on consent.
 
@@ -191,4 +191,4 @@ If both `NEXT_PUBLIC_GA_MEASUREMENT_ID` and `NEXT_PUBLIC_GTM_ID` are set, use on
 - Resend domain and the contact inbox. Macap adds distributors in Sanity when the list is ready. There is no mailing-list provider yet. A sign-up is flagged on the Macap enquiry email.
 - GA4 measurement id, if Macap still wants Google Analytics.
 - Licensed typefaces from V12.
-- Real catalogue copy, photography and legal text. The pages marked placeholder are not ready to publish.
+- Real catalogue copy, photography.

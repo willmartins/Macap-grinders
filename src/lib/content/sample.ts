@@ -10,7 +10,6 @@ import type {
   GrinderCard,
   Group,
   Journey,
-  LegalPage,
   PageDocument,
   Post,
   Range,
@@ -1443,81 +1442,6 @@ export const sampleGrindersIndex: PageDocument = {
   sections: [],
 };
 
-export const sampleLegal: LegalPage[] = [
-  {
-    title: "Privacy policy",
-    slug: "privacy-policy",
-    effectiveDate: "2026-10-01",
-    seo: {
-      title: "Privacy policy",
-      description: "Draft privacy policy for the Macap website.",
-    },
-    body: [
-      text("pv0", "h2", "PLACEHOLDER"),
-      text(
-        "pv1",
-        "normal",
-        "PLACEHOLDER. This is not Macap's privacy policy. Replace it with text approved by Macap's advisers before the site launches.",
-      ),
-      text(
-        "pv2",
-        "normal",
-        "The form on the contact page collects the name, email, optional phone number, topic and message you type, so Macap can reply. It is sent by email to the inbox configured for the site. Do not send card numbers or passwords.",
-      ),
-    ],
-  },
-  {
-    title: "Terms and conditions",
-    slug: "terms",
-    effectiveDate: "2026-10-01",
-    seo: {
-      title: "Terms and conditions",
-      description: "Draft terms for the Macap website.",
-    },
-    body: [
-      text("tm0", "h2", "PLACEHOLDER"),
-      text(
-        "tm1",
-        "normal",
-        "PLACEHOLDER. These are not the terms of sale or use. Specifications shown while the catalogue is marked as sample content are not an offer.",
-      ),
-    ],
-  },
-  {
-    title: "Cookie policy",
-    slug: "cookie-policy",
-    effectiveDate: "2026-10-26",
-    seo: {
-      title: "Cookie policy",
-      description: "How the Macap website uses cookies and similar storage.",
-    },
-    body: [
-      text("ck0", "h2", "PLACEHOLDER FOR LEGAL REVIEW"),
-      text(
-        "ck1",
-        "normal",
-        "PLACEHOLDER. This draft describes how the site is built. Have it checked before launch. It is not a finished cookie policy.",
-      ),
-      text("ck2", "h2", "What the site uses today"),
-      text(
-        "ck3",
-        "normal",
-        "Your choice is remembered in local storage under the name macap-cookie-consent. That is not an advertising cookie. You can change it at any time from Cookie settings in the footer.",
-      ),
-      text(
-        "ck4",
-        "normal",
-        "Google Analytics 4 loads only when a measurement ID is configured. Analytics storage is denied until you accept. If you accept, Analytics may set its own cookies. Advertising storage stays off: this site does not run ads. If you reject, Analytics storage stays denied.",
-      ),
-      text(
-        "ck5",
-        "normal",
-        "Vercel Web Analytics and Speed Insights are cookieless and run without a consent banner. An optional Cloudflare Turnstile check on the contact form, if switched on, may set a cookie to tell people and bots apart.",
-      ),
-    ],
-  },
-];
-
 export const sampleShell: Shell = {
   sample: true,
   settings: {
@@ -1558,7 +1482,7 @@ export const sampleShell: Shell = {
   },
   collections: collectionCards,
   ranges: sampleGroups.map(({ name, slug }) => ({ name, slug })),
-  legal: sampleLegal.map((page) => ({ title: page.title, slug: page.slug })),
+  legal: [],
 };
 
 export function findGrinder(slug: string): Grinder | undefined {

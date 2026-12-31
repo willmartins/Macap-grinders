@@ -6,6 +6,7 @@ import { launchState, mainOrigin, testHostHeader } from "@/lib/launch";
 import { legacyRedirects, oldSiteTarget } from "@/lib/redirects/legacy";
 import { safeHref } from "@/lib/security";
 import { client } from "@/sanity/lib/client";
+import { legalLinks } from "@/lib/site";
 
 type SanityRedirect = { source?: string; destination?: string; permanent?: boolean };
 type GrinderRange = { slug?: string; range?: string };
@@ -138,6 +139,11 @@ export async function proxy(request: NextRequest) {
       );
     }
   }
+
+  // Temporary, so Macap can publish its own policy page here later. Remove the line for that page then.
+  const legal =
+    path === "/legal/privacy-policy" ? legalLinks.privacy : path === "/legal/cookie-policy" ? legalLinks.cookies : null;
+  if (legal) return withRobots(NextResponse.redirect(legal, 302), request);
 
   const legacy = legacyRedirects[path];
   const legacyTarget = safeHref(legacy);
