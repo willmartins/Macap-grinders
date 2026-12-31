@@ -30,5 +30,15 @@ export const legalLinks = {
   notice: "/downloads/pdf/Informativa_clienti_mktg_Landing_EN.pdf",
 } as const;
 
+/** Company documents on the site of Macap's parent group, Ryoma, as linked from macap.it. */
+export const companyLinks = [
+  { label: "Code of ethics", href: "https://www.ryoma.it/en/code-of-ethics/" },
+  { label: "Company policy", href: "https://www.ryoma.it/en/company-policy/" },
+  {
+    label: "Sustainability report (PDF)",
+    href: "https://www.ryoma.it/wp-content/uploads/2025/11/bilancio-sostenibilita%CC%80-2025_interactive.pdf",
+  },
+] as const;
+
 /** Open Graph locale uses an underscore. */
 export const openGraphLocale = "en_GB";

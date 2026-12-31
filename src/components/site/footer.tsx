@@ -4,7 +4,7 @@ import { MacapLogo } from "@/components/brand/marks";
 import { TextLink } from "@/components/site/text-link";
 import type { Shell } from "@/lib/content/types";
 import { telHref } from "@/lib/security";
-import { legalLinks, publicOffice } from "@/lib/site";
+import { companyLinks, legalLinks, publicOffice } from "@/lib/site";
 import { audiencePages, collectionPath, rangePath } from "@/lib/paths";
 
 export function Footer({ shell }: { shell: Shell }) {
@@ -106,6 +106,13 @@ export function Footer({ shell }: { shell: Shell }) {
                   Policy notice (PDF)
                 </TextLink>
               </li>
+              {companyLinks.map((link) => (
+                <li key={link.href}>
+                  <TextLink href={link.href} className="link-underline">
+                    {link.label}
+                  </TextLink>
+                </li>
+              ))}
               {legal.map((page) => (
                 <li key={page.slug}>
                   <TextLink href={`/legal/${page.slug}`} className="link-underline">
