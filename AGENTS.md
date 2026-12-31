@@ -110,4 +110,4 @@ Validate input. Rate-limit the contact form. Security headers on responses. Leas
 
 ## Cache
 
-Loaders that call `sanityFetch` are marked `use cache`. Draft mode is read outside that boundary. Revalidate with `revalidateTag(tag, { expire: 0 })`. The long cache life is a backstop. Sanity Live and the webhook are how published content updates.
+Loaders that call `sanityFetch` are marked `use cache`. Draft mode is read outside that boundary. Revalidate with `revalidateTag(tag, { expire: 0 })`. Published content is checked again after a minute (`src/sanity/lib/cache.ts`). Sanity Live and the webhook only make it quicker.

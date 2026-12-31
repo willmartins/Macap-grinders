@@ -5,23 +5,26 @@ import { TextLink } from "@/components/site/text-link";
 import type { Shell } from "@/lib/content/types";
 import { telHref } from "@/lib/security";
 import { companyLinks, dealerCentreUrl, legalLinks, publicOffice } from "@/lib/site";
-import { audiencePages, collectionPath, rangePath } from "@/lib/paths";
+import { collectionPath, grindersPath, rangePath } from "@/lib/paths";
 
 export function Footer({ shell }: { shell: Shell }) {
   const { settings, collections, ranges, legal } = shell;
   const rangeSlugs = new Set(ranges.map((range) => range.slug));
   // A collection that shares a range's slug is shadowed by the range, so it is not listed twice.
   const ownCollections = collections.filter((collection) => !rangeSlugs.has(collection.slug));
+  // The header is on every page, so a link that is already there is not repeated here.
+  // All grinders sits at the top of the Grinders column.
+  const inHeader = new Set(settings.navigation.map((link) => link.href));
+  const siteLinks = settings.footerNavigation.filter((link) => !inHeader.has(link.href) && link.href !== grindersPath);
   return (
     <footer className="site-footer mt-auto border-t border-silver">
-      <div className="frame py-16 md:py-20 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        className={`frame py-16 md:py-20 grid gap-10 sm:grid-cols-2 ${settings.socials.length ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+      >
         <div>
           <Link href="/" className="brand-lockup inline-block" aria-label="Macap">
             <MacapLogo className="brand-logo" />
           </Link>
-          <p className="mt-4 text-sm text-grey">
-            Macap has made coffee grinders in the Venice area since 1930.
-          </p>
           <address className="mt-6 not-italic text-sm text-grey leading-relaxed">
             <p className="font-medium text-black">{settings.siteName} S.r.l.</p>
             <p className="mt-1">{settings.address}</p>
@@ -32,8 +35,6 @@ export function Footer({ shell }: { shell: Shell }) {
                   {settings.phone}
                 </TextLink>
               </dd>
-              <dt className="text-grey py-1">Fax</dt>
-              <dd className="text-black py-1">{publicOffice.fax}</dd>
               <dt className="text-grey py-1">Email</dt>
               <dd>
                 <TextLink href={`mailto:${settings.email}`} className="link-underline">
@@ -47,7 +48,7 @@ export function Footer({ shell }: { shell: Shell }) {
         <nav aria-label="Footer navigation">
           <p className="index-title font-medium text-black">On this site</p>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-            {settings.footerNavigation.map((link) => (
+            {siteLinks.map((link) => (
               <li key={link._key}>
                 <TextLink href={link.href} className="link-underline">
                   {link.label}
@@ -66,13 +67,8 @@ export function Footer({ shell }: { shell: Shell }) {
           <p className="index-title font-medium text-black">Grinders</p>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             <li>
-              <TextLink href={audiencePages.home.path} className="link-underline">
-                {audiencePages.home.label}
-              </TextLink>
-            </li>
-            <li>
-              <TextLink href={audiencePages.business.path} className="link-underline">
-                {audiencePages.business.label}
+              <TextLink href={grindersPath} className="link-underline">
+                All grinders
               </TextLink>
             </li>
             {ranges.map((range) => (
@@ -92,68 +88,61 @@ export function Footer({ shell }: { shell: Shell }) {
           </ul>
         </nav>
 
-        <div>
-          <nav aria-label="Legal">
-            <p className="index-title font-medium text-black">Legal</p>
+        {settings.socials.length ? (
+          <div>
+            <p className="index-title font-medium text-black">Follow</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-              <li>
-                <TextLink href={legalLinks.privacy} className="link-underline">
-                  Privacy policy
-                </TextLink>
-              </li>
-              <li>
-                <TextLink href={legalLinks.cookies} className="link-underline">
-                  Cookie policy
-                </TextLink>
-              </li>
-              <li>
-                <TextLink href={legalLinks.notice} className="link-underline">
-                  Policy notice (PDF)
-                </TextLink>
-              </li>
-              {companyLinks.map((link) => (
-                <li key={link.href}>
+              {settings.socials.map((link) => (
+                <li key={link._key}>
                   <TextLink href={link.href} className="link-underline">
                     {link.label}
                   </TextLink>
                 </li>
               ))}
-              {legal.map((page) => (
-                <li key={page.slug}>
-                  <TextLink href={`/legal/${page.slug}`} className="link-underline">
-                    {page.title}
-                  </TextLink>
-                </li>
-              ))}
-              <li>
-                <button
-                  type="button"
-                  className="cursor-pointer text-left link-underline"
-                  data-cookie-settings
-                >
-                  Cookie settings
-                </button>
-              </li>
             </ul>
-          </nav>
-          {settings.socials.length ? (
-            <div className="mt-8">
-              <p className="index-title font-medium text-black">Follow</p>
-              <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-                {settings.socials.map((link) => (
-                  <li key={link._key}>
-                    <TextLink href={link.href} className="link-underline">
-                      {link.label}
-                    </TextLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
 
       <div className="border-t border-silver">
+        <nav aria-label="Legal" className="frame pt-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-xs">
+            <li>
+              <TextLink href={legalLinks.privacy} className="link-underline">
+                Privacy policy
+              </TextLink>
+            </li>
+            <li>
+              <TextLink href={legalLinks.cookies} className="link-underline">
+                Cookie policy
+              </TextLink>
+            </li>
+            <li>
+              <TextLink href={legalLinks.notice} className="link-underline">
+                Policy notice (PDF)
+              </TextLink>
+            </li>
+            {companyLinks.map((link) => (
+              <li key={link.href}>
+                <TextLink href={link.href} className="link-underline">
+                  {link.label}
+                </TextLink>
+              </li>
+            ))}
+            {legal.map((page) => (
+              <li key={page.slug}>
+                <TextLink href={`/legal/${page.slug}`} className="link-underline">
+                  {page.title}
+                </TextLink>
+              </li>
+            ))}
+            <li>
+              <button type="button" className="cursor-pointer text-left link-underline" data-cookie-settings>
+                Cookie settings
+              </button>
+            </li>
+          </ul>
+        </nav>
         <div className="frame flex flex-col md:flex-row items-start md:items-center justify-between gap-4 py-6 text-xs text-grey">
           <p>{publicOffice.legal}</p>
           <p className="shrink-0">© 2027 Macap S.r.l.</p>

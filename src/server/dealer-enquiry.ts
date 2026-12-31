@@ -5,6 +5,7 @@ import { dealerFieldErrors, readDealerEnquiry, salesChannelLabel, type DealerEnq
 import { allowContact } from "@/lib/rate-limit";
 import { loadDealers } from "@/sanity/lib/load";
 import { mailingListNote, type MailingConsent } from "@/server/mailing-list";
+import { enquiryRecipients } from "@/server/recipients";
 
 const unavailable = "The form is not available yet. Email info@macap.it.";
 const received = "Request received. The dealer information pack will be sent once it is ready.";
@@ -56,8 +57,8 @@ export async function submitDealerEnquiry(formData: FormData, headerList: Header
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !from || !to) {
+  const to = enquiryRecipients();
+  if (!apiKey || !from || !to.length) {
     return { ok: false, message: unavailable };
   }
 

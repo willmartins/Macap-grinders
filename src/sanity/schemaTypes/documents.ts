@@ -111,6 +111,7 @@ export const siteSettings = defineType({
       name: "footerNavigation",
       title: "Footer links",
       type: "array",
+      description: "A page that is already in the header navigation is left out of the footer.",
       of: [defineArrayMember({ type: "link" })],
     }),
     defineField({

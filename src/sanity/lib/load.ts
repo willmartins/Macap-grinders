@@ -1,3 +1,5 @@
+import { cacheLife } from "next/cache";
+
 import { dealersCopy } from "@/lib/content/dealers-copy";
 import { sampleDealersPage } from "@/lib/content/dealers";
 import {
@@ -80,6 +82,7 @@ import {
   SITEMAP_QUERY,
   TOPICS_QUERY,
 } from "@/sanity/lib/queries";
+import { contentCacheLife } from "@/sanity/lib/cache";
 
 async function read<const Query extends string>(options: {
   query: Query;
@@ -87,6 +90,9 @@ async function read<const Query extends string>(options: {
   perspective: Perspective;
   tags: string[];
 }): Promise<unknown> {
+  // Sanity Live only refreshes a page while someone has the site open, and sets a cache life of a year.
+  // This makes a published change appear within about a minute either way.
+  cacheLife(contentCacheLife);
   const result = await sanityFetch({
     query: options.query,
     params: options.params,
