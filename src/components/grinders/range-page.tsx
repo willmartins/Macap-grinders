@@ -11,7 +11,7 @@ import { TextLink } from "@/components/site/text-link";
 import { compareHref } from "@/lib/compare";
 import { rangeFaqs } from "@/lib/faqs";
 import type { Range, RangeCard } from "@/lib/content/types";
-import { audiencePages, grinderPath, rangePath } from "@/lib/paths";
+import { audiencePages, rangePath } from "@/lib/paths";
 
 /** The audience page a range belongs to. A range for both audiences goes back to the catalogue. */
 function audiencePage(range: RangeCard) {
@@ -28,7 +28,6 @@ function audiencePage(range: RangeCard) {
 export function RangePage({ range, otherRanges }: { range: Range; otherRanges: RangeCard[] }) {
   const parent = audiencePage(range);
   const current = range.grinders.filter((grinder) => grinder.status !== "discontinued");
-  const discontinued = range.grinders.filter((grinder) => grinder.status === "discontinued");
   const compare = current.length > 1 ? compareHref(current.slice(0, 3).map((grinder) => grinder.slug)) : null;
   // The trail follows the address, as on a model page: Grinders, then the range.
   const crumbs = [
@@ -37,7 +36,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
   ];
   const faqs = rangeFaqs(range);
   const sections = [
-    current.length || discontinued.length ? "models" : null,
+    current.length ? "models" : null,
     range.story.length ? "story" : null,
     range.features.length ? "features" : null,
     range.collections.length ? "collections" : null,
@@ -122,21 +121,7 @@ export function RangePage({ range, otherRanges }: { range: Range; otherRanges: R
                 ) : undefined
               }
             />
-            {current.length ? <GrinderGrid grinders={current} /> : null}
-            {discontinued.length ? (
-              <div className={current.length ? "mt-12" : ""}>
-                <p className="type-eyebrow border-t border-silver pt-4 text-grey">No longer made</p>
-                <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-                  {discontinued.map((grinder) => (
-                    <li key={grinder.id}>
-                      <TextLink href={grinderPath(grinder)} className="tap type-body font-semibold text-black link-underline">
-                        {grinder.name}
-                      </TextLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            <GrinderGrid grinders={current} />
           </div>
         </section>
       ) : null}
