@@ -327,10 +327,9 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
             value="yes"
             aria-describedby={`${base}-mailing-hint`}
           />
-          Sign up to our mailing list
+          Join the Macap mailing list for updates and news from Macap and our partners.
         </label>
         <p id={`${base}-mailing-hint`} className="type-body text-grey">
-          Occasional notes on grinders and how to look after them. Nothing from other companies.{" "}
           <TextLink href={legalLinks.privacy} className="font-semibold text-black link-underline">
             Privacy policy
           </TextLink>
