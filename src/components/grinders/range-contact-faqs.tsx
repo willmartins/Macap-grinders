@@ -28,7 +28,7 @@ export function RangeContactFaqs({ range, faqs }: { range: Range; faqs: FaqItem[
               Enquire about the {range.name} range.
             </h2>
             <p className="mt-3 max-w-md type-lead text-white/80">
-              Macap will reply to the enquiry. Distributors sell and service the grinders.
+              Tell us how you will use it and we will help you pick the right model, or find a distributor for your country.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="/contact" className="btn btn-on-photo">

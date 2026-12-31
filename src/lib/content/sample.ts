@@ -1307,7 +1307,7 @@ export const sampleHomePage: PageDocument = {
       _key: "home-contact",
       _type: "ctaBanner",
       heading: "Contact Macap",
-      text: "Ask about a grinder, a part, or the range.",
+      text: "Tell us about your bar and we will help you find the right grinder.",
       link: { _key: "hc", label: "Contact us", href: "/contact" },
     },
   ],
@@ -1392,7 +1392,7 @@ export const sampleAbout: PageDocument = {
 export const sampleContact: PageDocument = {
   sample: true,
   title: "Contact us",
-  introduction: "Ask about a grinder, a part, or the range. The form sends one message to Macap.",
+  introduction: "Tell us about your bar and we will help you find the right grinder. The form sends one message to Macap.",
   seo: {
     title: "Contact Macap",
     description: "Contact Macap about coffee grinders and parts.",
