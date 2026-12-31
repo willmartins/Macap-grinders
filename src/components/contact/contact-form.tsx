@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 
 import { submitContact, type ContactState } from "@/actions/contact";
 import { CountryField } from "@/components/contact/country-field";
@@ -155,6 +155,10 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
           return;
         }
         setClientErrors({});
+        // React clears a form after its action runs, even when the message was refused. Sending it here keeps the text.
+        event.preventDefault();
+        const data = new FormData(form);
+        startTransition(() => action(data));
       }}
     >
       <div className="absolute -left-[9999px]" aria-hidden="true">
