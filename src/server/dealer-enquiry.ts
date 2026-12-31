@@ -6,24 +6,11 @@ import { allowContact } from "@/lib/rate-limit";
 import { loadDealers } from "@/sanity/lib/load";
 import { mailingListNote, type MailingConsent } from "@/server/mailing-list";
 import { enquiryRecipients } from "@/server/recipients";
+import { turnstileOk } from "@/server/turnstile";
 
 const unavailable = "The form is not available yet. Email info@macap.it.";
 const received = "Request received. The dealer information pack will be sent once it is ready.";
 const ready = "Your dealer information pack is ready.";
-
-async function turnstileOk(token: string | undefined, ip: string): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-  if (!token) return false;
-  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ secret, response: token, remoteip: ip }),
-  });
-  if (!response.ok) return false;
-  const body = (await response.json()) as { success?: boolean };
-  return body.success === true;
-}
 
 function pageSource(value: string): string {
   if (!value.startsWith("/") || value.startsWith("//") || value.includes("://")) return "/dealers";
@@ -51,8 +38,9 @@ export async function submitDealerEnquiry(formData: FormData, headerList: Header
     return { ok: false, message: "Too many messages. Wait a few minutes, or email info@macap.it." };
   }
 
-  if (!(await turnstileOk(parsed.data.turnstileToken, ip))) {
-    return { ok: false, message: "The check failed. Try again." };
+  const host = headerList.get("x-forwarded-host") || headerList.get("host");
+  if (!(await turnstileOk(parsed.data.turnstileToken, { action: "dealer", host, ip }))) {
+    return { ok: false, message: "We could not check that you are a person. Try again, or email info@macap.it." };
   }
 
   const apiKey = process.env.RESEND_API_KEY;

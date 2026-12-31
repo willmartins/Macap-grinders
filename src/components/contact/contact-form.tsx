@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 
@@ -9,6 +8,7 @@ import { submitContact, type ContactState } from "@/actions/contact";
 import { CountryField } from "@/components/contact/country-field";
 import { useEnquiryGrinder } from "@/components/contact/enquiry-context";
 import { TextLink } from "@/components/site/text-link";
+import { Turnstile } from "@/components/site/turnstile";
 import { trackEvent } from "@/lib/analytics";
 import { enquiryFieldErrors, enquiryRoles, readEnquiry, type EnquiryGrinder } from "@/lib/enquiry";
 import { grinderPath } from "@/lib/paths";
@@ -47,7 +47,6 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
   const fromPage = useEnquiryGrinder();
   const grinder = given === undefined ? fromPage : given;
   const pathname = usePathname() || "/contact";
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const [state, action, pending] = useActionState(submitContact, initial);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const [role, setRole] = useState("");
@@ -335,12 +334,7 @@ export function ContactForm({ grinder: given }: { grinder?: EnquiryGrinder | nul
       </div>
       </div>
 
-      {siteKey ? (
-        <>
-          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
-          <div className="cf-turnstile" data-sitekey={siteKey} />
-        </>
-      ) : null}
+      <Turnstile action="contact" resetOn={state} />
 
       <div className="sr-only" aria-live="polite">
         {Object.keys(clientErrors).length ? "Check the form and try again." : ""}
