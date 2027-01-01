@@ -10,11 +10,14 @@ import { enterHoldLimit } from "@/components/site/hero-entrance";
  * (classes page-exit and page-enter in src/app/motion.css). A change that keeps the
  * address, such as a filter in the query string or a content refresh, does not animate.
  * Browsers without the View Transitions API change page as before.
+ *
+ * Vercel finishes the prerendered home page under the address "/index". The key has to be the
+ * one it was built with, or React cannot match the two halves and logs an error on every visit.
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
-    <ViewTransition key={pathname} enter="page-enter" exit="page-exit" default="none">
+    <ViewTransition key={pathname === "/index" ? "/" : pathname} enter="page-enter" exit="page-exit" default="none">
       {children}
     </ViewTransition>
   );
