@@ -65,6 +65,18 @@ async function main() {
     assert.deepEqual([result.status, result.location], [302, `${main}/`], url);
   }
 
+  // Google's ownership file is served on macap.it itself. Nothing near it is exempt.
+  for (const host of ["https://macap.it", "https://www.macap.it"]) {
+    const file = "/googlecb3ccded9f8a8e70.html";
+    for (const now of [before, after]) {
+      const result = await run(now, host + file);
+      assert.deepEqual([result.status, result.location], [200, null], host + file);
+    }
+    for (const path of [`${file}/`, `/en${file}`, "/google.html", "/googlecb3ccded9f8a8e71.html"]) {
+      assert.equal((await run(after, host + path)).status, 301, host + path);
+    }
+  }
+
   // After launch.
   const home = await run(after, main);
   assert.equal(home.holding, false);

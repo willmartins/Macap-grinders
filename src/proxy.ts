@@ -11,6 +11,13 @@ import { legalLinks } from "@/lib/site";
 type SanityRedirect = { source?: string; destination?: string; permanent?: boolean };
 type GrinderRange = { slug?: string; range?: string };
 
+/**
+ * Proves to Google Search Console that macap.it is ours. Google checks it again from time to
+ * time, so the file in /public and this exemption have to stay. macap.it must answer with the
+ * file itself, not a redirect.
+ */
+const googleVerificationPath = "/googlecb3ccded9f8a8e70.html";
+
 const TTL_MS = 15_000;
 let cached: { at: number; rows: SanityRedirect[] } | null = null;
 let rangesCached: { at: number; map: Map<string, string> } | null = null;
@@ -106,6 +113,7 @@ export async function proxy(request: NextRequest) {
   const path = normalise(request.nextUrl.pathname);
 
   const launch = launchState(request.headers.get("host"), request.headers.get(testHostHeader));
+  if (launch.isOldSite && request.nextUrl.pathname === googleVerificationPath) return NextResponse.next();
   if (launch.isOldSite) return oldSiteRedirect(request, path, launch.launched);
   if (launch.isHolding) return holdingResponse(path);
 
