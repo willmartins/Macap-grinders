@@ -5,10 +5,14 @@ import { getSiteUrl } from "@/lib/site";
 import { responsiveSanityUrl } from "@/sanity/lib/image-loader";
 import { loadSitemap } from "@/sanity/lib/load";
 
-/** Sitemap images stay on the Sanity CDN, sized, rather than the original file. */
+/**
+ * Sitemap images stay on the Sanity CDN, sized, rather than the original file.
+ * Next.js writes image addresses into the XML as they are, so the "&" between the
+ * parameters is escaped here. Without this the whole sitemap is invalid.
+ */
 function sitemapImage(url: string | null | undefined): string | undefined {
   if (!url) return undefined;
-  return responsiveSanityUrl(url, 1200);
+  return responsiveSanityUrl(url, 1200).replace(/&(?!amp;)/g, "&amp;");
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
